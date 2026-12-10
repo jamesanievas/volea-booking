@@ -1,4 +1,4 @@
-# Point A — Design System (`DESIGN.md`)
+# Volea — Design System (`DESIGN.md`)
 
 Extracted strictly from the 7 approved Stitch mockups in `design-mock/` (`home.html`, `pickleball.html`, `wellness.html`, `cafe.html`, `contact.html`, `checkout-drawer.html`, `guest-receipt.html`). Do not invent colors, fonts, spacing, radii, or component styles not listed here.
 
@@ -12,25 +12,22 @@ The approved mockups render in **Light Mode** by default (`darkMode: 'class'` is
 
 | Token | Hex | Usage |
 | :--- | :--- | :--- |
-| Page Canvas | `#F5F7FA` | Main page background across all screens |
+| Page Canvas (`light-background`) | `#F7F5F0` | Main warm alabaster stone page background across all screens |
 | Elevated Card / Lowest Surface | `#FFFFFF` | Cards, sticky booking summary, checkout drawer, receipt |
-| Surface Container Low | `#F6F8FA` / `#F8FAFC` | Subtle inset containers, light map land |
-| Surface Container / Secondary Fill | `#F1F4F8` | Secondary pill buttons, subtle controls |
-| Secondary Hover Fill | `#E4E9F0` | Hover state for `#F1F4F8` pills |
-| Surface Container High | `#E9EEF4` / `#E8EDF4` / `#EEF2F6` | Inactive slots, subtle map blocks |
-| Hairline / Outline Variant | `#E2E8F0` | Dividers, input borders, drawer edge, map strokes |
-| Structural Ink (`brand-navy`) | `#0A1D56` | Headings, active nav, selected date cards, dark band background |
-| Muted Body Ink | `#475569` | Body copy, inactive nav links, secondary labels |
-| Subtle Outline / Metadata Ink | `#64748B` | Captions, map labels, muted metadata |
-| **Primary Accent (`light-primary`)** | **`#127848`** | Primary CTAs, success/confirmed state, active focus rings |
-| Primary Hover (`light-primary-container`) | `#0E5F39` | Primary button hover fill & border |
-| On-Primary Ink | `#FFFFFF` | Text/icons on `#127848` and `#0A1D56` |
-| Court Green Tint (`court-tint`) | `#E6F4EC` | Soft green badges, status pills, drawer utility buttons |
-| Court Green Border (`court-border`) | `#D3EADD` / `#D5ECDF` | Borders on green-tinted chips/buttons |
-| Dark-Band Eyebrow Accent | `#6EE7B7` | Uppercase eyebrow text inside `#0A1D56` navy bands |
-| Studio Blue Tint (`pool-tint`) | `#E8EFF7` | Wellness/studio soft tint chips & surfaces |
-| Secondary Blue (`light-secondary`) | `#1B4D89` | Secondary semantic token |
-| Warning (`warning`) | `#95454C` | Warning / pending semantic token |
+| Surface Container / Secondary Fill | `#EFECE6` | Secondary warm sand pill buttons, subtle controls, studio tint (`pool-tint`) |
+| Surface Container High / Hover / Outline Variant | `#E5E0D8` | Hover fill for `#EFECE6` pills, dividers, input borders, drawer edge |
+| Surface Container Highest | `#DDD6CC` | High-contrast neutral surface step |
+| Structural Ink (`brand-navy` / `light-on-surface`) | `#1C1917` | Headings, active nav, selected date cards, dark checkout band background |
+| Muted Body Ink (`light-on-surface-variant`) | `#57534E` | Body copy, inactive nav links, secondary labels |
+| Subtle Outline / Metadata Ink (`light-outline`) | `#78716C` | Captions, map labels, dashed upload borders, muted metadata |
+| **Primary Accent (`light-primary`)** | **`#C2410C`** | Primary Terracotta Clay CTAs, confirmed/selected state, active focus rings |
+| Primary Hover (`light-primary-container`) | `#9A3412` | Primary button hover fill & border |
+| On-Primary Ink | `#FFFFFF` | Text/icons on `#C2410C` and `#1C1917` |
+| Accent Soft Tint (`court-tint`) | `#FFF1EB` | Soft terracotta badges, status pills, drawer utility buttons |
+| Accent Soft Hover / Map Block | `#FFE4D6` | Hover/secondary terracotta tint |
+| Accent Border (`court-border`) | `#FED7AA` | Borders on terracotta-tinted chips/buttons |
+| Dark-Band Eyebrow Accent (`light-inverse-primary`) | `#FDBA74` | Uppercase eyebrow text inside `#1C1917` dark bands |
+| Map Park Block Tint | `#E7ECE5` | Muted sage park block on BGC vector map |
 | Error (`light-error`) | `#BA1A1A` | Error ink (`#FFDAD6` container, `#93000A` on-container) |
 
 ### Dark Mode (Defined in Mockup Config)
@@ -58,23 +55,26 @@ The approved mockups render in **Light Mode** by default (`darkMode: 'class'` is
 
 ## 2. Typography
 
-- **Font Family (1 family only, zero italics):** `'Source Sans 3', 'Source Sans Pro', sans-serif` (Google Fonts weights `400, 500, 600, 700`).
+- **2 Font Families (zero italics):**
+  - **Display / Headings (`display`, `headline`):** `'Bricolage Grotesque', sans-serif` (Google Fonts weights `600, 700`) — used for `H1`, section `H2`, and the `Volea` navbar wordmark.
+  - **Body / UI / Numerals (`title`, `body`, `label`, `mono`):** `'DM Sans', sans-serif` (Google Fonts weights `400, 500, 600, 700`) — used for card `H3`, nav links, buttons, body copy, time slots, booking code (`VL-8492`), and `₱` prices.
 - **Icon Font:** `Material Symbols Outlined` (`1em` inline-block, `line-height: 1`).
-- **Tabular Numerals:** Apply `tabular-nums` to all prices (`₱`), times, dates, phone numbers, and receipt codes (`PA-8492`).
+- **Tabular Numerals:** Apply `tabular-nums` to all prices (`₱`), times, dates, phone numbers, and receipt codes (`VL-8492`).
 
 ### Type Scale
 
-| Role | Size | Line Height | Tracking | Weight |
-| :--- | :--- | :--- | :--- | :--- |
-| Hero `H1` (Home / Subpages) | `50px` / `48px` (`32px` mobile) | `1.08` (`58px` / `38px`) | `-0.025em` (`-1.56px`) | `700` |
-| Receipt / Display `H1` | `36px` (`28px` mobile) | `1.15` | `-0.02em` | `700` |
-| Section `H2` | `32px`–`34px` (`24px` mobile) | `1.15` (`40px` / `30px`) | `-0.02em` | `600`–`700` |
-| Card / Sub-section `H3` | `20px` | `26px` | `-0.4px` (`-0.01em`) | `600` |
-| Body Large / Lead | `17px`–`18px` | `28px` (`1.55`) | `0` | `400` |
-| Body Default | `16px` | `24px` (`1.5`) | `0` | `400` |
-| Body Small / Input / Nav | `14px`–`15px` | `20px` | `0` | `400` (body), `500` (inactive nav), `600` (active nav / CTA) |
-| Label / Chip / Caption | `12px`–`13px` | `16px`–`18px` | `0`–`0.2px` | `500`–`600` |
-| Micro Badge / Court Tag | `10px`–`11px` | `14px` | `0.04em` | `600` |
+| Role | Font | Size | Line Height | Tracking | Weight |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Hero `H1` | Bricolage Grotesque | `50px` (`32px` mobile) | `1.06` (`58px` / `38px`) | `-0.03em` (`-1.56px`) | `700` |
+| Subpage `H1` (`display-md`) | Bricolage Grotesque | `42px` (`28px` mobile) | `48px` (`34px` mobile) | `-1.26px` | `700` |
+| Section `H2` | Bricolage Grotesque | `32px`–`34px` (`24px` mobile) | `1.15` (`40px` / `30px`) | `-0.02em` | `600`–`700` |
+| Drawer / Sub-section `H2` | Bricolage Grotesque | `22px`–`26px` | `28px`–`32px` | `-0.66px` to `-0.78px` | `600` |
+| Navbar Wordmark | Bricolage Grotesque | `18px` | `1` | `-0.02em` | `700` |
+| Card `H3` (`title-lg`) | DM Sans | `20px` | `26px` | `-0.4px` (`-0.01em`) | `600` |
+| Body Large / Lead | DM Sans | `17px`–`18px` | `1.55` (`28px`) | `0` | `400` |
+| Body Default | DM Sans | `16px` | `24px` (`1.5`) | `0` | `400` |
+| Body Small / Input / Nav | DM Sans | `14px`–`15px` | `20px` | `0` | `400` (body), `500` (inactive nav), `600` (active nav / CTA) |
+| Label / Chip / Caption | DM Sans | `12px`–`13px` | `16px`–`18px` | `0`–`0.2px` | `500`–`600` |
 
 ---
 
@@ -113,13 +113,15 @@ Named tokens from the mockup config (plus standard Tailwind 4px grid used in bod
 ## 5. Shadows & Motion
 
 ### Shadows
-- **Elevated Card (`24px` cards, receipt):** `0 1px 2px rgba(10,29,86,0.04), 0 8px 24px rgba(10,29,86,0.06)`
-- **Hero / Featured Media:** `0 1px 2px rgba(10,29,86,0.04), 0 20px 48px rgba(10,29,86,0.12)`
-- **Compact Card / Date Card:** `0 1px 2px rgba(10,29,86,0.04), 0 4px 12px rgba(10,29,86,0.04)`
-- **Selected Navy Control:** `0 4px 14px rgba(10,29,86,0.16)`
-- **Primary Button (Navbar / Small):** `inset 0 1px 0 rgba(255,255,255,0.22), 0 1px 3px rgba(10,29,86,0.14)`
-- **Primary Button (Hero / Page CTA):** `inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 12px rgba(18,120,72,0.22)`
-- **Subtle Utility Button:** `0 1px 2px rgba(10,29,86,0.06)`
+- **Elevated Card (`24px` cards, receipt):** `0 1px 2px rgba(28,25,23,0.04), 0 8px 24px rgba(28,25,23,0.06)`
+- **Hero / Featured Media:** `0 1px 2px rgba(28,25,23,0.04), 0 20px 48px rgba(28,25,23,0.12)`
+- **Compact Card / Date Card:** `0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.04)`
+- **Glass Overlay Chip:** `0 4px 16px rgba(28,25,23,0.12)`
+- **Selected Charcoal Control:** `0 4px 14px rgba(28,25,23,0.16)`
+- **Primary Button (Navbar / Small):** `inset 0 1px 0 rgba(255,255,255,0.22), 0 1px 3px rgba(28,25,23,0.14)`
+- **Primary Button (Hero / Page CTA):** `inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 12px rgba(194,65,12,0.22)`
+- **Drawer Primary Submit:** `inset 0 1px 0 rgba(255,255,255,0.22), 0 1px 2px rgba(28,25,23,0.12)`
+- **Subtle Utility Button:** `0 1px 2px rgba(28,25,23,0.06)`
 - **Drawer Overlay:** `shadow-2xl`
 
 ### Transitions
@@ -132,24 +134,24 @@ Named tokens from the mockup config (plus standard Tailwind 4px grid used in bod
 ## 6. Component Rules
 
 ### Navbar (`<header>`)
-- Transparent over `#F5F7FA` canvas (`py-5`), **no bottom border**.
-- 3-slot balanced grid:
-  1. Left: `Point A` logo mark (`h-[28px]`) + wordmark.
-  2. Dead center: 5 links (`Home`, `Pickleball`, `Wellness`, `Cafe`, `Contact`), `gap-[28px]`, `14px`. Active link is `font-semibold text-[#0A1D56]` with **no pill or underline**; inactive is `font-medium text-[#475569] hover:text-[#0A1D56]`.
-  3. Right: Primary green pill CTA `Book a Court` (`h-[36px] px-4 rounded-full`).
+- Transparent over `#F7F5F0` canvas (`py-5`), **no bottom border**.
+- 3-slot balanced grid (`grid-cols-[1fr_auto_1fr]`):
+  1. Left: `Volea` logo mark (`h-[28px] mix-blend-multiply`) + `Volea` wordmark (`Bricolage Grotesque 700 18px`).
+  2. Dead center: 5 links (`Home`, `Pickleball`, `Wellness`, `Cafe`, `Contact`), `gap-[28px]`, `14px`. Active link is `font-semibold text-[#1C1917]` with **no pill or underline**; inactive is `font-medium text-[#57534E] hover:text-[#1C1917]`.
+  3. Right: Primary terracotta pill CTA `Book a Court` (`h-[36px] px-4 rounded-full`).
 
 ### Buttons
-- **Page Primary CTA:** `rounded-full`, `h-[46px] px-6`, `bg-[#127848] text-white font-semibold text-[15px]`, inset highlight + green shadow, `hover:bg-[#0E5F39] hover:-translate-y-px active:scale-[0.97]`, `focus-visible:ring-2 focus-visible:ring-[#127848] focus-visible:ring-offset-2`. Max **one** primary green CTA per viewport block.
-- **Page Secondary CTA:** `rounded-full`, `h-[46px] px-6`, `bg-[#F1F4F8] text-[#0A1D56] font-semibold text-[15px] hover:bg-[#E4E9F0] active:scale-[0.97]`.
-- **Drawer Primary Submit:** `w-full min-h-[44px] px-[22px] py-[12px] rounded-[10px] bg-[#127848] border border-[#0E5F39] text-white font-semibold text-[15px]`.
-- **Drawer Utility / Copy / Close Button:** `min-h-[44px] px-4 rounded-[10px] bg-[#E6F4EC] border border-[#D3EADD] text-[#0A1D56] text-[12px] font-medium`.
+- **Page Primary CTA:** `rounded-full`, `h-[46px] px-6`, `bg-[#C2410C] text-white font-semibold text-[15px]`, inset highlight + terracotta shadow, `hover:bg-[#9A3412] hover:-translate-y-px active:scale-[0.97]`, `focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-offset-2`. Max **one** primary terracotta CTA per viewport block.
+- **Page Secondary CTA:** `rounded-full`, `h-[46px] px-6`, `bg-[#EFECE6] text-[#1C1917] font-semibold text-[15px] hover:bg-[#E5E0D8] active:scale-[0.97]`.
+- **Drawer Primary Submit:** `w-full min-h-[44px] px-[22px] py-[12px] rounded-[10px] bg-[#C2410C] border border-[#9A3412] text-white font-semibold text-[15px]`.
+- **Drawer Utility / Copy / Close Button:** `min-h-[44px] px-4 rounded-[10px] bg-[#FFF1EB] border border-[#FED7AA] text-[#1C1917] text-[12px] font-medium`.
 
 ### Cards
-- Borderless `#FFFFFF` surface, `rounded-[24px] overflow-hidden`, elevated card shadow (`0 1px 2px rgba(10,29,86,0.04), 0 8px 24px rgba(10,29,86,0.06)`).
+- Borderless `#FFFFFF` surface, `rounded-[24px] overflow-hidden`, elevated card shadow (`0 1px 2px rgba(28,25,23,0.04), 0 8px 24px rgba(28,25,23,0.06)`).
 - Media at the top of feature cards is **full-bleed edge-to-edge** (`object-cover`, flush with card top/sides), never inset with padding.
-- High-contrast promo/process band uses `#0A1D56` background, `#FFFFFF` headings, `#6EE7B7` uppercase eyebrow.
+- High-contrast promo/process band uses `#1C1917` background, `#FFFFFF` headings, `#FDBA74` uppercase eyebrow.
 
 ### Inputs (Checkout Drawer)
-- Full-width, `min-h-[44px] px-3.5 rounded-[10px]`, `border border-[#E2E8F0] bg-[#FFFFFF]`, `text-[#0A1D56] text-[14px]`.
-- Focus state: `focus:border-[#127848] focus:ring-0`.
+- Full-width, `min-h-[44px] px-3.5 rounded-[10px]`, `border border-[#E5E0D8] bg-[#FFFFFF]`, `text-[#1C1917] text-[14px]`.
+- Focus state: `focus:border-[#C2410C] focus:ring-0`.
 - Numeric inputs (mobile `+63`, reference number) apply `tabular-nums`.
