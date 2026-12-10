@@ -1,17 +1,281 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CLUB_CONTACT } from "@/data/sample-data";
+
+export const metadata: Metadata = {
+  title: "Volea — Pickleball, Wellness Studio & Cafe",
+  description:
+    "Book an indoor pickleball court, join a studio wellness class, or unwind at Volea's courtside cafe in BGC, Metro Manila.",
+};
+
 export default function HomePage() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-8 py-14">
-      <div className="bg-light-surface rounded-xl p-8 shadow-elevated-card flex flex-col gap-3">
-        <span className="font-label font-semibold text-label-md uppercase tracking-[0.06em] text-light-primary">
-          Metro Manila · Indoor Club
-        </span>
-        <h1 className="font-display font-bold text-display-md-mobile sm:text-display-md text-brand-navy">
-          Indoor pickleball, studio wellness &amp; a courtside cafe.
-        </h1>
-        <p className="font-body text-body-md text-light-on-surface-variant max-w-[55ch]">
-          Volea home showcase stub — full Phase 1 layout coming next.
-        </p>
-      </div>
-    </section>
+    <>
+      {/* Split Hero: 5-col Left Copy + 7-col Right 16:10 Indoor Hall */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-5 relative flex flex-col gap-6">
+          <span className="font-label font-semibold text-[14px] text-light-on-surface-variant">
+            Metro Manila · Indoor Club · Open 6:00 AM – 10:00 PM
+          </span>
+
+          <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
+            Indoor pickleball, studio wellness &amp; a courtside cafe.
+          </h1>
+
+          <p className="font-body text-[17px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[46ch] text-pretty">
+            Book an indoor court, join a studio class, or unwind over iced
+            matcha after your set. Lock your slot as a guest with a 40% GCash or
+            Maya QR deposit.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <Link
+              href="/pickleball"
+              className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+            >
+              <span>Book a Court</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+
+            <Link
+              href="/wellness"
+              className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+            >
+              <span>Explore Wellness</span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-3 gap-5 pt-6 border-t border-brand-navy/[0.08]">
+            <div className="flex flex-col gap-1">
+              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
+                ₱650–₱850 / hr
+              </span>
+              <span className="font-body text-[13px] text-light-on-surface-variant">
+                4 Indoor Hardcourts
+              </span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
+                ₱850 / class
+              </span>
+              <span className="font-body text-[13px] text-light-on-surface-variant">
+                Wellness &amp; Coaches
+              </span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
+                40% QR
+              </span>
+              <span className="font-body text-[13px] text-light-on-surface-variant">
+                60% at Venue
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
+            <img
+              src="/images/volea_indoor_pickleball_courts.jpeg"
+              alt="Volea's modern indoor pickleball hall with terracotta-and-slate hardcourts and linear overhead lighting"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface/90 backdrop-blur-md border border-white/60 shadow-glass-chip">
+              <span
+                className="w-2 h-2 rounded-full bg-light-primary"
+                aria-hidden="true"
+              />
+              <span className="font-label font-medium text-[13px] text-brand-navy tabular-nums">
+                Court 1 Open · Today 4:00 PM
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Three Spaces */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-20 flex flex-col gap-10">
+        <div className="flex flex-col items-center text-center gap-2">
+          <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
+            Three Spaces
+          </span>
+          <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
+            Everything under one indoor roof
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+            <div className="flex flex-col">
+              <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
+                <img
+                  src="/images/volea_indoor_pickleball_courts.jpeg"
+                  alt="Volea's indoor 4-court pickleball hall with terracotta-and-slate hardcourts"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="px-6 pt-5 flex flex-col gap-2">
+                <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
+                  Pickleball Courts
+                </h3>
+                <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
+                  4 indoor hardcourts reserved by the hour (1-hour minimum) with
+                  live Manila availability.
+                </p>
+              </div>
+            </div>
+            <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
+              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
+                ₱650–₱850/hr
+              </span>
+              <Link
+                href="/pickleball"
+                className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+              >
+                <span>Check Court Slots</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+            <div className="flex flex-col">
+              <div className="w-full aspect-[16/10] overflow-hidden bg-pool-tint">
+                <img
+                  src="/images/volea_wellness_studio.jpeg"
+                  alt="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors and linen curtains"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="px-6 pt-5 flex flex-col gap-2">
+                <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
+                  Wellness Studio
+                </h3>
+                <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
+                  Studio classes &amp; 1-on-1 coaching for mobility, pilates,
+                  and footwork.
+                </p>
+              </div>
+            </div>
+            <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
+              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
+                ₱850 class · ₱1,400 1-on-1
+              </span>
+              <Link
+                href="/wellness"
+                className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+              >
+                <span>Browse Classes</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+            <div className="flex flex-col">
+              <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
+                <img
+                  src="/images/volea_club_cafe.jpeg"
+                  alt="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and oak shelving"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="px-6 pt-5 flex flex-col gap-2">
+                <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
+                  Club Cafe
+                </h3>
+                <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
+                  Espresso, matcha &amp; recovery bowls served fresh at our
+                  courtside counter.
+                </p>
+              </div>
+            </div>
+            <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
+              <span className="font-title font-semibold text-[15px] text-brand-navy">
+                Walk-in
+              </span>
+              <Link
+                href="/cafe"
+                className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+              >
+                <span>View Menu</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Deep Espresso #1C1917 How It Works Band */}
+      <section className="bg-brand-navy text-light-on-primary py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            <div className="flex flex-col gap-1.5">
+              <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-inverse-primary">
+                How It Works
+              </span>
+              <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-light-on-primary">
+                Guest checkout in 3 simple steps
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch flex-1">
+              <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
+                <span className="font-title font-semibold text-[16px] text-brand-navy">
+                  1. Pick Slot
+                </span>
+                <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
+                  Court, class, or 1-on-1 coach.
+                </p>
+              </div>
+
+              <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
+                <span className="font-title font-semibold text-[16px] text-brand-navy">
+                  2. 40% QR Deposit
+                </span>
+                <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
+                  Upload GCash or Maya screenshot.
+                </p>
+              </div>
+
+              <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
+                <span className="font-title font-semibold text-[16px] text-brand-navy">
+                  3. 60% at Venue
+                </span>
+                <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
+                  Show receipt QR at check-in.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 bg-light-surface text-brand-navy rounded-xl p-7 shadow-elevated-card flex flex-col justify-between gap-5 h-full">
+            <div className="flex flex-col gap-2">
+              <h3 className="font-title text-title-lg text-brand-navy">
+                Questions before you book?
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant max-w-[55ch]">
+                Message the Volea front desk on Facebook Messenger for court
+                conditions, group bookings, or private coaching.
+              </p>
+            </div>
+            <a
+              href={CLUB_CONTACT.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change w-fit whitespace-nowrap"
+            >
+              <span
+                className="material-symbols-outlined text-title-md"
+                aria-hidden="true"
+              >
+                chat_bubble_outline
+              </span>
+              <span>Chat on Messenger</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

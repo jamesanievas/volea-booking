@@ -1,17 +1,122 @@
+import type { Metadata } from "next";
+import {
+  CAFE_MENU_SECTIONS,
+  CAFE_SIGNATURES,
+  formatPhp,
+} from "@/data/sample-data";
+
+export const metadata: Metadata = {
+  title: "Club Cafe — Volea",
+  description:
+    "Courtside espresso, ceremonial matcha, cold brew tonics, and recovery bowls served fresh daily at Volea BGC.",
+};
+
 export default function CafePage() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-8 py-14">
-      <div className="bg-light-surface rounded-xl p-8 shadow-elevated-card flex flex-col gap-3">
-        <span className="font-label font-semibold text-label-md uppercase tracking-[0.06em] text-light-primary">
-          Walk-In Counter
+    <div className="bg-light-background">
+      {/* Split Header */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-5 relative flex flex-col gap-5">
+          <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
+            Open Daily 6:30 AM – 9:30 PM · Walk-In Counter
+          </span>
+
+          <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
+            Courtside Espresso, Matcha &amp; Bowls
+          </h1>
+
+          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[42ch]">
+            Prepared fresh at our indoor counter for players, studio guests, and
+            neighborhood regulars. Preview our full menu before your visit.
+          </p>
+        </div>
+
+        <div className="lg:col-span-7">
+          <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
+            <img
+              src="/images/volea_club_cafe.jpeg"
+              alt="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and warm oak shelving"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Courtside Signatures */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-10 flex flex-col gap-4">
+        <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-on-surface-variant">
+          Courtside Signatures
         </span>
-        <h1 className="font-display font-bold text-display-md-mobile sm:text-display-md text-brand-navy">
-          Club Cafe
-        </h1>
-        <p className="font-body text-body-md text-light-on-surface-variant max-w-[55ch]">
-          Espresso, ceremonial matcha, cold brew tonics, and recovery bowls — full walk-in menu coming in Phase 1.
-        </p>
-      </div>
-    </section>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {CAFE_SIGNATURES.map((sig) => (
+            <article
+              key={sig.id}
+              className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col"
+            >
+              <div
+                className={`w-full aspect-[4/3] overflow-hidden ${
+                  sig.bgTone === "tint" ? "bg-court-tint" : "bg-pool-tint"
+                }`}
+              >
+                <img
+                  src={sig.image}
+                  alt={sig.alt}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="px-6 pt-5 pb-6 flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-title font-semibold text-[18px] tracking-[-0.01em] text-brand-navy">
+                    {sig.name}
+                  </h2>
+                  <span className="px-2.5 py-0.5 rounded-full bg-court-tint text-light-primary font-label font-semibold text-[12px] tabular-nums shrink-0">
+                    {formatPhp(sig.pricePhp)}
+                  </span>
+                </div>
+                <p className="font-body text-[14px] text-light-on-surface-variant">
+                  {sig.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Read-Only 3-Column Dotted-Leader Menu */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {CAFE_MENU_SECTIONS.map((section) => (
+          <article
+            key={section.title}
+            className="bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-5"
+          >
+            <h2 className="font-title font-semibold text-[17px] text-brand-navy">
+              {section.title}
+            </h2>
+            <div className="flex flex-col gap-4">
+              {section.items.map((item) => (
+                <div key={item.name} className="flex flex-col gap-0.5">
+                  <div className="flex items-baseline">
+                    <span className="font-title font-medium text-[14px] text-brand-navy shrink-0">
+                      {item.name}
+                    </span>
+                    <span
+                      className="flex-1 border-b border-dotted border-brand-navy/[0.22] mx-2"
+                      aria-hidden="true"
+                    />
+                    <span className="font-label font-semibold text-[14px] text-brand-navy tabular-nums shrink-0">
+                      {formatPhp(item.pricePhp)}
+                    </span>
+                  </div>
+                  <span className="font-body text-[12px] text-light-on-surface-variant">
+                    {item.description}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
   );
 }

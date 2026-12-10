@@ -1,14 +1,26 @@
 import { expect, test } from "@playwright/test";
 
 const NAVBAR_ROUTES = [
-  { label: "Home", path: "/", heading: "Indoor pickleball, studio wellness & a courtside cafe." },
-  { label: "Pickleball", path: "/pickleball", heading: "Pickleball Court Booking" },
-  { label: "Wellness", path: "/wellness", heading: "Studio Classes & 1-on-1 Coaching" },
-  { label: "Cafe", path: "/cafe", heading: "Club Cafe" },
-  { label: "Contact", path: "/contact", heading: "Contact & Location" },
+  {
+    label: "Home",
+    path: "/",
+    heading: "Indoor pickleball, studio wellness & a courtside cafe.",
+  },
+  { label: "Pickleball", path: "/pickleball", heading: "Reserve a Court" },
+  {
+    label: "Wellness",
+    path: "/wellness",
+    heading: "Classes & 1-on-1 Coaching",
+  },
+  {
+    label: "Cafe",
+    path: "/cafe",
+    heading: "Courtside Espresso, Matcha & Bowls",
+  },
+  { label: "Contact", path: "/contact", heading: "Visit Volea" },
 ] as const;
 
-test.describe("Phase 0 smoke navigation", () => {
+test.describe("Phase 0+1 smoke navigation", () => {
   test.beforeEach(async ({ context }) => {
     await context.clearCookies();
   });
@@ -31,16 +43,23 @@ test.describe("Phase 0 smoke navigation", () => {
     const primaryNav = page.getByRole("navigation", { name: "Primary" });
 
     for (const route of NAVBAR_ROUTES) {
-      const link = primaryNav.getByRole("link", { name: route.label, exact: true });
+      const link = primaryNav.getByRole("link", {
+        name: route.label,
+        exact: true,
+      });
       await link.click();
       await expect(page).toHaveURL(route.path);
       await expect(link).toHaveAttribute("aria-current", "page");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(route.heading);
-      await expect(page.locator("footer")).toContainText("Volea · Metro Manila, Philippines (PHP ₱)");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        route.heading,
+      );
+      await expect(page.locator("footer")).toContainText(
+        "Volea · Metro Manila, Philippines (PHP ₱)",
+      );
     }
 
     await page.goto("/receipt/VL-8492");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Booking VL-8492");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("VL-8492");
 
     expect(errors).toEqual([]);
   });
