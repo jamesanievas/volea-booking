@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { CLUB_CONTACT } from "@/data/sample-data";
 
 export const metadata: Metadata = {
@@ -111,116 +112,117 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          <article className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between hero-enter">
-            <div className="flex flex-col">
-              <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
-                <img
-                  src="/images/volea_indoor_pickleball_courts.jpeg"
-                  alt="Volea's indoor 4-court pickleball hall with terracotta-and-slate hardcourts"
-                  className="w-full h-full object-cover card-media-zoom"
-                />
+          <ScrollReveal delayMs={0} className="h-full">
+            <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+              <div className="flex flex-col">
+                <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
+                  <img
+                    src="/images/volea_indoor_pickleball_courts.jpeg"
+                    alt="Volea's indoor 4-court pickleball hall with terracotta-and-slate hardcourts"
+                    className="w-full h-full object-cover card-media-zoom"
+                  />
+                </div>
+                <div className="px-6 pt-5 flex flex-col gap-2">
+                  <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
+                    Pickleball Courts
+                  </h3>
+                  <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
+                    4 indoor hardcourts reserved by the hour (1-hour minimum) with
+                    live Manila availability.
+                  </p>
+                </div>
               </div>
-              <div className="px-6 pt-5 flex flex-col gap-2">
-                <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
-                  Pickleball Courts
-                </h3>
-                <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                  4 indoor hardcourts reserved by the hour (1-hour minimum) with
-                  live Manila availability.
-                </p>
+              <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
+                <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
+                  ₱650–₱850/hr
+                </span>
+                <Link
+                  href="/pickleball"
+                  className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+                >
+                  <span>Check Court Slots</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
-            </div>
-            <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
-              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
-                ₱650–₱850/hr
-              </span>
-              <Link
-                href="/pickleball"
-                className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
-              >
-                <span>Check Court Slots</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </article>
+            </article>
+          </ScrollReveal>
 
-          <article
-            className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between hero-enter"
-            style={{ animationDelay: "40ms" }}
-          >
-            <div className="flex flex-col">
-              <div className="w-full aspect-[16/10] overflow-hidden bg-pool-tint">
-                <img
-                  src="/images/volea_wellness_studio.jpeg"
-                  alt="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors and linen curtains"
-                  className="w-full h-full object-cover card-media-zoom"
-                />
+          <ScrollReveal delayMs={60} className="h-full">
+            <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+              <div className="flex flex-col">
+                <div className="w-full aspect-[16/10] overflow-hidden bg-pool-tint">
+                  <img
+                    src="/images/volea_wellness_studio.jpeg"
+                    alt="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors and linen curtains"
+                    className="w-full h-full object-cover card-media-zoom"
+                  />
+                </div>
+                <div className="px-6 pt-5 flex flex-col gap-2">
+                  <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
+                    Wellness Studio
+                  </h3>
+                  <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
+                    Studio classes &amp; 1-on-1 coaching for mobility, pilates,
+                    and footwork.
+                  </p>
+                </div>
               </div>
-              <div className="px-6 pt-5 flex flex-col gap-2">
-                <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
-                  Wellness Studio
-                </h3>
-                <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                  Studio classes &amp; 1-on-1 coaching for mobility, pilates,
-                  and footwork.
-                </p>
+              <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
+                <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
+                  ₱850 class · ₱1,400 1-on-1
+                </span>
+                <Link
+                  href="/wellness"
+                  className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+                >
+                  <span>Browse Classes</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
-            </div>
-            <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
-              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
-                ₱850 class · ₱1,400 1-on-1
-              </span>
-              <Link
-                href="/wellness"
-                className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
-              >
-                <span>Browse Classes</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </article>
+            </article>
+          </ScrollReveal>
 
-          <article
-            className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between hero-enter"
-            style={{ animationDelay: "80ms" }}
-          >
-            <div className="flex flex-col">
-              <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
-                <img
-                  src="/images/volea_club_cafe.jpeg"
-                  alt="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and oak shelving"
-                  className="w-full h-full object-cover card-media-zoom"
-                />
+          <ScrollReveal delayMs={120} className="h-full">
+            <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+              <div className="flex flex-col">
+                <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
+                  <img
+                    src="/images/volea_club_cafe.jpeg"
+                    alt="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and oak shelving"
+                    className="w-full h-full object-cover card-media-zoom"
+                  />
+                </div>
+                <div className="px-6 pt-5 flex flex-col gap-2">
+                  <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
+                    Club Cafe
+                  </h3>
+                  <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
+                    Espresso, matcha &amp; recovery bowls served fresh at our
+                    courtside counter.
+                  </p>
+                </div>
               </div>
-              <div className="px-6 pt-5 flex flex-col gap-2">
-                <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
-                  Club Cafe
-                </h3>
-                <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                  Espresso, matcha &amp; recovery bowls served fresh at our
-                  courtside counter.
-                </p>
+              <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
+                <span className="font-title font-semibold text-[15px] text-brand-navy">
+                  Walk-in
+                </span>
+                <Link
+                  href="/cafe"
+                  className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+                >
+                  <span>View Menu</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
-            </div>
-            <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
-              <span className="font-title font-semibold text-[15px] text-brand-navy">
-                Walk-in
-              </span>
-              <Link
-                href="/cafe"
-                className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
-              >
-                <span>View Menu</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </article>
+            </article>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Deep Espresso #1C1917 How It Works Band */}
       <section className="bg-brand-navy text-light-on-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <ScrollReveal>
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
               <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-inverse-primary">
@@ -286,7 +288,8 @@ export default function HomePage() {
               <span>Chat on Messenger</span>
             </a>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
     </>
   );

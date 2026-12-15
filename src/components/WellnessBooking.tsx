@@ -5,6 +5,7 @@ import {
   CheckoutDrawer,
   type CheckoutSelection,
 } from "@/components/CheckoutDrawer";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   calculateClassTotal,
   calculateCoachTotal,
@@ -229,7 +230,7 @@ export function WellnessBooking() {
               : `${selectedDate.label} Group Studio Classes`}
           </h2>
 
-          {WELLNESS_CLASSES.map((cls) => {
+          {WELLNESS_CLASSES.map((cls, idx) => {
             void storageVersion;
             const remaining = getRemainingClassSpots(cls.id, selectedDateId);
             const maxSelectable = Math.min(3, remaining);
@@ -240,10 +241,8 @@ export function WellnessBooking() {
             const totalForButton = cls.pricePhp * Math.max(1, currentSpots);
 
             return (
-              <article
-                key={cls.id}
-                className="bg-light-surface rounded-xl p-6 shadow-elevated-card grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center"
-              >
+              <ScrollReveal key={cls.id} delayMs={idx * 60}>
+                <article className="bg-light-surface rounded-xl p-6 shadow-elevated-card grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
                 <div className="lg:col-span-3 flex flex-col gap-0.5">
                   <span className="font-label font-semibold text-[14px] text-brand-navy tabular-nums">
                     {cls.timeLabel}
@@ -311,6 +310,7 @@ export function WellnessBooking() {
                   </button>
                 </div>
               </article>
+              </ScrollReveal>
             );
           })}
         </section>
@@ -328,7 +328,7 @@ export function WellnessBooking() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          {COACHES.map((coach) => {
+          {COACHES.map((coach, idx) => {
             void storageVersion;
             const bookedSlots = getBookedCoachSlots(coach.id, selectedDateId);
             const activeSlot = selectedCoachSlots[coach.id];
@@ -337,10 +337,8 @@ export function WellnessBooking() {
             );
 
             return (
-              <article
-                key={coach.id}
-                className="bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col justify-between gap-5"
-              >
+              <ScrollReveal key={coach.id} delayMs={idx * 60} className="h-full">
+                <article className="h-full bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col justify-between gap-5">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
                     <div
@@ -411,6 +409,7 @@ export function WellnessBooking() {
                   </button>
                 </div>
               </article>
+              </ScrollReveal>
             );
           })}
         </div>

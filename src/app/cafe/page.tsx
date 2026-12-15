@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   CAFE_MENU_SECTIONS,
   CAFE_SIGNATURES,
@@ -49,72 +50,70 @@ export default function CafePage() {
         </span>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {CAFE_SIGNATURES.map((sig) => (
-            <article
-              key={sig.id}
-              className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col"
-            >
-              <div
-                className={`w-full aspect-[4/3] overflow-hidden ${
-                  sig.bgTone === "tint" ? "bg-court-tint" : "bg-pool-tint"
-                }`}
-              >
-                <img
-                  src={sig.image}
-                  alt={sig.alt}
-                  className="w-full h-full object-cover card-media-zoom"
-                />
-              </div>
-              <div className="px-6 pt-5 pb-6 flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-title font-semibold text-[18px] tracking-[-0.01em] text-brand-navy">
-                    {sig.name}
-                  </h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-court-tint text-light-primary font-label font-semibold text-[12px] tabular-nums shrink-0">
-                    {formatPhp(sig.pricePhp)}
-                  </span>
+          {CAFE_SIGNATURES.map((sig, idx) => (
+            <ScrollReveal key={sig.id} delayMs={idx * 60} className="h-full">
+              <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col">
+                <div
+                  className={`w-full aspect-[4/3] overflow-hidden ${
+                    sig.bgTone === "tint" ? "bg-court-tint" : "bg-pool-tint"
+                  }`}
+                >
+                  <img
+                    src={sig.image}
+                    alt={sig.alt}
+                    className="w-full h-full object-cover card-media-zoom"
+                  />
                 </div>
-                <p className="font-body text-[14px] text-light-on-surface-variant">
-                  {sig.description}
-                </p>
-              </div>
-            </article>
+                <div className="px-6 pt-5 pb-6 flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-title font-semibold text-[18px] tracking-[-0.01em] text-brand-navy">
+                      {sig.name}
+                    </h2>
+                    <span className="px-2.5 py-0.5 rounded-full bg-court-tint text-light-primary font-label font-semibold text-[12px] tabular-nums shrink-0">
+                      {formatPhp(sig.pricePhp)}
+                    </span>
+                  </div>
+                  <p className="font-body text-[14px] text-light-on-surface-variant">
+                    {sig.description}
+                  </p>
+                </div>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
       {/* Read-Only 3-Column Dotted-Leader Menu */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        {CAFE_MENU_SECTIONS.map((section) => (
-          <article
-            key={section.title}
-            className="bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-5"
-          >
-            <h2 className="font-title font-semibold text-[17px] text-brand-navy">
-              {section.title}
-            </h2>
-            <div className="flex flex-col gap-4">
-              {section.items.map((item) => (
-                <div key={item.name} className="flex flex-col gap-0.5">
-                  <div className="flex items-baseline">
-                    <span className="font-title font-medium text-[14px] text-brand-navy shrink-0">
-                      {item.name}
-                    </span>
-                    <span
-                      className="flex-1 border-b border-dotted border-brand-navy/[0.22] mx-2"
-                      aria-hidden="true"
-                    />
-                    <span className="font-label font-semibold text-[14px] text-brand-navy tabular-nums shrink-0">
-                      {formatPhp(item.pricePhp)}
+        {CAFE_MENU_SECTIONS.map((section, idx) => (
+          <ScrollReveal key={section.title} delayMs={idx * 60} className="h-full">
+            <article className="h-full bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-5">
+              <h2 className="font-title font-semibold text-[17px] text-brand-navy">
+                {section.title}
+              </h2>
+              <div className="flex flex-col gap-4">
+                {section.items.map((item) => (
+                  <div key={item.name} className="flex flex-col gap-0.5">
+                    <div className="flex items-baseline">
+                      <span className="font-title font-medium text-[14px] text-brand-navy shrink-0">
+                        {item.name}
+                      </span>
+                      <span
+                        className="flex-1 border-b border-dotted border-brand-navy/[0.22] mx-2"
+                        aria-hidden="true"
+                      />
+                      <span className="font-label font-semibold text-[14px] text-brand-navy tabular-nums shrink-0">
+                        {formatPhp(item.pricePhp)}
+                      </span>
+                    </div>
+                    <span className="font-body text-[12px] text-light-on-surface-variant">
+                      {item.description}
                     </span>
                   </div>
-                  <span className="font-body text-[12px] text-light-on-surface-variant">
-                    {item.description}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </article>
+                ))}
+              </div>
+            </article>
+          </ScrollReveal>
         ))}
       </section>
     </div>

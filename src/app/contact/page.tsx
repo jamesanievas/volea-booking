@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { CLUB_CONTACT } from "@/data/sample-data";
 
 export const metadata: Metadata = {
@@ -50,7 +51,8 @@ export default function ContactPage() {
           </div>
 
           {/* Structured Club Details */}
-          <div className="bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-4">
+          <ScrollReveal>
+            <div className="bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-4">
             <div className="flex flex-col gap-1 pb-3 border-b border-brand-navy/[0.06]">
               <span className="font-label text-[12px] text-light-on-surface-variant">
                 Address
@@ -98,10 +100,12 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
+          </ScrollReveal>
         </div>
 
         {/* Right Column (7 cols): Conceptual Street Map + Parking/Drop-Off */}
-        <div className="lg:col-span-7 bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-5">
+        <ScrollReveal delayMs={60} className="lg:col-span-7">
+          <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-5">
           <div className="w-full aspect-[16/11] rounded-lg overflow-hidden bg-light-background border border-brand-navy/[0.06] relative">
             <svg
               viewBox="0 0 700 480"
@@ -229,6 +233,7 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </section>
     </div>
   );
