@@ -73,7 +73,7 @@ export function PickleballBooking() {
     bookingDates[0].id,
   );
   const [selectedPeriod, setSelectedPeriod] = useState<TimePeriodId>("morning");
-  const [selectedCourtId, setSelectedCourtId] = useState<string>(COURTS[0].id);
+  const [selectedCourtId, setSelectedCourtId] = useState<string | null>(null);
   const [selectedHours, setSelectedHours] = useState<number[]>([]);
   const [paddleCount, setPaddleCount] = useState<number>(0);
   const [availability, setAvailability] =
@@ -160,14 +160,15 @@ export function PickleballBooking() {
   const activePeriod =
     TIME_PERIODS.find((p) => p.id === selectedPeriod) ?? TIME_PERIODS[0];
 
-  const activeRow =
-    courtRows.find((r) => r.court.id === selectedCourtId) ?? courtRows[0];
-  const selectedCourt = activeRow.court;
+  const activeRow = selectedCourtId
+    ? courtRows.find((r) => r.court.id === selectedCourtId) ?? null
+    : null;
+  const selectedCourt = activeRow?.court ?? null;
   const selectedDate =
     bookingDates.find((d) => d.id === selectedDateId) ?? bookingDates[0];
 
   const reservedForSelectedCourt = useMemo(
-    () => Array.from(activeRow.reservedSet),
+    () => (activeRow ? Array.from(activeRow.reservedSet) : []),
     [activeRow],
   );
 
@@ -178,6 +179,7 @@ export function PickleballBooking() {
 
   // Drop selected hours that became reserved or past
   useEffect(() => {
+    if (!activeRow) return;
     setSelectedHours((prev) =>
       prev.filter(
         (h) => !activeRow.reservedSet.has(h) && !activeRow.pastSet.has(h),
@@ -215,6 +217,7 @@ export function PickleballBooking() {
 
   function handleSelectDate(dateId: string) {
     setSelectedDateId(dateId);
+    setSelectedCourtId(null);
     setSelectedHours([]);
   }
 
@@ -228,9 +231,11 @@ export function PickleballBooking() {
       return;
     }
 
-    setSelectedHours((prev) =>
-      toggleCourtSlot(prev, hour, Array.from(row.reservedSet)),
-    );
+    const next = toggleCourtSlot(selectedHours, hour, Array.from(row.reservedSet));
+    setSelectedHours(next);
+    if (next.length === 0) {
+      setSelectedCourtId(null);
+    }
   }
 
   function handleGridKeyDown(
@@ -255,29 +260,30 @@ export function PickleballBooking() {
     target?.focus();
   }
 
-  const checkoutSelection: CheckoutSelection | null = selectionCheck.valid
-    ? {
-        kind: "court",
-        summaryTitle:
-          paddleCount > 0
-            ? `${selectedCourt.name} · Indoor + ${paddleCount} ${paddleCount === 1 ? "Paddle" : "Paddles"}`
-            : `${selectedCourt.name} · Indoor`,
-        summarySchedule: `${selectedDate.label} · ${formatHourRange(selectedHours)}`,
-        totalLabel: `Total (${rateSummaryLabel})`,
-        reservationTitle:
-          paddleCount > 0
-            ? `${selectedCourt.name} · Indoor (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"}, ${paddleCount} ${paddleCount === 1 ? "Paddle" : "Paddles"})`
-            : `${selectedCourt.name} · Indoor (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"})`,
-        scheduleLabel: `${selectedDate.label} · ${formatHourRange(selectedHours)} (Asia/Manila)`,
-        totalPhp: pricing.total,
-        depositPhp: pricing.deposit,
-        venueBalancePhp: pricing.venueBalance,
-        dateId: selectedDate.id,
-        courtId: selectedCourt.id,
-        hours: [...selectedHours].sort((a, b) => a - b),
-        paddleCount,
-      }
-    : null;
+  const checkoutSelection: CheckoutSelection | null =
+    selectionCheck.valid && selectedCourt
+      ? {
+          kind: "court",
+          summaryTitle:
+            paddleCount > 0
+              ? `${selectedCourt.name} · Indoor + ${paddleCount} ${paddleCount === 1 ? "Paddle" : "Paddles"}`
+              : `${selectedCourt.name} · Indoor`,
+          summarySchedule: `${selectedDate.label} · ${formatHourRange(selectedHours)}`,
+          totalLabel: `Total (${rateSummaryLabel})`,
+          reservationTitle:
+            paddleCount > 0
+              ? `${selectedCourt.name} · Indoor (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"}, ${paddleCount} ${paddleCount === 1 ? "Paddle" : "Paddles"})`
+              : `${selectedCourt.name} · Indoor (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"})`,
+          scheduleLabel: `${selectedDate.label} · ${formatHourRange(selectedHours)} (Asia/Manila)`,
+          totalPhp: pricing.total,
+          depositPhp: pricing.deposit,
+          venueBalancePhp: pricing.venueBalance,
+          dateId: selectedDate.id,
+          courtId: selectedCourt.id,
+          hours: [...selectedHours].sort((a, b) => a - b),
+          paddleCount,
+        }
+      : null;
 
   const gridColsClass =
     activePeriod.hours.length === 4
@@ -615,8 +621,12 @@ export function PickleballBooking() {
               <div className="w-full aspect-video rounded-media overflow-hidden bg-court-tint">
                 <SpaceAmbientVideo
                   src="/videos/volea-courts.mp4"
-                  poster={selectedCourt.image}
-                  ariaLabel={`Volea's Indoor ${selectedCourt.name} inside the modern pickleball hall`}
+                  poster={selectedCourt?.image ?? COURTS[0].image}
+                  ariaLabel={
+                    selectedCourt
+                      ? `Volea's Indoor ${selectedCourt.name} inside the modern pickleball hall`
+                      : "Volea's indoor pickleball courts hall"
+                  }
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -632,12 +642,14 @@ export function PickleballBooking() {
 
               <div className="flex flex-col gap-0.5">
                 <span className="font-title font-semibold text-[15px] text-brand-navy">
-                  {selectedCourt.name} · Indoor
+                  {selectedCourt
+                    ? `${selectedCourt.name} · Indoor`
+                    : "No court selected yet"}
                 </span>
                 <span className="font-body text-[13px] text-light-on-surface-variant tabular-nums">
-                  {selectedHours.length > 0
+                  {selectedCourt && selectedHours.length > 0
                     ? `${selectedDate.label} · ${formatHourRange(selectedHours)}`
-                    : `${selectedDate.label} · Pick at least 1 hour`}
+                    : `${selectedDate.label} · Pick a court & time to begin`}
                 </span>
               </div>
 
@@ -788,7 +800,7 @@ export function PickleballBooking() {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex flex-col tabular-nums min-w-0">
             <span className="font-label text-[11px] text-light-on-surface-variant truncate">
-              {selectedHours.length > 0
+              {selectedCourt && selectedHours.length > 0
                 ? `${selectedCourt.name} · ${formatHourRange(selectedHours)}`
                 : "Select open slot(s)"}
             </span>

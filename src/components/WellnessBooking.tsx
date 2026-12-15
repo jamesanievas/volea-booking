@@ -30,17 +30,10 @@ export function WellnessBooking() {
   const [selectedDateId, setSelectedDateId] = useState<string>(
     wellnessDates[0].id,
   );
-  const [spotCounts, setSpotCounts] = useState<Record<string, number>>({
-    "reformer-pilates": 1,
-    "mobility-recovery": 1,
-    "footwork-conditioning": 1,
-  });
+  const [spotCounts, setSpotCounts] = useState<Record<string, number>>({});
   const [selectedCoachSlots, setSelectedCoachSlots] = useState<
     Record<string, string>
-  >({
-    "coach-mara": COACHES[0].slots[0],
-    "coach-enzo": COACHES[1].slots[0],
-  });
+  >({});
   const [waitlistEmails, setWaitlistEmails] = useState<Record<string, string>>({});
   const [waitlistOpenId, setWaitlistOpenId] = useState<string | null>(null);
   const [storageVersion, setStorageVersion] = useState(0);
@@ -59,7 +52,8 @@ export function WellnessBooking() {
     const cls = WELLNESS_CLASSES.find((c) => c.id === classId);
     if (!cls) return;
     const remaining = getRemainingClassSpots(cls.id, selectedDateId);
-    const spots = Math.min(spotCounts[cls.id] ?? 1, remaining);
+    const chosen = spotCounts[cls.id] ?? 0;
+    const spots = Math.min(chosen, remaining);
     if (spots < 1) return;
 
     const split = calculateClassTotal(spots, cls.pricePhp);
@@ -86,13 +80,8 @@ export function WellnessBooking() {
     const coach = COACHES.find((c) => c.id === coachId);
     if (!coach) return;
     const booked = getBookedCoachSlots(coach.id, selectedDateId);
-    const chosenSlot =
-      selectedCoachSlots[coach.id] &&
-      !booked.includes(selectedCoachSlots[coach.id])
-        ? selectedCoachSlots[coach.id]
-        : coach.slots.find((s) => !booked.includes(s));
-
-    if (!chosenSlot) return;
+    const chosenSlot = selectedCoachSlots[coach.id];
+    if (!chosenSlot || booked.includes(chosenSlot)) return;
 
     const split = calculateCoachTotal(1, coach.pricePhp);
     setCheckoutSelection({
@@ -211,7 +200,11 @@ export function WellnessBooking() {
             <button
               key={date.id}
               type="button"
-              onClick={() => setSelectedDateId(date.id)}
+              onClick={() => {
+                setSelectedDateId(date.id);
+                setSpotCounts({});
+                setSelectedCoachSlots({});
+              }}
               aria-pressed={isSelected}
               className={
                 isSelected
@@ -262,8 +255,8 @@ export function WellnessBooking() {
             const currentSpots =
               remaining === 0
                 ? 0
-                : Math.min(spotCounts[cls.id] ?? 1, maxSelectable);
-            const totalForButton = cls.pricePhp * Math.max(1, currentSpots);
+                : Math.min(spotCounts[cls.id] ?? 0, maxSelectable);
+            const totalForButton = cls.pricePhp * currentSpots;
 
             return (
               <ScrollReveal key={cls.id} delayMs={idx * 60}>
@@ -328,8 +321,9 @@ export function WellnessBooking() {
                                 [cls.id]: Number(e.target.value),
                               }))
                             }
-                            className="min-w-[96px] min-h-[44px] px-3 rounded-full border border-light-outline-variant bg-light-background text-brand-navy font-label text-[13px]"
+                            className="min-w-[116px] min-h-[44px] px-3 rounded-full border border-light-outline-variant bg-light-background text-brand-navy font-label text-[13px]"
                           >
+                            <option value={0}>Select spots</option>
                             {Array.from(
                               { length: maxSelectable },
                               (_, i) => i + 1,
@@ -342,10 +336,15 @@ export function WellnessBooking() {
 
                           <button
                             type="button"
+                            disabled={currentSpots < 1}
                             onClick={() => openClassCheckout(cls.id)}
-                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion whitespace-nowrap tabular-nums"
+                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed whitespace-nowrap tabular-nums"
                           >
-                            <span>Reserve {formatPhp(totalForButton)} →</span>
+                            <span>
+                              {currentSpots > 0
+                                ? `Reserve ${formatPhp(totalForButton)} →`
+                                : "Select spots"}
+                            </span>
                           </button>
                         </>
                       )}
@@ -402,6 +401,9 @@ export function WellnessBooking() {
             void storageVersion;
             const bookedSlots = getBookedCoachSlots(coach.id, selectedDateId);
             const activeSlot = selectedCoachSlots[coach.id];
+            const hasValidSelection = Boolean(
+              activeSlot && !bookedSlots.includes(activeSlot),
+            );
             const hasOpenSlot = coach.slots.some(
               (slot) => !bookedSlots.includes(slot),
             );
@@ -478,14 +480,16 @@ export function WellnessBooking() {
                   <div>
                     <button
                       type="button"
-                      disabled={!hasOpenSlot}
+                      disabled={!hasOpenSlot || !hasValidSelection}
                       onClick={() => openCoachCheckout(coach.id)}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-court-tint border border-court-border text-brand-navy font-label font-semibold text-[13px] hover:bg-court-tint-hover cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:border-transparent disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap tabular-nums"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap tabular-nums"
                     >
                       <span>
-                        {hasOpenSlot
-                          ? `Book Coach ${formatPhp(coach.pricePhp)} →`
-                          : "Fully Booked"}
+                        {!hasOpenSlot
+                          ? "Fully Booked"
+                          : hasValidSelection
+                            ? `Book Coach ${formatPhp(coach.pricePhp)} →`
+                            : "Select a time slot"}
                       </span>
                     </button>
                   </div>

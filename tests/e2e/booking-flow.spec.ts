@@ -45,7 +45,8 @@ test.describe("Guest booking & receipt E2E", () => {
 
     const summary = page.getByLabel("Your Booking Summary");
     await expect(summary).toContainText("Booking summary");
-    await expect(summary).toContainText("Pick at least 1 hour");
+    await expect(summary).toContainText("No court selected yet");
+    await expect(summary).toContainText("Pick a court & time to begin");
 
     // Wait for availability grid to finish loading and click the first open slot on Court 1
     const firstOpen = page
@@ -125,12 +126,23 @@ test.describe("Guest booking & receipt E2E", () => {
     await expect(reservedSlot).toHaveAttribute("data-slot-state", "reserved");
   });
 
-  test("opens CheckoutDrawer from Wellness with an open class", async ({
+  test("requires explicit spot selection before opening CheckoutDrawer on Wellness", async ({
     page,
   }) => {
     await page.goto("/wellness");
-    const reserveBtn = page.getByRole("button", { name: /Reserve ₱/i }).first();
-    await expect(reserveBtn).toBeVisible();
+    const firstSelect = page.locator('select[aria-label^="Spots for "]').first();
+    await expect(firstSelect).toBeVisible();
+    await expect(firstSelect).toHaveValue("0");
+
+    // Reserve button stays disabled until spots are explicitly chosen
+    const selectSpotsBtn = page
+      .getByRole("button", { name: "Select spots" })
+      .first();
+    await expect(selectSpotsBtn).toBeDisabled();
+
+    await firstSelect.selectOption("1");
+    const reserveBtn = page.getByRole("button", { name: /Reserve ₱850/i }).first();
+    await expect(reserveBtn).toBeEnabled();
     await reserveBtn.click();
 
     const drawer = page.getByRole("dialog", { name: "Guest Booking Checkout" });
