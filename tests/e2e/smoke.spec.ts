@@ -138,4 +138,33 @@ test.describe("Phase 0+1 smoke navigation", () => {
       })),
     ).toEqual({ muted: false, volume: 60 });
   });
+
+  test("jumps to each cafe menu category and lists the full text menu", async ({
+    page,
+  }) => {
+    await page.goto("/cafe");
+
+    const catNav = page.getByRole("navigation", {
+      name: "Cafe menu categories",
+    });
+    const espressoLink = catNav.getByRole("link", {
+      name: "Espresso & Matcha",
+    });
+    const hydrationLink = catNav.getByRole("link", {
+      name: "Hydration & Recovery",
+    });
+    const mealsLink = catNav.getByRole("link", { name: "Meals & Bowls" });
+
+    await expect(espressoLink).toBeVisible();
+    await expect(hydrationLink).toBeVisible();
+    await expect(mealsLink).toBeVisible();
+
+    await mealsLink.click();
+    await expect(page).toHaveURL(/#meals-bowls$/);
+    await expect(page.locator("#meals-bowls h2")).toBeInViewport();
+    await expect(page.locator("#meals-bowls li")).toHaveCount(8);
+    // 3 signature cards + 1 photo per category section
+    await expect(page.locator("main img")).toHaveCount(6);
+    await expect(page.locator("#meals-bowls img")).toHaveCount(1);
+  });
 });

@@ -51,8 +51,16 @@ export interface CafeSignature {
 }
 
 export interface CafeMenuSection {
+  id: string;
   title: string;
-  items: { name: string; pricePhp: number; description: string; tags?: string[] }[];
+  image: string;
+  alt: string;
+  items: {
+    name: string;
+    pricePhp: number;
+    description: string;
+    tags?: string[];
+  }[];
 }
 
 export interface DepositSplit {
@@ -473,8 +481,12 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
 
 export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
   {
-    title: "Espresso & Matcha Bar",
+    id: "espresso-matcha",
+    title: "Espresso & Matcha",
+    image: "/images/volea_flat_white.jpg",
+    alt: "Flat white with rosetta latte art in a speckled ceramic cup on pale travertine stone",
     items: [
+      CAFE_SIGNATURES[0],
       {
         name: "Flat White",
         pricePhp: 180,
@@ -493,11 +505,39 @@ export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
         description: "Espresso shot layered over cold ceremonial matcha",
         tags: ["V"],
       },
+      {
+        name: "Cortado",
+        pricePhp: 160,
+        description: "Equal parts double espresso and warm milk",
+        tags: ["V"],
+      },
+      {
+        name: "Spanish Latte",
+        pricePhp: 200,
+        description: "Espresso, milk, and a touch of condensed milk, hot or iced",
+        tags: ["V"],
+      },
+      {
+        name: "Iced Americano",
+        pricePhp: 160,
+        description: "Double espresso over cold water and clear ice",
+        tags: ["DF", "V", "GF"],
+      },
+      {
+        name: "Hojicha Latte",
+        pricePhp: 220,
+        description: "Roasted Japanese green tea with steamed oat milk",
+        tags: ["DF", "V"],
+      },
     ],
   },
   {
+    id: "hydration-recovery",
     title: "Hydration & Recovery",
+    image: "/images/volea_coconut_sea_salt_cooler.jpg",
+    alt: "Coconut sea-salt cooler over ice with a lime wheel and mint on pale travertine stone",
     items: [
+      CAFE_SIGNATURES[1],
       {
         name: "Coconut Sea-Salt Cooler",
         pricePhp: 160,
@@ -516,11 +556,39 @@ export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
         description: "28g whey isolate, blueberries, almond milk",
         tags: ["High Protein", "GF"],
       },
+      {
+        name: "Watermelon Mint Cooler",
+        pricePhp: 170,
+        description: "Fresh-pressed watermelon, mint, and a pinch of sea salt",
+        tags: ["DF", "GF", "V"],
+      },
+      {
+        name: "Green Detox Juice",
+        pricePhp: 210,
+        description: "Cucumber, kangkong, green apple, ginger, and lemon",
+        tags: ["DF", "GF", "V"],
+      },
+      {
+        name: "Iced Hibiscus Tea",
+        pricePhp: 150,
+        description: "Cold-steeped hibiscus with calamansi and wild honey",
+        tags: ["DF", "GF"],
+      },
+      {
+        name: "Banana Peanut Protein Shake",
+        pricePhp: 250,
+        description: "25g whey isolate, banana, peanut butter, oat milk",
+        tags: ["High Protein"],
+      },
     ],
   },
   {
-    title: "Grain Bowls & Sourdough",
+    id: "meals-bowls",
+    title: "Meals & Bowls",
+    image: "/images/volea_chicken_quinoa_bowl.jpg",
+    alt: "Grilled chicken quinoa bowl with avocado and broccoli in a speckled ceramic bowl on pale travertine stone",
     items: [
+      CAFE_SIGNATURES[2],
       {
         name: "Grilled Chicken Quinoa Bowl",
         pricePhp: 380,
@@ -538,6 +606,30 @@ export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
         pricePhp: 270,
         description: "Sourdough, roasted figs, flaky sea salt",
         tags: ["V"],
+      },
+      {
+        name: "Tofu Poke Bowl",
+        pricePhp: 340,
+        description: "Sesame-glazed tofu, brown rice, edamame, pickled radish",
+        tags: ["DF", "V"],
+      },
+      {
+        name: "Chicken Pesto Ciabatta",
+        pricePhp: 320,
+        description: "Grilled chicken, basil pesto, tomato, and arugula",
+        tags: ["High Protein"],
+      },
+      {
+        name: "Overnight Oats",
+        pricePhp: 220,
+        description: "Rolled oats, chia, mango, and toasted coconut",
+        tags: ["DF", "V"],
+      },
+      {
+        name: "Greek Yogurt Granola Bowl",
+        pricePhp: 240,
+        description: "House granola, mixed berries, and wild honey",
+        tags: ["V", "GF"],
       },
     ],
   },

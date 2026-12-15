@@ -234,6 +234,11 @@ body {
   transform: translateY(0) scale(1);
 }
 
+/* Smooth jump to cafe menu categories; reduced-motion rule below forces auto */
+html:has(#cafe-menu) {
+  scroll-behavior: smooth;
+}
+
 /* Home Three Spaces looping editorial spot illustrations */
 @keyframes spot-blob-drift {
   0%,

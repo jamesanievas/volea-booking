@@ -102,17 +102,53 @@ export default function CafePage() {
         </div>
       </section>
 
-      {/* Read-Only 3-Column Dotted-Leader Menu */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      {/* Category Jump Links */}
+      <nav
+        id="cafe-menu"
+        aria-label="Cafe menu categories"
+        className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-10 flex flex-wrap justify-center gap-x-10 gap-y-3"
+      >
+        {CAFE_MENU_SECTIONS.map((section) => (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            className="font-display font-semibold text-[24px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-light-outline hover:text-brand-navy transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
+          >
+            {section.title}
+          </a>
+        ))}
+      </nav>
+
+      {/* Full Text Menu, One Section per Category */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 flex flex-col gap-6">
         {CAFE_MENU_SECTIONS.map((section, idx) => (
-          <ScrollReveal key={section.title} delayMs={idx * 60} className="h-full">
-            <article className="h-full bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-5">
-              <h2 className="font-title font-semibold text-[17px] text-brand-navy">
+          // scroll-mt clears the sticky navbar, which wraps taller on mobile
+          <section
+            key={section.id}
+            id={section.id}
+            className="scroll-mt-32 md:scroll-mt-24 bg-light-surface rounded-xl overflow-hidden shadow-elevated-card grid grid-cols-1 lg:grid-cols-12"
+          >
+            {/* Photo alternates sides on desktop: left, right, left */}
+            <div
+              className={`lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-pool-tint ${
+                idx % 2 === 1 ? "lg:order-last" : ""
+              }`}
+            >
+              <img
+                src={section.image}
+                alt={section.alt}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="lg:col-span-7 p-7 flex flex-col gap-5">
+              <h2 className="font-display font-semibold text-[24px] sm:text-[26px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
                 {section.title}
               </h2>
-              <div className="flex flex-col gap-4">
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
                 {section.items.map((item) => (
-                  <div key={item.name} className="flex flex-col gap-0.5">
+                  <li key={item.name} className="flex flex-col gap-0.5">
                     <div className="flex items-baseline">
                       <span className="font-title font-medium text-[14px] text-brand-navy shrink-0">
                         {item.name}
@@ -140,13 +176,13 @@ export default function CafePage() {
                         ))}
                       </div>
                     )}
-                  </div>
+                  </li>
                 ))}
-              </div>
-            </article>
-          </ScrollReveal>
+              </ul>
+            </div>
+          </section>
         ))}
-      </section>
+      </div>
     </div>
   );
 }
