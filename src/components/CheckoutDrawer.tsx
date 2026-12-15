@@ -204,7 +204,7 @@ export function CheckoutDrawer({
       {/* Backdrop Scrim */}
       <div
         onClick={onClose}
-        className={`fixed inset-0 bg-brand-navy/15 backdrop-blur-[2px] transition-opacity ${
+        className={`fixed inset-0 bg-brand-navy/20 backdrop-blur-[2px] transition-opacity ${
           visible
             ? "opacity-100 duration-surface-enter ease-surface-enter"
             : "opacity-0 duration-surface-exit ease-surface-exit"
@@ -213,30 +213,30 @@ export function CheckoutDrawer({
 
       {/* 460px Right-Side Slide-Over Drawer */}
       <aside
-        className={`relative z-10 w-full sm:w-[460px] h-full overflow-y-auto bg-light-surface-container-lowest border-l border-light-outline-variant p-6 sm:p-7 flex flex-col gap-6 shadow-2xl transition-transform ${
+        className={`relative z-10 w-full sm:w-[460px] h-full bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col shadow-2xl transition-transform ${
           visible
             ? "translate-x-0 duration-surface-enter ease-surface-enter"
             : "translate-x-full duration-surface-exit ease-surface-exit"
         }`}
       >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
-          <div className="flex flex-col gap-1">
-            <span className="font-label text-label-sm text-light-on-surface-variant">
-              Guest Checkout · No Account Needed
+        {/* Fixed Header */}
+        <div className="px-6 sm:px-7 pt-6 pb-4 flex items-center justify-between gap-4 border-b border-light-outline-variant shrink-0">
+          <div className="flex flex-col gap-0.5">
+            <span className="font-label text-[12px] text-light-on-surface-variant">
+              Guest Checkout · No account needed
             </span>
             <h2 className="font-display text-headline-sm text-brand-navy">
-              Complete 40% QR Deposit
+              Confirm Booking
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="w-11 h-11 rounded-btn bg-court-tint border border-court-border flex items-center justify-center text-brand-navy hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change shrink-0"
+            className="w-10 h-10 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change shrink-0"
           >
             <span
-              className="material-symbols-outlined text-title-md"
+              className="material-symbols-outlined text-[20px]"
               aria-hidden="true"
             >
               close
@@ -244,298 +244,332 @@ export function CheckoutDrawer({
           </button>
         </div>
 
-        {/* Selection Summary & Money Box */}
-        <div className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-title text-title-md text-brand-navy">
-              {selection.summaryTitle}
-            </span>
-            <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums text-right">
-              {selection.summarySchedule}
-            </span>
-          </div>
-          <div className="border-t border-light-outline-variant pt-3 flex flex-col gap-2">
-            <div className="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant tabular-nums">
-              <span>{selection.totalLabel}</span>
-              <span className="text-brand-navy font-medium">
-                {formatPhp(selection.totalPhp)}
+        {/* Scrollable Body */}
+        <form
+          id="checkout-form"
+          onSubmit={handleSubmit}
+          noValidate
+          className="flex-1 overflow-y-auto px-6 sm:px-7 py-5 flex flex-col gap-6"
+        >
+          {/* Compact Booking & Split Summary */}
+          <div className="rounded-md bg-light-background p-4 flex flex-col gap-3">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-title font-semibold text-[15px] text-brand-navy">
+                {selection.summaryTitle}
+              </span>
+              <span className="font-body text-[13px] text-light-on-surface-variant tabular-nums text-right">
+                {selection.summarySchedule}
               </span>
             </div>
-            <div className="flex items-center justify-between p-2.5 rounded-btn bg-court-tint text-light-primary font-label text-label-md tabular-nums">
-              <span>40% GCash / Maya Deposit Now</span>
-              <span className="font-semibold">
-                {formatPhp(selection.depositPhp)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant tabular-nums">
-              <span>60% Balance at Venue</span>
-              <span className="text-brand-navy font-medium">
-                {formatPhp(selection.venueBalancePhp)}
-              </span>
-            </div>
-          </div>
-        </div>
 
-        {/* Static GCash / Maya QR Code Box */}
-        <div className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex items-center gap-4">
-          <div className="w-24 h-24 rounded-btn bg-light-surface-container-lowest border border-light-outline-variant p-2 shrink-0 flex items-center justify-center">
-            <svg
-              viewBox="0 0 64 64"
-              className="w-full h-full text-brand-navy"
-              fill="currentColor"
-              role="img"
-              aria-label="GCash Maya QR Code"
-            >
-              <rect
-                x="4"
-                y="4"
-                width="18"
-                height="18"
-                rx="2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-              <rect x="9" y="9" width="8" height="8" />
-              <rect
-                x="42"
-                y="4"
-                width="18"
-                height="18"
-                rx="2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-              <rect x="47" y="9" width="8" height="8" />
-              <rect
-                x="4"
-                y="42"
-                width="18"
-                height="18"
-                rx="2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-              <rect x="9" y="47" width="8" height="8" />
-              <rect x="28" y="6" width="6" height="6" />
-              <rect x="28" y="16" width="6" height="6" />
-              <rect x="6" y="28" width="6" height="6" />
-              <rect x="16" y="28" width="10" height="6" />
-              <rect x="30" y="28" width="8" height="8" />
-              <rect x="44" y="28" width="6" height="6" />
-              <rect x="54" y="28" width="6" height="6" />
-              <rect x="28" y="42" width="6" height="6" />
-              <rect x="38" y="42" width="8" height="6" />
-              <rect x="50" y="42" width="10" height="6" />
-              <rect x="28" y="52" width="10" height="8" />
-              <rect x="44" y="52" width="6" height="8" />
-              <rect x="54" y="52" width="6" height="8" />
-            </svg>
-          </div>
-          <div className="flex flex-col gap-1.5 flex-1">
-            <span className="font-label text-label-sm text-light-primary">
-              Demo QR only. Do not send real funds.
-            </span>
-            <span className="font-title text-title-md text-brand-navy">
-              {CLUB_CONTACT.qrAccountName}
-            </span>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-mono-sm text-brand-navy tabular-nums">
-                {CLUB_CONTACT.qrAccountNumber}
-              </span>
-              <button
-                type="button"
-                onClick={handleCopyNumber}
-                className="min-h-[44px] px-4 rounded-btn bg-court-tint border border-court-border text-brand-navy font-label text-label-sm shadow-btn-utility hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
-              >
-                {copied ? "Copied!" : "Copy Number"}
-              </button>
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-brand-navy/[0.08] tabular-nums">
+              <div className="flex flex-col">
+                <span className="font-body text-[11px] text-light-on-surface-variant">
+                  Total
+                </span>
+                <span className="font-title font-semibold text-[14px] text-brand-navy">
+                  {formatPhp(selection.totalPhp)}
+                </span>
+              </div>
+              <div className="flex flex-col rounded-sm bg-court-tint px-2.5 py-1 -my-1">
+                <span className="font-label text-[11px] text-light-primary">
+                  Due now (40%)
+                </span>
+                <span className="font-title font-semibold text-[15px] text-light-primary">
+                  {formatPhp(selection.depositPhp)}
+                </span>
+              </div>
+              <div className="flex flex-col text-right">
+                <span className="font-body text-[11px] text-light-on-surface-variant">
+                  At venue (60%)
+                </span>
+                <span className="font-title font-medium text-[14px] text-brand-navy">
+                  {formatPhp(selection.venueBalancePhp)}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Guest Contact Form */}
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="guest-name"
-              className="font-label text-label-md text-brand-navy"
-            >
-              Full Name
-            </label>
-            <input
-              id="guest-name"
-              name="fullName"
-              type="text"
-              placeholder="Camille Santos"
-              value={fullName}
-              onChange={(e) => {
-                setFullName(e.target.value);
-                if (errors.fullName) {
-                  setErrors((prev) => {
-                    const next = { ...prev };
-                    delete next.fullName;
-                    return next;
-                  });
-                }
-              }}
-              aria-invalid={Boolean(errors.fullName)}
-              className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface-container-lowest text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0"
-            />
-            {errors.fullName && (
-              <span className="font-body text-[12px] text-light-error">
-                {errors.fullName}
-              </span>
-            )}
-          </div>
+          {/* Step 1: Guest Details */}
+          <fieldset className="flex flex-col gap-3.5">
+            <legend className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-on-surface-variant mb-2">
+              1. Your Details
+            </legend>
 
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="guest-email"
-              className="font-label text-label-md text-brand-navy"
-            >
-              Email (for Live Receipt Link)
-            </label>
-            <input
-              id="guest-email"
-              name="email"
-              type="email"
-              placeholder="camille.santos@example.com"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (errors.email) {
-                  setErrors((prev) => {
-                    const next = { ...prev };
-                    delete next.email;
-                    return next;
-                  });
-                }
-              }}
-              aria-invalid={Boolean(errors.email)}
-              className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface-container-lowest text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0"
-            />
-            {errors.email && (
-              <span className="font-body text-[12px] text-light-error">
-                {errors.email}
-              </span>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label
-                htmlFor="guest-mobile"
+                htmlFor="guest-name"
                 className="font-label text-label-md text-brand-navy"
               >
-                Mobile (+63)
+                Full Name
               </label>
               <input
-                id="guest-mobile"
-                name="mobile"
-                type="tel"
-                placeholder="+63 900 000 0000"
-                value={mobile}
+                id="guest-name"
+                name="fullName"
+                type="text"
+                placeholder="Camille Santos"
+                value={fullName}
                 onChange={(e) => {
-                  setMobile(e.target.value);
-                  if (errors.mobile) {
+                  setFullName(e.target.value);
+                  if (errors.fullName) {
                     setErrors((prev) => {
                       const next = { ...prev };
-                      delete next.mobile;
+                      delete next.fullName;
                       return next;
                     });
                   }
                 }}
-                aria-invalid={Boolean(errors.mobile)}
-                className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface-container-lowest text-brand-navy font-body text-body-sm tabular-nums focus:outline-none focus:border-light-primary focus:ring-0"
+                aria-invalid={Boolean(errors.fullName)}
+                className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0"
               />
-              {errors.mobile && (
+              {errors.fullName && (
                 <span className="font-body text-[12px] text-light-error">
-                  {errors.mobile}
+                  {errors.fullName}
                 </span>
               )}
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="guest-email"
+                  className="font-label text-label-md text-brand-navy"
+                >
+                  Email
+                </label>
+                <input
+                  id="guest-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (errors.email) {
+                      setErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.email;
+                        return next;
+                      });
+                    }
+                  }}
+                  aria-invalid={Boolean(errors.email)}
+                  className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0"
+                />
+                {errors.email && (
+                  <span className="font-body text-[12px] text-light-error">
+                    {errors.email}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="guest-mobile"
+                  className="font-label text-label-md text-brand-navy"
+                >
+                  Mobile (+63)
+                </label>
+                <input
+                  id="guest-mobile"
+                  name="mobile"
+                  type="tel"
+                  placeholder="+63 900 000 0000"
+                  value={mobile}
+                  onChange={(e) => {
+                    setMobile(e.target.value);
+                    if (errors.mobile) {
+                      setErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.mobile;
+                        return next;
+                      });
+                    }
+                  }}
+                  aria-invalid={Boolean(errors.mobile)}
+                  className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm tabular-nums focus:outline-none focus:border-light-primary focus:ring-0"
+                />
+                {errors.mobile && (
+                  <span className="font-body text-[12px] text-light-error">
+                    {errors.mobile}
+                  </span>
+                )}
+              </div>
+            </div>
+          </fieldset>
+
+          {/* Step 2: 40% QR Deposit & Proof */}
+          <fieldset className="flex flex-col gap-3.5 pt-1 border-t border-light-outline-variant">
+            <legend className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-on-surface-variant pt-4 mb-2">
+              2. Pay 40% Deposit &amp; Upload Proof
+            </legend>
+
+            {/* Compact Static QR Row */}
+            <div className="rounded-md bg-light-background p-3.5 flex items-center gap-3.5">
+              <div className="w-[76px] h-[76px] rounded-btn bg-light-surface border border-light-outline-variant p-1.5 shrink-0 flex items-center justify-center">
+                <svg
+                  viewBox="0 0 64 64"
+                  className="w-full h-full text-brand-navy"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="GCash Maya QR Code"
+                >
+                  <rect
+                    x="4"
+                    y="4"
+                    width="18"
+                    height="18"
+                    rx="2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <rect x="9" y="9" width="8" height="8" />
+                  <rect
+                    x="42"
+                    y="4"
+                    width="18"
+                    height="18"
+                    rx="2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <rect x="47" y="9" width="8" height="8" />
+                  <rect
+                    x="4"
+                    y="42"
+                    width="18"
+                    height="18"
+                    rx="2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <rect x="9" y="47" width="8" height="8" />
+                  <rect x="28" y="6" width="6" height="6" />
+                  <rect x="28" y="16" width="6" height="6" />
+                  <rect x="6" y="28" width="6" height="6" />
+                  <rect x="16" y="28" width="10" height="6" />
+                  <rect x="30" y="28" width="8" height="8" />
+                  <rect x="44" y="28" width="6" height="6" />
+                  <rect x="54" y="28" width="6" height="6" />
+                  <rect x="28" y="42" width="6" height="6" />
+                  <rect x="38" y="42" width="8" height="6" />
+                  <rect x="50" y="42" width="10" height="6" />
+                  <rect x="28" y="52" width="10" height="8" />
+                  <rect x="44" y="52" width="6" height="8" />
+                  <rect x="54" y="52" width="6" height="8" />
+                </svg>
+              </div>
+              <div className="flex flex-col gap-1 flex-1 min-w-0">
+                <span className="font-title font-semibold text-[14px] text-brand-navy">
+                  {CLUB_CONTACT.qrAccountName}
+                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[13px] text-brand-navy tabular-nums">
+                    {CLUB_CONTACT.qrAccountNumber}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyNumber}
+                    className="h-[34px] px-3 rounded-btn bg-court-tint border border-court-border text-brand-navy font-label text-[12px] hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+                  >
+                    {copied ? "Copied!" : "Copy Number"}
+                  </button>
+                </div>
+                <span className="font-body text-[11px] text-light-primary">
+                  Demo QR only. Do not send real funds.
+                </span>
+              </div>
+            </div>
+
+            {/* Payment Proof Dropzone */}
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="payment-proof"
+                className="font-label text-label-md text-brand-navy"
+              >
+                Payment Screenshot
+              </label>
+              <input
+                ref={fileInputRef}
+                id="payment-proof"
+                name="paymentProof"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleFileChange}
+                className="sr-only"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full text-left rounded-btn bg-light-background border border-dashed border-light-outline p-3.5 flex items-center gap-3 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+              >
+                <div className="w-10 h-10 rounded-sm bg-court-tint border border-light-outline-variant flex items-center justify-center shrink-0 overflow-hidden">
+                  {previewUrl ? (
+                    <img
+                      src={previewUrl}
+                      alt="Uploaded payment proof preview"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span
+                      className="material-symbols-outlined text-light-primary text-[20px]"
+                      aria-hidden="true"
+                    >
+                      upload_file
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-col gap-0.5 flex-1 min-w-0">
+                  <span className="font-label text-[13px] text-brand-navy truncate">
+                    {proofFile
+                      ? `${proofFile.name} (${formatFileSize(proofFile.size)})`
+                      : "Upload or paste screenshot (Ctrl+V)"}
+                  </span>
+                  <span className="font-body text-[12px] text-light-on-surface-variant">
+                    JPG, PNG, or WebP up to 5MB
+                  </span>
+                </div>
+              </button>
+              {errors.proofFile && (
+                <span className="font-body text-[12px] text-light-error">
+                  {errors.proofFile}
+                </span>
+              )}
+            </div>
+
+            {/* Optional Ref # */}
+            <div className="flex flex-col gap-1">
               <label
                 htmlFor="gcash-ref"
                 className="font-label text-label-md text-brand-navy"
               >
-                GCash/Maya Ref # (Optional)
+                GCash / Maya Ref #{" "}
+                <span className="font-body font-normal text-light-on-surface-variant">
+                  (Optional)
+                </span>
               </label>
               <input
                 id="gcash-ref"
                 name="gcashRef"
                 type="text"
-                placeholder="904182736"
+                placeholder="e.g. 904182736"
                 value={gcashRef}
                 onChange={(e) => setGcashRef(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface-container-lowest text-brand-navy font-body text-body-sm tabular-nums focus:outline-none focus:border-light-primary focus:ring-0"
+                className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm tabular-nums focus:outline-none focus:border-light-primary focus:ring-0"
               />
             </div>
-          </div>
+          </fieldset>
+        </form>
 
-          {/* Payment Proof Upload Box */}
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="payment-proof"
-              className="font-label text-label-md text-brand-navy"
-            >
-              Payment Proof
-            </label>
-            <input
-              ref={fileInputRef}
-              id="payment-proof"
-              name="paymentProof"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={handleFileChange}
-              className="sr-only"
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="w-full text-left rounded-xl bg-light-surface-container-low border border-dashed border-light-outline p-4 flex items-center gap-3 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
-            >
-              <div className="w-12 h-14 rounded-sm bg-court-tint border border-light-outline-variant flex items-center justify-center shrink-0 overflow-hidden">
-                {previewUrl ? (
-                  <img
-                    src={previewUrl}
-                    alt="Uploaded payment proof preview"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span
-                    className="material-symbols-outlined text-light-primary text-title-lg"
-                    aria-hidden="true"
-                  >
-                    receipt_long
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-                <span className="font-label text-label-sm text-brand-navy truncate">
-                  {proofFile
-                    ? `${proofFile.name} (${formatFileSize(proofFile.size)})`
-                    : "Click to upload payment screenshot"}
-                </span>
-                <span className="font-body text-body-sm text-light-on-surface-variant">
-                  Paste screenshot with Ctrl+V or upload JPG/PNG/WebP &lt;= 5MB
-                </span>
-              </div>
-            </button>
-            {errors.proofFile && (
-              <span className="font-body text-[12px] text-light-error">
-                {errors.proofFile}
-              </span>
-            )}
-          </div>
-
+        {/* Sticky Bottom CTA Bar */}
+        <div className="px-6 sm:px-7 py-4 border-t border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2 shrink-0">
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change mt-1 whitespace-nowrap"
+            form="checkout-form"
+            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[46px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
           >
             <span
               className="material-symbols-outlined text-title-md"
@@ -549,12 +583,11 @@ export function CheckoutDrawer({
             </span>
           </button>
 
-          <p className="font-body text-[12px] leading-[1.45] text-light-outline text-center">
-            Portfolio concept demo for a fictional venue in Tanay, Rizal.
-            Placeholder QR only. No real bookings, charges, or personal data are
-            transmitted.
+          <p className="font-body text-[11px] leading-[1.4] text-light-outline text-center">
+            Portfolio concept demo in Tanay, Rizal. Placeholder QR only; no real
+            charges or bookings are processed.
           </p>
-        </form>
+        </div>
       </aside>
     </div>
   );

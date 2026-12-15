@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-const nextConfig: NextConfig = {
-  images: {
-    unoptimized: true,
-  },
-};
-
-export default nextConfig;
+export default function nextConfig(phase: string): NextConfig {
+  return {
+    // Keep dev artifacts separate so `next build` doesn't wipe a running `next dev` server.
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+    images: {
+      unoptimized: true,
+    },
+  };
+}

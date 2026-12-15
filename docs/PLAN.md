@@ -1,6 +1,6 @@
 # Volea — Implementation Plan (`docs/PLAN.md`)
 
-**Status:** Ready for implementation · **Source of Truth:** `DESIGN.md` & `design-mock/*.html` · **Target:** BGC Metro Manila Indoor Pickleball, Wellness Studio & Walk-In Cafe (`Asia/Manila`, `PHP ₱`)
+**Status:** Phase 0 & Phase 1 implemented & verified (pending final review, merge to `main`, and Vercel deploy) · **Repo:** `C:\dev\pickleball-booking-website` (`feat/phase-1-frontend`) · **Source of Truth:** `DESIGN.md` & `design-mock/*.html` · **Target:** Tanay, Rizal Portfolio Concept Demo (`Asia/Manila`, `PHP ₱`)
 
 ---
 
@@ -17,6 +17,9 @@
 | 2026-12-10 | **Backend deferral:** Defer database, file storage, and transactional emails to **Phase 2+** (only built later when onboarding a live client). | User-confirmed |
 | 2026-12-11 | **Motion & transitions:** Use `DESIGN.md §5` CSS transitions (`150ms` button/control micro-interactions, `250ms` slide-in / `150ms` slide-out on `CheckoutDrawer`, respecting `prefers-reduced-motion`) with zero extra animation libraries. | User-confirmed |
 | 2026-12-11 | **TDD & isolated E2E testing:** Use **Vitest + Playwright** via the project-scoped `e2e-testing` skill—work on feature branches, write failing tests first against manually pre-computed PHP values, and run the full regression suite (`npm run test:all`) before merging. | User-confirmed |
+| 2026-12-15 | **Portfolio-safe venue, contact & legal disclaimers:** Replaced real BGC/Taguig streets and real-looking contact info with fictional Tanay, Rizal details (`Clubhouse Drive (Demo Location), Tanay, Rizal, Philippines`), dummy phone/QR (`+63 2 8000 0000`, `0900 000 0000`, `Demo QR only`), RFC-reserved `@example.com` emails, `CLUB_CONTACT.messengerUrl` placeholder (`https://example.com/contact` — ready to swap with user's portfolio/contact URL), and demo disclaimers in `CheckoutDrawer` + `ReceiptView` only (Footer kept clean). | User-confirmed |
+| 2026-12-15 | **Branding & UI polish:** Added transparent tightly-cropped `128×128` PNG favicon (`public/images/volea-favicon.png`), enlarged navbar (`40px`) and footer (`36px`) logo, standardized `Page | Volea` titles with zero em dashes (`—`) across all pages, removed the hero image lower-left overlay chip, updated the Court Map legend to round dots, and streamlined `CheckoutDrawer` into a calm 2-step layout (`1. Your Details` → `2. Pay 40% Deposit & Upload Proof`) with a sticky submit footer. | User-confirmed |
+| 2026-12-15 | **Local dev isolation & repo path:** Moved repo out of OneDrive to `C:\dev\pickleball-booking-website`, separated `next dev --turbopack` (`distDir: ".next-dev"`) from `next build` (`.next`), and isolated Playwright E2E on port `3100` (`reuseExistingServer: false`). | User-confirmed |
 
 ---
 
@@ -88,18 +91,19 @@ Taken strictly from the 7 approved mockups in `design-mock/` — nothing extra:
 ### Build Phases
 
 #### Phase 0: Setup, Design Tokens & Local Assets
-- [ ] Create feature branch (`feat/phase-0-setup`); scaffold Next.js (App Router) + TypeScript + Tailwind CSS; configure `DESIGN.md` colors, radii, shadows, motion tokens (`150ms` `state-change`, `250ms` `surface-enter`, `150ms` `surface-exit`), `Bricolage Grotesque` & `DM Sans` (`next/font/google`), and `Material Symbols Outlined`.
-- [ ] Configure **Vitest** (`npm test`), **Playwright** (`npm run test:e2e`), and `npm run test:all` per `.agents/skills/e2e-testing/SKILL.md`.
-- [ ] Copy all 7 local assets from `media/*.jpeg` (`volea-logo.jpeg`, `volea_indoor_pickleball_courts.jpeg`, `volea_wellness_studio.jpeg`, `volea_club_cafe.jpeg`, `volea_ceremonial_iced_matcha.jpeg`, `volea_calamansi_cold_brew_tonic.jpeg`, `volea_miso_salmon_rice_bowl.jpeg`) into `public/images/`.
-- [ ] Implement shared `<Navbar>` and `<Footer>` inside `src/app/layout.tsx` with working route stubs (`/`, `/pickleball`, `/wellness`, `/cafe`, `/contact`, `/receipt/[code]`).
+- [x] Create feature branch (`feat/phase-0-setup`); scaffold Next.js (App Router) + TypeScript + Tailwind CSS; configure `DESIGN.md` colors, radii, shadows, motion tokens (`150ms` `state-change`, `250ms` `surface-enter`, `150ms` `surface-exit`), `Bricolage Grotesque` & `DM Sans` (`next/font/google`), and `Material Symbols Outlined`.
+- [x] Configure **Vitest** (`npm test`), **Playwright** (`npm run test:e2e`), and `npm run test:all` per `.agents/skills/e2e-testing/SKILL.md`.
+- [x] Copy all 7 local assets from `media/*.jpeg` (`volea-logo.jpeg`, `volea_indoor_pickleball_courts.jpeg`, `volea_wellness_studio.jpeg`, `volea_club_cafe.jpeg`, `volea_ceremonial_iced_matcha.jpeg`, `volea_calamansi_cold_brew_tonic.jpeg`, `volea_miso_salmon_rice_bowl.jpeg`) into `public/images/`.
+- [x] Implement shared `<Navbar>` and `<Footer>` inside `src/app/layout.tsx` with working route stubs (`/`, `/pickleball`, `/wellness`, `/cafe`, `/contact`, `/receipt/[code]`).
 - **Quick Test:** `npm run test:all` (`npm test && npm run build && npm run test:e2e`) passes with 0 errors; opening `localhost:3000` renders `#F7F5F0` stone canvas, exact `DESIGN.md` fonts, local logo, and working navigation across all 5 top-level links.
 
 #### Phase 1: Mock-Data Frontend (`src/data/sample-data.ts`) & Portfolio Deploy
-- [ ] **Slice 1A — Data & Money Math (TDD first):** Follow `e2e-testing` to write failing `Vitest` assertions with manually pre-computed PHP outputs first, then put all 4 courts, hourly slots, 3 studio classes, 2 coaches, cafe signatures + 12 menu items, BGC contact info, seeded receipt `VL-8492`, `40% / 60%` PHP calculator, and `localStorage` booking overlay in `src/data/sample-data.ts`.
-- [ ] **Slice 1B — Showcase Routes:** Build `Home` (`/`), `Cafe` (`/cafe`), and `Contact` (`/contact`) matching `design-mock/` 1:1 with per-page metadata.
-- [ ] **Slice 1C — Interactive Booking Routes (TDD first):** Write slot-adjacency and wellness spot-capacity tests first, then build `Pickleball` (`/pickleball`) SVG court map, date tiles, consecutive slot picker, and sticky `"Your Booking"` ticket plus `Wellness` (`/wellness`) class/coach toggle, date cards, spot count dropdown, and coach slot pills.
-- [ ] **Slice 1D — Checkout Drawer, Receipt & Motion Polish (TDD + E2E):** Write form/file validation and Playwright checkout E2E tests first, then build the `460px` `CheckoutDrawer` (`Copy Number`, guest form validation, `<= 5MB` JPG/PNG/WebP upload + `Ctrl+V` paste) with `DESIGN.md §5` `250ms` slide-in / `150ms` slide-out transitions, `150ms` tactile button/slot feedback, and `prefers-reduced-motion` safety, creating `VL-XXXX` in `localStorage` and redirecting to `/receipt/[code]`; deploy live demo to Vercel.
-- **Quick Test:** `npm run test:all` passes — pre-computed assertions confirm `2 × ₱850 = ₱1,700` splits to `₱680` + `₱1,020` (and mixed `3–5 PM` = `₱1,500` → `₱600` + `₱900`); `/receipt/VL-8492` loads directly; Playwright E2E submits a Court 1 booking with a PNG proof, opens `/receipt/VL-XXXX`, survives a browser Refresh, and marks that court slot `Reserved` on `/pickleball`.
+- [x] **Slice 1A — Data & Money Math (TDD first):** Follow `e2e-testing` to write failing `Vitest` assertions with manually pre-computed PHP outputs first, then put all 4 courts, hourly slots, 3 studio classes, 2 coaches, cafe signatures + 12 menu items, Tanay, Rizal demo contact info, seeded receipt `VL-8492`, `40% / 60%` PHP calculator, and `localStorage` booking overlay in `src/data/sample-data.ts`.
+- [x] **Slice 1B — Showcase Routes:** Build `Home` (`/`), `Cafe` (`/cafe`), and `Contact` (`/contact`) matching `design-mock/` 1:1 with per-page metadata.
+- [x] **Slice 1C — Interactive Booking Routes (TDD first):** Write slot-adjacency and wellness spot-capacity tests first, then build `Pickleball` (`/pickleball`) SVG court map, date tiles, consecutive slot picker, and sticky `"Your Booking"` ticket plus `Wellness` (`/wellness`) class/coach toggle, date cards, spot count dropdown, and coach slot pills.
+- [x] **Slice 1D — Checkout Drawer, Receipt & Motion Polish (TDD + E2E):** Built the `460px` 2-step `CheckoutDrawer` (`Copy Number`, guest form validation, `<= 5MB` JPG/PNG/WebP upload + `Ctrl+V` paste) with `DESIGN.md §5` `250ms` slide-in / `150ms` slide-out transitions, `150ms` tactile button/slot feedback, and `prefers-reduced-motion` safety, creating `VL-XXXX` in `localStorage` and redirecting to `/receipt/[code]`.
+- [ ] **Phase 1 Finish:** Optional swap of `CLUB_CONTACT.messengerUrl` (`src/data/sample-data.ts`), final visual review, merge `feat/phase-1-frontend` into `main` + push, and deploy live portfolio demo to Vercel.
+- **Quick Test:** `npm run test:all` passes (`16/16` Vitest, clean `next build`, `4/4` Playwright E2E) — pre-computed assertions confirm `2 × ₱850 = ₱1,700` splits to `₱680` + `₱1,020` (and mixed `3–5 PM` = `₱1,500` → `₱600` + `₱900`); `/receipt/VL-8492` loads directly; Playwright E2E submits a Court 1 booking with a PNG proof, opens `/receipt/VL-XXXX`, survives a browser Refresh, and marks that court slot `Reserved` on `/pickleball`.
 
 #### Phase 2+: Live Client Backend *(Optional — Build Later Only When Needed)*
 - *Decision Gate:* Begin only when onboarding a paying club client requiring shared multi-device availability and real email receipts.

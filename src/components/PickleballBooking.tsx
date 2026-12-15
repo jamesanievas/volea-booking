@@ -166,18 +166,25 @@ export function PickleballBooking() {
                   Select a court
                 </span>
               </div>
-              <div className="flex items-center gap-4">
+              <div
+                className="flex items-center gap-3.5 text-light-on-surface-variant"
+                aria-label="Court map legend"
+              >
                 <div className="flex items-center gap-1.5">
-                  <span className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-light-primary text-white text-[10px]">
-                    ✓
-                  </span>
+                  <span
+                    className="w-2.5 h-2.5 rounded-full bg-light-primary"
+                    aria-hidden="true"
+                  />
                   <span className="font-label text-[12px] text-brand-navy">
                     Selected
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded-sm bg-court-tint border border-brand-navy/40" />
-                  <span className="font-label text-[12px] text-light-on-surface-variant">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full bg-court-tint border border-brand-navy/35"
+                    aria-hidden="true"
+                  />
+                  <span className="font-label text-[12px]">
                     Available
                   </span>
                 </div>
