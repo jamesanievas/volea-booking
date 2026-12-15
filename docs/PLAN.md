@@ -20,6 +20,7 @@
 | 2026-12-15 | **Portfolio-safe venue, contact & legal disclaimers:** Replaced real BGC/Taguig streets and real-looking contact info with fictional Tanay, Rizal details (`Clubhouse Drive (Demo Location), Tanay, Rizal, Philippines`), dummy phone/QR (`+63 2 8000 0000`, `0900 000 0000`, `Demo QR only`), RFC-reserved `@example.com` emails, `CLUB_CONTACT.messengerUrl` placeholder (`https://example.com/contact` — ready to swap with user's portfolio/contact URL), and demo disclaimers in `CheckoutDrawer` + `ReceiptView` only (Footer kept clean). | User-confirmed |
 | 2026-12-15 | **Branding & UI polish:** Added transparent tightly-cropped `128×128` PNG favicon (`public/images/volea-favicon.png`), enlarged navbar (`40px`) and footer (`36px`) logo, standardized `Page | Volea` titles with zero em dashes (`—`) across all pages, removed the hero image lower-left overlay chip, updated the Court Map legend to round dots, and streamlined `CheckoutDrawer` into a calm 2-step layout (`1. Your Details` → `2. Pay 40% Deposit & Upload Proof`) with a sticky submit footer. | User-confirmed |
 | 2026-12-15 | **Local dev isolation & repo path:** Moved repo out of OneDrive to `C:\dev\pickleball-booking-website`, separated `next dev --turbopack` (`distDir: ".next-dev"`) from `next build` (`.next`), and isolated Playwright E2E on port `3100` (`reuseExistingServer: false`). | User-confirmed |
+| 2026-12-15 | **Volea Club Assistant (Gemini AI):** Reversed the Phase 1 "No AI chat widget" exclusion to add a floating bottom-right **"Ask Volea"** drawer backed by a rate-limited Next.js Route Handler (`/api/assistant`) calling Gemini (`gemini-2.5-flash` via standard `fetch`, zero extra npm dependencies) grounded strictly in `src/data/sample-data.ts`. | User-confirmed |
 
 ---
 
@@ -68,7 +69,7 @@ Taken strictly from the 7 approved mockups in `design-mock/` — nothing extra:
 - **No user accounts, login, signup, or member profiles** — 100% frictionless guest checkout tracked by booking code (`VL-XXXX`).
 - **No cafe online ordering, shopping cart, or pickup scheduling** — `/cafe` is strictly a walk-in menu preview.
 - **No automated payment gateways (PayMongo, Xendit, Stripe, cards)** — all deposits use the static GCash/Maya QR + screenshot upload flow.
-- **No AI chat widget or on-site support chat box** — all inquiries route directly to Facebook Messenger (`https://m.me/voleaclub`).
+- **No live human support chat box** — AI concierge handles club Q&A from `sample-data.ts`; human front-desk inquiries still route to Facebook Messenger (`CLUB_CONTACT.messengerUrl`).
 - **No custom staff admin dashboard UI** — excluded from scope; real-world verification uses the club's GCash app notifications + Supabase's built-in table editor if Phase 2+ is enabled.
 - **No dark-mode switcher UI** — all screens render in `DESIGN.md`'s locked warm-stone light palette (`#F7F5F0`).
 
