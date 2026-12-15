@@ -1,6 +1,6 @@
 # Volea — Implementation Plan (`docs/PLAN.md`)
 
-**Status:** Phase 0 & Phase 1 implemented & verified (pending final review, merge to `main`, and Vercel deploy) · **Repo:** `C:\dev\pickleball-booking-website` (`feat/phase-1-frontend`) · **Source of Truth:** `DESIGN.md` & `design-mock/*.html` · **Target:** Tanay, Rizal Portfolio Concept Demo (`Asia/Manila`, `PHP ₱`)
+**Status:** Phase 0 & Phase 1 complete & merged to `main` (ready for Vercel deploy) · **Repo:** `C:\dev\pickleball-booking-website` (`main`) · **Source of Truth:** `DESIGN.md` & `design-mock/*.html` · **Target:** Tanay, Rizal Portfolio Concept Demo (`Asia/Manila`, `PHP ₱`)
 
 ---
 
@@ -102,7 +102,7 @@ Taken strictly from the 7 approved mockups in `design-mock/` — nothing extra:
 - [x] **Slice 1B — Showcase Routes:** Build `Home` (`/`), `Cafe` (`/cafe`), and `Contact` (`/contact`) matching `design-mock/` 1:1 with per-page metadata.
 - [x] **Slice 1C — Interactive Booking Routes (TDD first):** Write slot-adjacency and wellness spot-capacity tests first, then build `Pickleball` (`/pickleball`) SVG court map, date tiles, consecutive slot picker, and sticky `"Your Booking"` ticket plus `Wellness` (`/wellness`) class/coach toggle, date cards, spot count dropdown, and coach slot pills.
 - [x] **Slice 1D — Checkout Drawer, Receipt & Motion Polish (TDD + E2E):** Built the `460px` 2-step `CheckoutDrawer` (`Copy Number`, guest form validation, `<= 5MB` JPG/PNG/WebP upload + `Ctrl+V` paste) with `DESIGN.md §5` `250ms` slide-in / `150ms` slide-out transitions, `150ms` tactile button/slot feedback, and `prefers-reduced-motion` safety, creating `VL-XXXX` in `localStorage` and redirecting to `/receipt/[code]`.
-- [ ] **Phase 1 Finish:** Optional swap of `CLUB_CONTACT.messengerUrl` (`src/data/sample-data.ts`), final visual review, merge `feat/phase-1-frontend` into `main` + push, and deploy live portfolio demo to Vercel.
+- [x] **Phase 1 Finish:** Polished CSS-only micro-interactions (sticky frosted navbar, tactile CTAs/booking controls, sliding `/wellness` tab pill, `CheckoutDrawer` timings + focus trap + `"Copied ✓"` + proof reveal, Home hero entry fade, global `prefers-reduced-motion: reduce`), switched Navbar/Footer to transparent `public/images/volea-logo.png`, updated `public/images/volea-favicon.png` with `#F7F5F0` bordered tile, verified `npm run test:all`, and merged `feat/phase-1-frontend` into `main` + pushed for Vercel deploy.
 - **Quick Test:** `npm run test:all` passes (`16/16` Vitest, clean `next build`, `4/4` Playwright E2E) — pre-computed assertions confirm `2 × ₱850 = ₱1,700` splits to `₱680` + `₱1,020` (and mixed `3–5 PM` = `₱1,500` → `₱600` + `₱900`); `/receipt/VL-8492` loads directly; Playwright E2E submits a Court 1 booking with a PNG proof, opens `/receipt/VL-XXXX`, survives a browser Refresh, and marks that court slot `Reserved` on `/pickleball`.
 
 #### Phase 2+: Live Client Backend *(Optional — Build Later Only When Needed)*
