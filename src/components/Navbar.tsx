@@ -37,9 +37,9 @@ export function Navbar() {
           className="justify-self-start flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
         >
           <img
-            src="/images/volea-logo.jpeg"
+            src="/images/volea-logo.png"
             alt="Volea logo"
-            className="mix-blend-multiply h-[40px] w-auto object-contain"
+            className="h-[30px] w-auto object-contain"
           />
           <span className="font-display font-bold text-[20px] leading-none tracking-[-0.02em] text-brand-navy">
             Volea
