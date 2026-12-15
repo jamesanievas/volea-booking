@@ -40,7 +40,7 @@ export default function HomePage() {
 
             <Link
               href="/wellness"
-              className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-[transform,background-color,color] duration-state-change ease-state-change whitespace-nowrap"
+              className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
             >
               <span>Explore Wellness</span>
             </Link>
@@ -299,7 +299,7 @@ export default function HomePage() {
               href={CLUB_CONTACT.messengerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 w-fit whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 w-fit whitespace-nowrap"
             >
               <span
                 className="material-symbols-outlined text-title-md"

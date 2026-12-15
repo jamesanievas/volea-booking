@@ -151,7 +151,7 @@ export function ClubAssistant() {
         onClick={() => setOpen(true)}
         aria-label="Open Volea AI Assistant"
         aria-expanded={open}
-        className="volea-ai-trigger justify-self-end inline-flex items-center gap-2 h-[38px] pl-1.5 pr-3 rounded-full border border-[#FFB347]/70 text-white font-label font-semibold text-[14px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500] focus-visible:ring-offset-2 whitespace-nowrap"
+        className="volea-ai-trigger justify-self-end inline-flex items-center gap-2 h-[38px] pl-1.5 pr-3 rounded-full border border-light-inverse-primary/70 text-white font-label font-semibold text-[14px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
       >
         <span className="relative z-10 w-[26px] h-[26px] rounded-full bg-white/20 ring-1 ring-white/40 text-white flex items-center justify-center shrink-0">
           <span
@@ -164,7 +164,7 @@ export function ClubAssistant() {
         <span className="relative z-10 whitespace-nowrap [text-shadow:0_1px_1px_rgba(124,45,18,0.28)]">
           Ask Volea
         </span>
-        <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-white text-[#E63900] font-label font-bold text-[10px] leading-none uppercase tracking-[0.05em] shadow-sm">
+        <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-white text-light-primary font-label font-bold text-[10px] leading-none uppercase tracking-[0.05em] shadow-sm">
           AI
         </span>
       </button>
@@ -199,7 +199,7 @@ export function ClubAssistant() {
             {/* Header */}
             <div className="px-5 py-4 bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF9400] to-[#E63900] text-white shadow-[0_2px_10px_rgba(255,85,0,0.35)] flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#DE591E] to-[#B53C0B] text-white shadow-[0_2px_10px_rgba(194,65,12,0.35)] flex items-center justify-center shrink-0">
                   <span
                     className="material-symbols-outlined text-[18px]"
                     aria-hidden="true"

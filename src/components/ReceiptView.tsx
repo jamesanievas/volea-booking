@@ -53,13 +53,13 @@ export function ReceiptView({ code }: { code: string }) {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/pickleball"
-              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion"
+              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               Book a Court
             </Link>
             <Link
               href="/receipt/VL-8492"
-              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change"
+              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               View Sample Receipt (VL-8492)
             </Link>

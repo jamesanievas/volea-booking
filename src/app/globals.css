@@ -34,12 +34,96 @@ body {
     transform var(--motion-state-change) var(--ease-state-change),
     background-color var(--motion-state-change) var(--ease-state-change),
     border-color var(--motion-state-change) var(--ease-state-change),
+    box-shadow var(--motion-state-change) var(--ease-state-change),
     color var(--motion-state-change) var(--ease-state-change),
     opacity var(--motion-state-change) var(--ease-state-change);
 }
 
 .cta-pill-motion:not(:disabled):active {
   transform: scale(0.97);
+}
+
+@property --pill-orbit {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes pill-orbit-spin {
+  from {
+    --pill-orbit: 0deg;
+  }
+  to {
+    --pill-orbit: 360deg;
+  }
+}
+
+.cta-pill-motion.rounded-full:not(.volea-ai-trigger) {
+  position: relative;
+  isolation: isolate;
+  --pill-orbit-tail: rgba(194, 65, 12, 0.16);
+  --pill-orbit-mid: #d64e15;
+  --pill-orbit-peak: #fdba74;
+}
+
+.cta-pill-motion.rounded-full.bg-light-primary:not(.volea-ai-trigger) {
+  background-image: linear-gradient(180deg, #cf4a12 0%, #bd3f0c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 12px rgba(194, 65, 12, 0.24);
+}
+
+.cta-pill-motion.rounded-full.bg-light-surface-container:not(.volea-ai-trigger) {
+  background-image: linear-gradient(180deg, #f5f1eb 0%, #e6e0d6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 1px 2px rgba(28, 25, 23, 0.06);
+  --pill-orbit-tail: rgba(194, 65, 12, 0.12);
+  --pill-orbit-mid: #c2410c;
+  --pill-orbit-peak: #e0622b;
+}
+
+.cta-pill-motion.rounded-full.bg-court-tint:not(.volea-ai-trigger) {
+  background-image: linear-gradient(180deg, #fff6f1 0%, #ffe3d4 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 1px 2px rgba(194, 65, 12, 0.08);
+  --pill-orbit-tail: rgba(194, 65, 12, 0.14);
+  --pill-orbit-mid: #c2410c;
+  --pill-orbit-peak: #de5a22;
+}
+
+.cta-pill-motion.rounded-full:not(.volea-ai-trigger)::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--pill-orbit),
+    transparent 0deg,
+    transparent 215deg,
+    var(--pill-orbit-tail) 250deg,
+    var(--pill-orbit-mid) 315deg,
+    var(--pill-orbit-peak) 348deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-state-change) var(--ease-state-change);
+}
+
+.cta-pill-motion.rounded-full:not(.volea-ai-trigger):active::before {
+  opacity: 0;
+  animation: none;
 }
 
 @keyframes ai-btn-sheen {
@@ -55,10 +139,10 @@ body {
 .volea-ai-trigger {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(125deg, #ff9400 0%, #ff5500 52%, #e63900 100%);
+  background: linear-gradient(125deg, #de591e 0%, #cf4a12 52%, #b53c0b 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 4px 16px rgba(255, 85, 0, 0.36);
+    0 4px 16px rgba(194, 65, 12, 0.38);
 }
 
 .volea-ai-trigger::after {
@@ -81,8 +165,8 @@ body {
   .volea-ai-trigger:hover {
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 6px 22px rgba(255, 85, 0, 0.5);
-    filter: brightness(1.04);
+      0 6px 22px rgba(194, 65, 12, 0.52);
+    filter: brightness(1.05);
   }
 }
 
@@ -295,8 +379,30 @@ body {
     transform: translateY(-1px);
   }
 
+  .cta-pill-motion.rounded-full.bg-light-primary:not(.volea-ai-trigger):not(:disabled):hover {
+    background-image: linear-gradient(180deg, #d95218 0%, #b33b0a 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 6px 16px rgba(194, 65, 12, 0.3);
+  }
+
+  .cta-pill-motion.rounded-full.bg-light-surface-container:not(.volea-ai-trigger):not(:disabled):hover {
+    background-image: linear-gradient(180deg, #efeae1 0%, #ded7cb 100%);
+  }
+
+  .cta-pill-motion.rounded-full.bg-court-tint:not(.volea-ai-trigger):not(:disabled):hover {
+    background-image: linear-gradient(180deg, #ffede4 0%, #ffd7c2 100%);
+  }
+
   .group:hover .card-media-zoom {
     transform: scale(1.03);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cta-pill-motion.rounded-full:not(.volea-ai-trigger):not(:disabled):hover::before {
+    opacity: 1;
+    animation: pill-orbit-spin 1.5s linear infinite;
   }
 }
 

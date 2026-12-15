@@ -403,7 +403,7 @@ export function WellnessBooking() {
                     type="button"
                     disabled={!hasOpenSlot}
                     onClick={() => openCoachCheckout(coach.id)}
-                    className="inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-full bg-court-tint text-brand-navy font-label font-semibold text-[13px] hover:bg-court-tint-hover active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color,color,opacity] duration-state-change ease-state-change whitespace-nowrap tabular-nums"
+                    className="inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-full bg-court-tint text-brand-navy font-label font-semibold text-[13px] hover:bg-court-tint-hover cta-pill-motion disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap tabular-nums"
                   >
                     <span>
                       {hasOpenSlot
