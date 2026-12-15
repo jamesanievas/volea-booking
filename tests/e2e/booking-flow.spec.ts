@@ -59,8 +59,8 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
 
     // Fill valid guest info and upload PNG fixture
     await drawer.getByLabel("Full Name").fill("Paolo Cruz");
-    await drawer.getByLabel(/Email/i).fill("paolo.cruz@mail.ph");
-    await drawer.getByLabel(/Mobile/i).fill("+63 917 123 4567");
+    await drawer.getByLabel(/Email/i).fill("paolo.cruz@example.com");
+    await drawer.getByLabel(/Mobile/i).fill("+63 900 123 4567");
     await drawer.locator('input[type="file"]').setInputFiles({
       name: "gcash-proof-680.png",
       mimeType: "image/png",

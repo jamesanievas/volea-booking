@@ -54,7 +54,7 @@ test.describe("Phase 0+1 smoke navigation", () => {
         route.heading,
       );
       await expect(page.locator("footer")).toContainText(
-        "Volea · Metro Manila, Philippines (PHP ₱)",
+        "Volea · Tanay, Rizal, Philippines (PHP ₱)",
       );
     }
 

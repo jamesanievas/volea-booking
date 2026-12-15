@@ -92,14 +92,14 @@ export const ALLOWED_PROOF_TYPES = new Set([
 ]);
 
 export const CLUB_CONTACT = {
-  address: "34th Street, Bonifacio Global City, Taguig, Metro Manila",
+  address: "Clubhouse Drive (Demo Location), Tanay, Rizal, Philippines",
   courtsHours: "Daily 6:00 AM – 10:00 PM",
   cafeHours: "Daily 6:30 AM – 9:30 PM",
-  phone: "+63 2 8842 9104",
-  email: "hello@voleaclub.ph",
-  messengerUrl: "https://m.me/voleaclub",
-  qrAccountName: "Volea Club",
-  qrAccountNumber: "0917 842 9104",
+  phone: "+63 2 8000 0000",
+  email: "hello@volea.example.com",
+  messengerUrl: "https://example.com/contact", // Replace with your portfolio or Messenger URL
+  qrAccountName: "Volea Club (Demo)",
+  qrAccountNumber: "0900 000 0000",
 } as const;
 
 export const COURTS: CourtInfo[] = [
@@ -340,8 +340,8 @@ export const SEEDED_RECEIPTS: Record<string, BookingRecord> = {
     kind: "court",
     status: "Pending Staff Verification",
     guestName: "Camille Santos",
-    guestEmail: "camille.santos@mail.ph",
-    guestMobile: "+63 917 555 0148",
+    guestEmail: "camille.santos@example.com",
+    guestMobile: "+63 900 000 0000",
     gcashRef: "904182736",
     proofFileName: "gcash-receipt-680.png",
     reservationTitle: "Court 1 — Indoor (2 Hours)",

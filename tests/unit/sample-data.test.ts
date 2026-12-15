@@ -140,8 +140,8 @@ describe("Checkout form & payment proof validation", () => {
 
     const valid = validateCheckoutForm({
       fullName: "Camille Santos",
-      email: "camille.santos@mail.ph",
-      mobile: "+63 917 555 0148",
+      email: "camille.santos@example.com",
+      mobile: "+63 900 000 0000",
       proofFile: { type: "image/png", size: 2048 },
     });
     expect(valid.valid).toBe(true);
@@ -177,8 +177,8 @@ describe("Seeded receipt & localStorage booking persistence", () => {
     const created = createBooking({
       kind: "court",
       guestName: "Paolo Cruz",
-      guestEmail: "paolo@mail.ph",
-      guestMobile: "+63 917 123 4567",
+      guestEmail: "paolo@example.com",
+      guestMobile: "+63 900 123 4567",
       proofFileName: "proof.png",
       reservationTitle: "Court 1 — Indoor (2 Hours)",
       scheduleLabel: "Sun, Dec 6 · 4:00 PM – 6:00 PM (Asia/Manila)",
@@ -204,8 +204,8 @@ describe("Seeded receipt & localStorage booking persistence", () => {
     createBooking({
       kind: "class",
       guestName: "Bea Lim",
-      guestEmail: "bea@mail.ph",
-      guestMobile: "09171234567",
+      guestEmail: "bea@example.com",
+      guestMobile: "09001234567",
       proofFileName: "proof.png",
       reservationTitle: "Pickleball Footwork Conditioning (2 Spots)",
       scheduleLabel: "Sun, Dec 6 · 5:30 – 6:30 PM (Asia/Manila)",

@@ -230,6 +230,12 @@ export function ReceiptView({ code }: { code: string }) {
             <span>Message on Messenger</span>
           </a>
         </div>
+
+        <p className="font-body text-[12px] leading-[1.45] text-light-outline pt-4 border-t border-light-outline-variant">
+          Portfolio concept demo — fictional venue in Tanay, Rizal. This receipt
+          is stored locally in your browser; no real reservation or payment was
+          processed.
+        </p>
       </section>
     </div>
   );

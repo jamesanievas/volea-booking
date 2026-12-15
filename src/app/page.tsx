@@ -5,7 +5,7 @@ import { CLUB_CONTACT } from "@/data/sample-data";
 export const metadata: Metadata = {
   title: "Volea — Pickleball, Wellness Studio & Cafe",
   description:
-    "Book an indoor pickleball court, join a studio wellness class, or unwind at Volea's courtside cafe in BGC, Metro Manila.",
+    "Book an indoor pickleball court, join a studio wellness class, or unwind at Volea's courtside cafe in Tanay, Rizal.",
 };
 
 export default function HomePage() {
@@ -15,7 +15,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-5 relative flex flex-col gap-6">
           <span className="font-label font-semibold text-[14px] text-light-on-surface-variant">
-            Metro Manila · Indoor Club · Open 6:00 AM – 10:00 PM
+            Tanay, Rizal · Indoor Club · Open 6:00 AM – 10:00 PM
           </span>
 
           <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">

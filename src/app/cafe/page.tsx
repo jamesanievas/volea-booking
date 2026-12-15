@@ -8,7 +8,7 @@ import {
 export const metadata: Metadata = {
   title: "Club Cafe — Volea",
   description:
-    "Courtside espresso, ceremonial matcha, cold brew tonics, and recovery bowls served fresh daily at Volea BGC.",
+    "Courtside espresso, ceremonial matcha, cold brew tonics, and recovery bowls served fresh daily at Volea Tanay, Rizal.",
 };
 
 export default function CafePage() {

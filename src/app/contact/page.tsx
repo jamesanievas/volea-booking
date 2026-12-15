@@ -4,7 +4,7 @@ import { CLUB_CONTACT } from "@/data/sample-data";
 export const metadata: Metadata = {
   title: "Contact & Location — Volea",
   description:
-    "Visit Volea at 34th Street, Bonifacio Global City, Taguig, Metro Manila or chat with our front desk on Facebook Messenger.",
+    "Visit Volea in Tanay, Rizal, Philippines (portfolio concept demo) or message our front desk.",
 };
 
 export default function ContactPage() {
@@ -15,7 +15,7 @@ export default function ContactPage() {
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-              Contact &amp; Location · Metro Manila
+              Contact &amp; Location · Tanay, Rizal
             </span>
             <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy">
               Visit Volea
@@ -100,14 +100,14 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Right Column (7 cols): BGC Vector Street Map + Parking/Drop-Off */}
+        {/* Right Column (7 cols): Conceptual Street Map + Parking/Drop-Off */}
         <div className="lg:col-span-7 bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-5">
           <div className="w-full aspect-[16/11] rounded-lg overflow-hidden bg-light-background border border-brand-navy/[0.06] relative">
             <svg
               viewBox="0 0 700 480"
               className="w-full h-full"
               role="img"
-              aria-label="Map of Volea at 34th Street and 9th Avenue, Bonifacio Global City"
+              aria-label="Conceptual neighborhood map for Volea in Tanay, Rizal"
             >
               <rect width="700" height="480" fill="#F7F5F0" />
               <rect x="24" y="24" width="164" height="110" rx="12" fill="#EFECE6" />
@@ -150,7 +150,7 @@ export default function ContactPage() {
                 fontWeight="600"
                 letterSpacing="0.02em"
               >
-                34th Street
+                Clubhouse Drive
               </text>
               <text
                 x="488"
@@ -160,7 +160,7 @@ export default function ContactPage() {
                 fontWeight="600"
                 letterSpacing="0.02em"
               >
-                34th Street
+                Clubhouse Drive
               </text>
               <text
                 x="488"
@@ -170,7 +170,7 @@ export default function ContactPage() {
                 fontWeight="600"
                 letterSpacing="0.02em"
               >
-                30th Street
+                South Street
               </text>
               <text
                 x="409"
@@ -181,7 +181,7 @@ export default function ContactPage() {
                 fontWeight="600"
                 transform="rotate(-90 409 84)"
               >
-                9th Avenue
+                Central Avenue
               </text>
               <text
                 x="550"
@@ -191,7 +191,7 @@ export default function ContactPage() {
                 fontSize="12"
                 fontWeight="600"
               >
-                BGC Park
+                Green Park
               </text>
             </svg>
 
@@ -201,7 +201,7 @@ export default function ContactPage() {
                   className="w-2 h-2 rounded-full bg-light-primary"
                   aria-hidden="true"
                 />
-                <span>Volea · BGC</span>
+                <span>Volea · Tanay</span>
               </div>
               <div className="w-0.5 h-3 bg-brand-navy" />
               <div className="w-3 h-3 rounded-full bg-brand-navy ring-4 ring-white shadow-selected-charcoal" />
@@ -214,17 +214,17 @@ export default function ContactPage() {
                 Basement Parking
               </span>
               <p className="font-body text-[13px] text-light-on-surface-variant">
-                Dedicated guest slots via 34th Street ramp; direct elevator to
-                courts.
+                Dedicated guest parking via the main entrance ramp with direct
+                access to the indoor courts.
               </p>
             </div>
             <div className="bg-light-background rounded-md p-4 flex flex-col gap-1">
               <span className="font-title font-semibold text-[15px] text-brand-navy">
-                Grab &amp; Drop-Off Bay
+                Drop-Off Bay
               </span>
               <p className="font-body text-[13px] text-light-on-surface-variant">
-                Covered main lobby drop-off along 34th Street, 10 steps from
-                check-in.
+                Covered main lobby drop-off bay, steps away from the front
+                check-in desk.
               </p>
             </div>
           </div>

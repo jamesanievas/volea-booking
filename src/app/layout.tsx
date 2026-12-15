@@ -21,7 +21,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Volea — Pickleball, Wellness Studio & Cafe",
   description:
-    "Indoor pickleball courts, studio wellness classes, and a courtside walk-in cafe in BGC, Metro Manila.",
+    "Indoor pickleball courts, studio wellness classes, and a courtside walk-in cafe in Tanay, Rizal.",
 };
 
 export default function RootLayout({

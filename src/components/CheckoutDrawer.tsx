@@ -335,8 +335,8 @@ export function CheckoutDrawer({
             </svg>
           </div>
           <div className="flex flex-col gap-1.5 flex-1">
-            <span className="font-label text-label-sm text-light-on-surface-variant">
-              Scan with GCash or Maya
+            <span className="font-label text-label-sm text-light-primary">
+              Demo QR — Do not send real funds
             </span>
             <span className="font-title text-title-md text-brand-navy">
               {CLUB_CONTACT.qrAccountName}
@@ -402,7 +402,7 @@ export function CheckoutDrawer({
               id="guest-email"
               name="email"
               type="email"
-              placeholder="camille.santos@mail.ph"
+              placeholder="camille.santos@example.com"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -436,7 +436,7 @@ export function CheckoutDrawer({
                 id="guest-mobile"
                 name="mobile"
                 type="tel"
-                placeholder="+63 917 555 0148"
+                placeholder="+63 900 000 0000"
                 value={mobile}
                 onChange={(e) => {
                   setMobile(e.target.value);
@@ -548,6 +548,11 @@ export function CheckoutDrawer({
               {formatPhp(selection.depositPhp)}
             </span>
           </button>
+
+          <p className="font-body text-[12px] leading-[1.45] text-light-outline text-center">
+            Portfolio concept demo — fictional venue in Tanay, Rizal. Placeholder
+            QR only; no real bookings, charges, or personal data are transmitted.
+          </p>
         </form>
       </aside>
     </div>

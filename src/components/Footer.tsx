@@ -17,7 +17,7 @@ export function Footer() {
             className="mix-blend-multiply h-7 w-auto object-contain"
           />
           <span className="font-body text-body-sm text-light-on-surface-variant">
-            Volea · Metro Manila, Philippines (PHP ₱)
+            Volea · Tanay, Rizal, Philippines (PHP ₱)
           </span>
         </div>
 
