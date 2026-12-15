@@ -61,15 +61,45 @@ export interface DepositSplit {
   venueBalance: number;
 }
 
+export type BookingStatus =
+  | "Confirmed (40% Paid)"
+  | "Completed (100% Paid)"
+  | "Cancelled / Refunded";
+
+export type PaymentMethod = "QRPh" | "GCash" | "Maya";
+
+export interface BookingMessage {
+  id: string;
+  bookingCode: string;
+  sender: "guest" | "staff" | "system";
+  senderLabel: string;
+  text: string;
+  createdAt: string;
+  readByStaff?: boolean;
+}
+
+export interface RevenueSummary {
+  verifiedDepositPhp: number;
+  pendingVenueBalancePhp: number;
+  venueCollectedPhp: number;
+  totalCollectedPhp: number;
+  confirmedCount: number;
+  completedCount: number;
+  cancelledCount: number;
+}
+
 export interface BookingRecord {
   code: string;
   kind: "court" | "class" | "coach";
-  status: "Pending Staff Verification";
+  status: BookingStatus;
   guestName: string;
   guestEmail: string;
   guestMobile: string;
-  gcashRef?: string;
-  proofFileName: string;
+  paymentMethod: PaymentMethod;
+  paymentRef: string;
+  webhookVerifiedAt: string;
+  confirmationEmailSent?: boolean;
+  statusNote?: string;
   reservationTitle: string;
   scheduleLabel: string;
   totalPhp: number;
@@ -84,12 +114,7 @@ export interface BookingRecord {
   coachId?: string;
   coachSlot?: string;
   createdAt?: string;
-}
-
-export interface ProofFileMeta {
-  type: string;
-  size: number;
-  name?: string;
+  updatedAt?: string;
 }
 
 export interface CourtAvailabilityItem {
@@ -123,6 +148,10 @@ export interface WaitlistEntry {
 }
 
 export const STORAGE_KEY = "volea_demo_bookings_v1";
+export const OVERRIDE_STORAGE_KEY = "volea_demo_booking_overrides_v1";
+export const CHAT_STORAGE_KEY = "volea_demo_booking_messages_v1";
+export const ADMIN_SESSION_KEY = "volea_demo_admin_session_v1";
+export const DEMO_ADMIN_PASSCODE = "VOLEA-2026";
 export const WAITLIST_STORAGE_KEY = "volea_demo_waitlist_v1";
 export const MAX_PROOF_BYTES = 5 * 1024 * 1024;
 export const MAX_COURT_HOURS = 4;
@@ -529,12 +558,14 @@ export const SEEDED_RECEIPTS: Record<string, BookingRecord> = {
   "VL-8492": {
     code: "VL-8492",
     kind: "court",
-    status: "Pending Staff Verification",
+    status: "Confirmed (40% Paid)",
     guestName: "Camille Santos",
     guestEmail: "camille.santos@example.com",
     guestMobile: "+63 900 000 0000",
-    gcashRef: "904182736",
-    proofFileName: "gcash-receipt-680.png",
+    paymentMethod: "QRPh",
+    paymentRef: "QRPH-DEMO-8492",
+    webhookVerifiedAt: "2026-12-16T08:00:00.000Z",
+    confirmationEmailSent: true,
     reservationTitle: "Court 1 · Indoor (2 Hours)",
     scheduleLabel: "Sample Booking · 4:00 PM – 6:00 PM (Asia/Manila)",
     totalPhp: 1700,
@@ -698,35 +729,10 @@ export function validatePhMobile(raw: string): boolean {
   return /^(\+?63|0)9\d{9}$/.test(cleaned);
 }
 
-export function validateProofFile(
-  file: ProofFileMeta | null,
-): { valid: boolean; error?: string } {
-  if (!file) {
-    return {
-      valid: false,
-      error: "Upload or paste a GCash/Maya payment screenshot.",
-    };
-  }
-  if (!ALLOWED_PROOF_TYPES.has(file.type)) {
-    return {
-      valid: false,
-      error: "Only JPG, PNG, or WebP screenshots are accepted.",
-    };
-  }
-  if (file.size <= 0 || file.size > MAX_PROOF_BYTES) {
-    return {
-      valid: false,
-      error: "Screenshot must be 5MB or smaller.",
-    };
-  }
-  return { valid: true };
-}
-
 export function validateCheckoutForm(input: {
   fullName: string;
   email: string;
   mobile: string;
-  proofFile: ProofFileMeta | null;
 }): { valid: boolean; errors: Record<string, string> } {
   const errors: Record<string, string> = {};
 
@@ -736,19 +742,20 @@ export function validateCheckoutForm(input: {
 
   const emailTrimmed = input.email.trim();
   if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
-    errors.email = "Enter a valid email address for your receipt link.";
+    errors.email = "Enter a valid email address for your confirmation pass.";
   }
 
   if (!validatePhMobile(input.mobile)) {
     errors.mobile = "Enter a valid PH mobile number (+63 9XX or 09XX).";
   }
 
-  const proofCheck = validateProofFile(input.proofFile);
-  if (!proofCheck.valid && proofCheck.error) {
-    errors.proofFile = proofCheck.error;
-  }
-
   return { valid: Object.keys(errors).length === 0, errors };
+}
+
+export function generatePaymentRef(method: PaymentMethod = "QRPh"): string {
+  const prefix = method === "QRPh" ? "QRPH" : method.toUpperCase();
+  const suffix = Math.floor(100000 + Math.random() * 900000);
+  return `${prefix}-${suffix}`;
 }
 
 function readStorage(): BookingRecord[] {
@@ -760,6 +767,61 @@ function readStorage(): BookingRecord[] {
     return Array.isArray(parsed) ? (parsed as BookingRecord[]) : [];
   } catch {
     return [];
+  }
+}
+
+interface BookingOverride {
+  status: BookingStatus;
+  statusNote?: string;
+  updatedAt: string;
+}
+
+function readOverrides(): Record<string, BookingOverride> {
+  if (typeof globalThis.localStorage === "undefined") return {};
+  try {
+    const raw = globalThis.localStorage.getItem(OVERRIDE_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object"
+      ? (parsed as Record<string, BookingOverride>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeOverrides(overrides: Record<string, BookingOverride>): void {
+  if (typeof globalThis.localStorage === "undefined") return;
+  try {
+    globalThis.localStorage.setItem(
+      OVERRIDE_STORAGE_KEY,
+      JSON.stringify(overrides),
+    );
+  } catch {
+    // Ignore quota errors in private browsing demo mode
+  }
+}
+
+function readChatMap(): Record<string, BookingMessage[]> {
+  if (typeof globalThis.localStorage === "undefined") return {};
+  try {
+    const raw = globalThis.localStorage.getItem(CHAT_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object"
+      ? (parsed as Record<string, BookingMessage[]>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeChatMap(map: Record<string, BookingMessage[]>): void {
+  if (typeof globalThis.localStorage === "undefined") return;
+  try {
+    globalThis.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore quota errors in private browsing demo mode
   }
 }
 
@@ -775,7 +837,176 @@ function writeStorage(bookings: BookingRecord[]): void {
 export function resetBookingStorage(): void {
   if (typeof globalThis.localStorage === "undefined") return;
   globalThis.localStorage.removeItem(STORAGE_KEY);
+  globalThis.localStorage.removeItem(OVERRIDE_STORAGE_KEY);
+  globalThis.localStorage.removeItem(CHAT_STORAGE_KEY);
   globalThis.localStorage.removeItem(WAITLIST_STORAGE_KEY);
+}
+
+export function canTransitionBookingStatus(
+  from: BookingStatus,
+  to: BookingStatus,
+): boolean {
+  if (from === "Confirmed (40% Paid)") {
+    return to === "Completed (100% Paid)" || to === "Cancelled / Refunded";
+  }
+  return false;
+}
+
+export function calculateRevenueSummary(
+  bookings: BookingRecord[],
+): RevenueSummary {
+  const summary: RevenueSummary = {
+    verifiedDepositPhp: 0,
+    pendingVenueBalancePhp: 0,
+    venueCollectedPhp: 0,
+    totalCollectedPhp: 0,
+    confirmedCount: 0,
+    completedCount: 0,
+    cancelledCount: 0,
+  };
+
+  for (const b of bookings) {
+    if (b.status === "Confirmed (40% Paid)") {
+      summary.verifiedDepositPhp += b.depositPhp;
+      summary.pendingVenueBalancePhp += b.venueBalancePhp;
+      summary.totalCollectedPhp += b.depositPhp;
+      summary.confirmedCount += 1;
+    } else if (b.status === "Completed (100% Paid)") {
+      summary.verifiedDepositPhp += b.depositPhp;
+      summary.venueCollectedPhp += b.venueBalancePhp;
+      summary.totalCollectedPhp += b.depositPhp + b.venueBalancePhp;
+      summary.completedCount += 1;
+    } else {
+      summary.cancelledCount += 1;
+    }
+  }
+
+  return summary;
+}
+
+export function getAllBookings(): BookingRecord[] {
+  const stored = readStorage().slice().reverse();
+  const storedCodes = new Set(stored.map((b) => b.code.toUpperCase()));
+  const overrides = readOverrides();
+  const seeded = Object.values(SEEDED_RECEIPTS)
+    .filter((b) => !storedCodes.has(b.code.toUpperCase()))
+    .map((b) => {
+      const ov = overrides[b.code.toUpperCase()];
+      return ov ? { ...b, ...ov } : b;
+    });
+  return [...stored, ...seeded];
+}
+
+export function getBookingMessages(code: string): BookingMessage[] {
+  const normalized = code.trim().toUpperCase();
+  return readChatMap()[normalized] ?? [];
+}
+
+export function appendBookingMessage(
+  code: string,
+  sender: "guest" | "staff" | "system",
+  text: string,
+  senderLabel?: string,
+): BookingMessage | null {
+  const cleaned = text.trim();
+  if (!cleaned) return null;
+  const normalized = code.trim().toUpperCase();
+  const map = readChatMap();
+  const existing = map[normalized] ?? [];
+  const defaultLabel =
+    sender === "staff"
+      ? "Volea Front Desk"
+      : sender === "system"
+        ? "Booking Update"
+        : "Guest";
+  const msg: BookingMessage = {
+    id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    bookingCode: normalized,
+    sender,
+    senderLabel: senderLabel?.trim() || defaultLabel,
+    text: cleaned,
+    createdAt: new Date().toISOString(),
+    readByStaff: sender !== "guest",
+  };
+  map[normalized] = [...existing, msg];
+  writeChatMap(map);
+  return msg;
+}
+
+export function markBookingMessagesRead(code: string): void {
+  const normalized = code.trim().toUpperCase();
+  const map = readChatMap();
+  const existing = map[normalized];
+  if (!existing || existing.every((m) => m.readByStaff)) return;
+  map[normalized] = existing.map((m) => ({ ...m, readByStaff: true }));
+  writeChatMap(map);
+}
+
+export function getUnreadMessageCount(code?: string): number {
+  const map = readChatMap();
+  if (code) {
+    const list = map[code.trim().toUpperCase()] ?? [];
+    return list.filter((m) => m.sender === "guest" && !m.readByStaff).length;
+  }
+  return Object.values(map)
+    .flat()
+    .filter((m) => m.sender === "guest" && !m.readByStaff).length;
+}
+
+export function updateBookingStatus(
+  code: string,
+  nextStatus: BookingStatus,
+  note?: string,
+): { ok: boolean; booking?: BookingRecord; error?: string } {
+  const normalized = code.trim().toUpperCase();
+  const current = getBookingByCode(normalized);
+  if (!current) {
+    return { ok: false, error: "Booking not found." };
+  }
+  if (!canTransitionBookingStatus(current.status, nextStatus)) {
+    return {
+      ok: false,
+      error: `Cannot move booking from "${current.status}" to "${nextStatus}".`,
+    };
+  }
+  const trimmedNote = note?.trim();
+  if (nextStatus === "Cancelled / Refunded" && !trimmedNote) {
+    return {
+      ok: false,
+      error: "Please provide a reason for cancelling or refunding this booking.",
+    };
+  }
+
+  const nowIso = new Date().toISOString();
+  const updated: BookingRecord = {
+    ...current,
+    status: nextStatus,
+    statusNote: trimmedNote || current.statusNote,
+    updatedAt: nowIso,
+  };
+
+  const stored = readStorage();
+  const idx = stored.findIndex((b) => b.code.toUpperCase() === normalized);
+  if (idx >= 0) {
+    stored[idx] = updated;
+    writeStorage(stored);
+  } else {
+    const overrides = readOverrides();
+    overrides[normalized] = {
+      status: nextStatus,
+      statusNote: updated.statusNote,
+      updatedAt: nowIso,
+    };
+    writeOverrides(overrides);
+  }
+
+  const systemText =
+    nextStatus === "Completed (100% Paid)"
+      ? "Guest checked in and 60% venue balance settled. Booking paid in full."
+      : `Booking cancelled / refunded by front desk. Reason: ${trimmedNote}`;
+
+  appendBookingMessage(normalized, "system", systemText);
+  return { ok: true, booking: updated };
 }
 
 export function getStoredBookings(): BookingRecord[] {
@@ -792,7 +1023,13 @@ export function generateBookingCode(existingCodes: Set<string>): string {
 }
 
 export function createBooking(
-  draft: Omit<BookingRecord, "code" | "status">,
+  draft: Omit<
+    BookingRecord,
+    "code" | "status" | "paymentMethod" | "paymentRef" | "webhookVerifiedAt"
+  > & {
+    paymentMethod?: PaymentMethod;
+    paymentRef?: string;
+  },
   forcedCode?: string,
 ): BookingRecord {
   const stored = readStorage();
@@ -800,13 +1037,25 @@ export function createBooking(
     ...Object.keys(SEEDED_RECEIPTS),
     ...stored.map((b) => b.code),
   ]);
+  const nowIso = new Date().toISOString();
+  const method = draft.paymentMethod ?? "QRPh";
+  const paymentRef = draft.paymentRef ?? generatePaymentRef(method);
   const record: BookingRecord = {
     ...draft,
     code: forcedCode ?? generateBookingCode(existingCodes),
-    status: "Pending Staff Verification",
-    createdAt: draft.createdAt ?? new Date().toISOString(),
+    status: "Confirmed (40% Paid)",
+    paymentMethod: method,
+    paymentRef,
+    webhookVerifiedAt: nowIso,
+    confirmationEmailSent: true,
+    createdAt: draft.createdAt ?? nowIso,
   };
   writeStorage([...stored, record]);
+  appendBookingMessage(
+    record.code,
+    "system",
+    `40% deposit verified automatically via ${method} webhook (${paymentRef}). Confirmation pass emailed to ${record.guestEmail}.`,
+  );
   return record;
 }
 
@@ -814,14 +1063,21 @@ export function getBookingByCode(code: string): BookingRecord | null {
   const normalized = code.trim().toUpperCase();
   const stored = readStorage().find((b) => b.code.toUpperCase() === normalized);
   if (stored) return stored;
-  return SEEDED_RECEIPTS[normalized] ?? null;
+  const seeded = SEEDED_RECEIPTS[normalized];
+  if (!seeded) return null;
+  const ov = readOverrides()[normalized];
+  return ov ? { ...seeded, ...ov } : seeded;
 }
 
 export function getReservedCourtHours(courtId: string, dateId: string): number[] {
   const seeded = getSeededReservedCourtHours(courtId, dateId);
   const dynamic = readStorage()
     .filter(
-      (b) => b.kind === "court" && b.courtId === courtId && b.dateId === dateId,
+      (b) =>
+        b.kind === "court" &&
+        b.courtId === courtId &&
+        b.dateId === dateId &&
+        b.status !== "Cancelled / Refunded",
     )
     .flatMap((b) => b.hours ?? []);
   return Array.from(new Set([...seeded, ...dynamic])).sort((a, b) => a - b);
@@ -857,7 +1113,11 @@ export function getRemainingClassSpots(classId: string, dateId: string): number 
   const seeded = getSeededClassBooked(classId, dateId, cls.capacity);
   const dynamic = readStorage()
     .filter(
-      (b) => b.kind === "class" && b.classId === classId && b.dateId === dateId,
+      (b) =>
+        b.kind === "class" &&
+        b.classId === classId &&
+        b.dateId === dateId &&
+        b.status !== "Cancelled / Refunded",
     )
     .reduce((sum, b) => sum + (b.spots ?? 0), 0);
   return Math.max(0, cls.capacity - seeded - dynamic);
@@ -873,7 +1133,11 @@ export function getTotalRemainingWellnessSpots(dateId: string): number {
 export function getBookedCoachSlots(coachId: string, dateId: string): string[] {
   return readStorage()
     .filter(
-      (b) => b.kind === "coach" && b.coachId === coachId && b.dateId === dateId,
+      (b) =>
+        b.kind === "coach" &&
+        b.coachId === coachId &&
+        b.dateId === dateId &&
+        b.status !== "Cancelled / Refunded",
     )
     .map((b) => b.coachSlot)
     .filter((slot): slot is string => Boolean(slot));

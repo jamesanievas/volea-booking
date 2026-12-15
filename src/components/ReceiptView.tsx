@@ -3,12 +3,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
+import { BookingChatPanel } from "@/components/BookingChatPanel";
+import { getStatusBadgeClass } from "@/components/BookingDetailDrawer";
 import { CalendarIcon, ChatBubbleIcon, SearchIcon } from "@/components/Icons";
 import {
+  appendBookingMessage,
+  type BookingMessage,
   type BookingRecord,
   buildBookingIcs,
   formatPhp,
   getBookingByCode,
+  getBookingMessages,
   SEEDED_RECEIPTS,
 } from "@/data/sample-data";
 
@@ -22,11 +27,24 @@ export function ReceiptView({ code }: { code: string }) {
     Boolean(SEEDED_RECEIPTS[normalized]),
   );
   const [lookupInput, setLookupInput] = useState("");
+  const [messages, setMessages] = useState<BookingMessage[]>([]);
 
   useEffect(() => {
-    setBooking(getBookingByCode(normalized));
-    setCheckedStorage(true);
+    const sync = () => {
+      setBooking(getBookingByCode(normalized));
+      setMessages(getBookingMessages(normalized));
+      setCheckedStorage(true);
+    };
+    sync();
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, [normalized]);
+
+  function handleGuestMessage(text: string) {
+    if (!booking) return;
+    appendBookingMessage(booking.code, "guest", text, booking.guestName);
+    setMessages(getBookingMessages(booking.code));
+  }
 
   function handleDownloadIcs() {
     if (!booking) return;
@@ -123,16 +141,21 @@ export function ReceiptView({ code }: { code: string }) {
         {/* Status Banner */}
         <div className="flex flex-col gap-2 pb-5 border-b border-light-outline-variant">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="px-3.5 py-1.5 rounded-btn bg-light-surface-container text-brand-navy font-label font-semibold text-[14px]">
+            <span
+              className={`px-3.5 py-1.5 rounded-full font-label font-semibold text-[13px] ${getStatusBadgeClass(booking.status)}`}
+            >
               {booking.status}
             </span>
             <span className="font-body text-[14px] text-light-on-surface-variant">
               Digital Guest Pass
             </span>
           </div>
-          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-            A formal confirmation would be sent to {booking.guestEmail} once
-            reception verifies the reservation deposit.
+          <p className="font-body text-[15px] font-normal leading-[1.55] text-light-on-surface-variant">
+            {booking.status === "Confirmed (40% Paid)"
+              ? `40% deposit auto-verified via ${booking.paymentMethod} (${booking.paymentRef}). A confirmation pass has been sent to ${booking.guestEmail} (demo). Settle the remaining ${formatPhp(booking.venueBalancePhp)} upon arrival.`
+              : booking.status === "Completed (100% Paid)"
+                ? "Checked in and paid in full. Thank you for playing at Volea."
+                : `This booking was cancelled or refunded.${booking.statusNote ? ` Reason: ${booking.statusNote}` : ""} The reserved slot has been released.`}
           </p>
         </div>
 
@@ -230,6 +253,14 @@ export function ReceiptView({ code }: { code: string }) {
             </span>
           </div>
         </div>
+
+        {/* Direct Front-Desk Chat (No Account Required) */}
+        <BookingChatPanel
+          bookingCode={booking.code}
+          role="guest"
+          messages={messages}
+          onSend={handleGuestMessage}
+        />
 
         {/* Actions: Calendar (.ics) + Concierge */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

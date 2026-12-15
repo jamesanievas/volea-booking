@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { AdminDashboard } from "@/components/AdminDashboard";
 
 export const metadata: Metadata = {
-  title: "Demo Admin",
+  title: "Front Desk Admin",
   description:
-    "Concept front-desk dashboard showing today's court occupancy and demo bookings.",
+    "Protected front-desk dashboard for verifying 40% deposits, tracking 60% venue balances, and messaging guests.",
 };
 
 export default function AdminPage() {

@@ -78,27 +78,18 @@ test.describe("Guest booking & receipt E2E", () => {
 
     // Blank submission shows inline errors and stays in drawer
     await drawer
-      .getByRole("button", { name: /Complete Reservation/i })
+      .getByRole("button", { name: /Pay via QRPh/i })
       .click();
     await expect(drawer).toContainText("Enter your full name.");
-    await expect(drawer).toContainText(
-      "Upload or paste a GCash/Maya payment screenshot.",
-    );
+    await expect(drawer).toContainText("Enter a valid email address");
 
-    // Fill valid guest info and upload PNG fixture
+    // Fill valid guest info (zero screenshot upload required)
     await drawer.getByLabel("Full Name").fill("Paolo Cruz");
     await drawer.getByLabel(/Email/i).fill("paolo.cruz@example.com");
     await drawer.getByLabel(/Mobile/i).fill("+63 900 123 4567");
-    await drawer.locator('input[type="file"]').setInputFiles({
-      name: "gcash-proof-680.png",
-      mimeType: "image/png",
-      buffer: TINY_PNG_BUFFER,
-    });
-
-    await expect(drawer).toContainText("gcash-proof-680.png");
 
     await drawer
-      .getByRole("button", { name: /Complete Reservation/i })
+      .getByRole("button", { name: /Pay via QRPh/i })
       .click();
 
     await expect(page).toHaveURL(/\/receipt\/VL-\d{4}$/);
@@ -108,6 +99,7 @@ test.describe("Guest booking & receipt E2E", () => {
     expect(codeText).toMatch(/^VL-\d{4}$/);
 
     await expect(page.locator("main")).toContainText("Paolo Cruz");
+    await expect(page.locator("main")).toContainText("Confirmed (40% Paid)");
 
     // Survives hard browser refresh
     await page.reload();

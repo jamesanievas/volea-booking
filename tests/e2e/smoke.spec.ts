@@ -78,6 +78,10 @@ test.describe("Phase 0+1 smoke navigation", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("VL-8492");
 
     await page.goto("/admin");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Staff Admin Sign In",
+    );
+    await page.getByRole("button", { name: /Enter Demo Front Desk/i }).click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Club Occupancy & Bookings",
     );

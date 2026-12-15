@@ -22,7 +22,6 @@ import {
   toggleCourtSlot,
   validateCheckoutForm,
   validateCourtSelection,
-  validateProofFile,
   validateWellnessSpots,
 } from "@/data/sample-data";
 
@@ -135,11 +134,13 @@ describe("Live Manila dates, deterministic seeding & .ics", () => {
     const ics = buildBookingIcs({
       code: "VL-8492",
       kind: "court",
-      status: "Pending Staff Verification",
+      status: "Confirmed (40% Paid)",
       guestName: "Camille Santos",
       guestEmail: "camille@example.com",
       guestMobile: "+63 900 000 0000",
-      proofFileName: "proof.png",
+      paymentMethod: "QRPh",
+      paymentRef: "QRPH-DEMO-8492",
+      webhookVerifiedAt: "2026-12-16T08:00:00.000Z",
       reservationTitle: "Court 1 · Indoor (2 Hours)",
       scheduleLabel: "Sample · 4:00 – 6:00 PM",
       totalPhp: 1700,
@@ -195,34 +196,22 @@ describe("Wellness class spot capacity", () => {
   });
 });
 
-describe("Checkout form & payment proof validation", () => {
-  it("validates proof file type (JPG/PNG/WebP) and size (<= 5MB)", () => {
-    expect(validateProofFile(null).valid).toBe(false);
-    expect(validateProofFile({ type: "application/pdf", size: 1024 }).valid).toBe(false);
-    expect(validateProofFile({ type: "image/png", size: 5 * 1024 * 1024 + 1 }).valid).toBe(false);
-    expect(validateProofFile({ type: "image/png", size: 412 * 1024 }).valid).toBe(true);
-    expect(validateProofFile({ type: "image/jpeg", size: 1024 }).valid).toBe(true);
-    expect(validateProofFile({ type: "image/webp", size: 1024 }).valid).toBe(true);
-  });
-
-  it("rejects blank name/email, invalid PH mobile, or missing proof", () => {
+describe("Checkout form validation (zero screenshot upload required)", () => {
+  it("rejects blank name/email or invalid PH mobile and accepts valid guest details", () => {
     const invalid = validateCheckoutForm({
       fullName: "   ",
       email: "not-an-email",
       mobile: "12345",
-      proofFile: null,
     });
     expect(invalid.valid).toBe(false);
     expect(invalid.errors.fullName).toBeDefined();
     expect(invalid.errors.email).toBeDefined();
     expect(invalid.errors.mobile).toBeDefined();
-    expect(invalid.errors.proofFile).toBeDefined();
 
     const valid = validateCheckoutForm({
       fullName: "Camille Santos",
       email: "camille.santos@example.com",
       mobile: "+63 900 000 0000",
-      proofFile: { type: "image/png", size: 2048 },
     });
     expect(valid.valid).toBe(true);
     expect(valid.errors).toEqual({});
@@ -261,7 +250,6 @@ describe("Seeded receipt & localStorage booking persistence", () => {
       guestName: "Paolo Cruz",
       guestEmail: "paolo@example.com",
       guestMobile: "+63 900 123 4567",
-      proofFileName: "proof.png",
       reservationTitle: "Court 1 · Indoor (1 Hour)",
       scheduleLabel: "Sun, Dec 20 · 1 hr (Asia/Manila)",
       totalPhp: 850,
@@ -290,7 +278,6 @@ describe("Seeded receipt & localStorage booking persistence", () => {
         guestName: "Bea Lim",
         guestEmail: "bea@example.com",
         guestMobile: "09001234567",
-        proofFileName: "proof.png",
         reservationTitle: "Pickleball Footwork Conditioning (1 Spot)",
         scheduleLabel: "Sun, Dec 20 · 5:30 – 6:30 PM (Asia/Manila)",
         totalPhp: 850,
@@ -322,7 +309,6 @@ describe("Seeded receipt & localStorage booking persistence", () => {
       guestName: "Bea Lim",
       guestEmail: "bea@example.com",
       guestMobile: "09001234567",
-      proofFileName: "proof.png",
       reservationTitle: `${coach.name} · 1-on-1 Session (1 Hour)`,
       scheduleLabel: `Sun, Dec 20 · ${coach.slots[0]} (Asia/Manila)`,
       totalPhp: coach.pricePhp,

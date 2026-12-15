@@ -1,21 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { CloseIcon, LockIcon } from "@/components/Icons";
 import {
-  type ChangeEvent,
-  type FormEvent,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import { CloseIcon, LockIcon, UploadIcon } from "@/components/Icons";
-import {
-  CLUB_CONTACT,
   createBooking,
   formatPhp,
   HOLD_DURATION_SECONDS,
+  type PaymentMethod,
   validateCheckoutForm,
-  validateProofFile,
 } from "@/data/sample-data";
 
 export interface CheckoutSelection {
@@ -44,11 +37,11 @@ interface CheckoutDrawerProps {
   selection: CheckoutSelection | null;
 }
 
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
+const PAYMENT_METHODS: { id: PaymentMethod; label: string; hint: string }[] = [
+  { id: "QRPh", label: "QRPh", hint: "Any PH bank or e-wallet" },
+  { id: "GCash", label: "GCash", hint: "Direct GCash app" },
+  { id: "Maya", label: "Maya", hint: "Direct Maya app" },
+];
 
 export function CheckoutDrawer({
   open,
@@ -56,9 +49,7 @@ export function CheckoutDrawer({
   selection,
 }: CheckoutDrawerProps) {
   const router = useRouter();
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const [mounted, setMounted] = useState(open);
@@ -67,11 +58,8 @@ export function CheckoutDrawer({
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
-  const [gcashRef, setGcashRef] = useState("");
-  const [proofFile, setProofFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("QRPh");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [holdSeconds, setHoldSeconds] = useState(HOLD_DURATION_SECONDS);
 
@@ -106,22 +94,6 @@ export function CheckoutDrawer({
   }, [open]);
 
   useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!proofFile) {
-      setPreviewUrl(null);
-      return;
-    }
-    const url = URL.createObjectURL(proofFile);
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [proofFile]);
-
-  useEffect(() => {
     if (!open || !mounted) return;
 
     const panel = panelRef.current;
@@ -154,62 +126,11 @@ export function CheckoutDrawer({
       }
     }
 
-    function handlePaste(e: ClipboardEvent) {
-      const items = e.clipboardData?.items;
-      if (!items) return;
-      for (const item of Array.from(items)) {
-        if (item.type.startsWith("image/")) {
-          const pasted = item.getAsFile();
-          if (pasted) {
-            applyProofFile(pasted);
-            break;
-          }
-        }
-      }
-    }
-
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("paste", handlePaste);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("paste", handlePaste);
     };
   }, [open, mounted, onClose]);
-
-  function applyProofFile(file: File | null) {
-    const check = validateProofFile(file);
-    if (!check.valid) {
-      setProofFile(null);
-      setErrors((prev) => ({
-        ...prev,
-        proofFile: check.error ?? "Invalid payment proof file.",
-      }));
-      return;
-    }
-    setProofFile(file);
-    setErrors((prev) => {
-      const next = { ...prev };
-      delete next.proofFile;
-      return next;
-    });
-  }
-
-  function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0] ?? null;
-    if (file) applyProofFile(file);
-  }
-
-  async function handleCopyNumber() {
-    const rawNumber = CLUB_CONTACT.qrAccountNumber.replace(/\s+/g, "");
-    try {
-      await navigator.clipboard.writeText(rawNumber);
-    } catch {
-      // Fallback ignored in restricted clipboard contexts
-    }
-    setCopied(true);
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => setCopied(false), 1500);
-  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -219,7 +140,6 @@ export function CheckoutDrawer({
       fullName,
       email,
       mobile,
-      proofFile,
     });
 
     if (!result.valid) {
@@ -229,6 +149,7 @@ export function CheckoutDrawer({
 
     setSubmitting(true);
     let apiCode: string | undefined;
+    let apiPaymentRef: string | undefined;
     try {
       const res = await fetch("/api/bookings", {
         method: "POST",
@@ -238,10 +159,7 @@ export function CheckoutDrawer({
           guestName: fullName.trim(),
           guestEmail: email.trim(),
           guestMobile: mobile.trim(),
-          gcashRef: gcashRef.trim() || undefined,
-          proofFileName: proofFile?.name || "payment-proof.png",
-          proofFileType: proofFile?.type || "image/png",
-          proofFileSize: proofFile?.size || 1024,
+          paymentMethod,
           dateId: selection.dateId,
           courtId: selection.courtId,
           hours: selection.hours,
@@ -252,8 +170,12 @@ export function CheckoutDrawer({
         }),
       });
       if (res.ok) {
-        const data = (await res.json()) as { code?: string };
+        const data = (await res.json()) as {
+          code?: string;
+          paymentRef?: string;
+        };
         apiCode = data.code;
+        apiPaymentRef = data.paymentRef;
       }
     } catch {
       // Fallback to local demo code if offline
@@ -267,8 +189,8 @@ export function CheckoutDrawer({
         guestName: fullName.trim(),
         guestEmail: email.trim(),
         guestMobile: mobile.trim(),
-        gcashRef: gcashRef.trim() || undefined,
-        proofFileName: proofFile?.name || "payment-proof.png",
+        paymentMethod,
+        paymentRef: apiPaymentRef,
         reservationTitle: selection.reservationTitle,
         scheduleLabel: selection.scheduleLabel,
         totalPhp: selection.totalPhp,
@@ -504,54 +426,59 @@ export function CheckoutDrawer({
             </div>
           </fieldset>
 
-          {/* Step 2: 40% QR Deposit & Proof */}
+          {/* Step 2: Automated 40% QRPh / E-Wallet Deposit */}
           <fieldset className="flex flex-col gap-3.5 pt-1 border-t border-light-outline-variant">
             <legend className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-on-surface-variant pt-4 mb-2">
-              2. Reservation Deposit &amp; Confirmation
+              2. Instant 40% QRPh Deposit
             </legend>
 
-            {/* Compact Static QR Row */}
-            <div className="rounded-md bg-light-background p-3.5 flex items-center gap-3.5">
+            {/* Payment Method Selector */}
+            <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Payment method">
+              {PAYMENT_METHODS.map((m) => {
+                const active = paymentMethod === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setPaymentMethod(m.id)}
+                    className={`min-h-[44px] px-2.5 py-2 rounded-btn border text-left transition-colors ${
+                      active
+                        ? "bg-brand-navy border-brand-navy text-light-on-primary"
+                        : "bg-light-background border-light-outline-variant text-brand-navy hover:bg-light-surface-container"
+                    }`}
+                  >
+                    <span className="block font-label font-semibold text-[13px]">
+                      {m.label}
+                    </span>
+                    <span
+                      className={`block font-body text-[10px] leading-tight mt-0.5 ${
+                        active ? "text-white/75" : "text-light-on-surface-variant"
+                      }`}
+                    >
+                      {m.hint}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Dynamic QRPh Gateway Card */}
+            <div className="rounded-md bg-light-background border border-light-outline-variant p-3.5 flex items-center gap-3.5">
               <div className="w-[76px] h-[76px] rounded-btn bg-light-surface border border-light-outline-variant p-1.5 shrink-0 flex items-center justify-center">
                 <svg
                   viewBox="0 0 64 64"
                   className="w-full h-full text-brand-navy"
                   fill="currentColor"
                   role="img"
-                  aria-label="GCash Maya QR Code"
+                  aria-label="Dynamic QRPh Payment Code"
                 >
-                  <rect
-                    x="4"
-                    y="4"
-                    width="18"
-                    height="18"
-                    rx="2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
+                  <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
                   <rect x="9" y="9" width="8" height="8" />
-                  <rect
-                    x="42"
-                    y="4"
-                    width="18"
-                    height="18"
-                    rx="2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
+                  <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
                   <rect x="47" y="9" width="8" height="8" />
-                  <rect
-                    x="4"
-                    y="42"
-                    width="18"
-                    height="18"
-                    rx="2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
+                  <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
                   <rect x="9" y="47" width="8" height="8" />
                   <rect x="28" y="6" width="6" height="6" />
                   <rect x="28" y="16" width="6" height="6" />
@@ -569,104 +496,20 @@ export function CheckoutDrawer({
                 </svg>
               </div>
               <div className="flex flex-col gap-1 flex-1 min-w-0">
-                <span className="font-title font-semibold text-[14px] text-brand-navy">
-                  {CLUB_CONTACT.qrAccountName}
-                </span>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[13px] text-brand-navy tabular-nums">
-                    {CLUB_CONTACT.qrAccountNumber}
+                  <span className="font-title font-semibold text-[14px] text-brand-navy">
+                    Auto-Verified {paymentMethod}
                   </span>
-                  <button
-                    type="button"
-                    onClick={handleCopyNumber}
-                    aria-live="polite"
-                    className={`min-h-[44px] px-3.5 rounded-btn border font-label text-[12px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap ${
-                      copied
-                        ? "bg-brand-navy border-brand-navy text-light-on-primary"
-                        : "bg-court-tint border-court-border text-brand-navy"
-                    }`}
-                  >
-                    {copied ? "Copied ✓" : "Copy Number"}
-                  </button>
+                  <span className="px-2 py-0.5 rounded-full bg-court-tint border border-court-border font-label font-semibold text-[11px] text-light-primary tabular-nums">
+                    {formatPhp(selection.depositPhp)}
+                  </span>
                 </div>
-                <span className="font-body text-[11px] text-light-on-surface-variant">
-                  Scan via GCash or Maya to submit your 40% deposit.
-                </span>
+                <p className="font-body text-[12px] leading-[1.45] text-light-on-surface-variant">
+                  No screenshot upload needed. Payment is verified automatically
+                  via gateway webhook and your confirmed pass is emailed
+                  instantly.
+                </p>
               </div>
-            </div>
-
-            {/* Payment Proof Dropzone */}
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="payment-proof"
-                className="font-label text-label-md text-brand-navy"
-              >
-                Payment Screenshot
-              </label>
-              <input
-                ref={fileInputRef}
-                id="payment-proof"
-                name="paymentProof"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={handleFileChange}
-                className="sr-only"
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="w-full text-left rounded-btn bg-light-background border border-dashed border-light-outline p-3.5 flex items-center gap-3 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
-              >
-                <div className="w-10 h-10 rounded-sm bg-court-tint border border-light-outline-variant flex items-center justify-center shrink-0 overflow-hidden">
-                  {previewUrl ? (
-                    <img
-                      key={previewUrl}
-                      src={previewUrl}
-                      alt="Uploaded payment proof preview"
-                      className="w-full h-full object-cover proof-reveal"
-                    />
-                  ) : (
-                    <UploadIcon className="w-5 h-5 text-light-primary" />
-                  )}
-                </div>
-                <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-                  <span className="font-label text-[13px] text-brand-navy truncate">
-                    {proofFile
-                      ? `${proofFile.name} (${formatFileSize(proofFile.size)})`
-                      : "Upload or paste screenshot (Ctrl+V)"}
-                  </span>
-                  <span className="font-body text-[12px] text-light-on-surface-variant">
-                    JPG, PNG, or WebP up to 5MB
-                  </span>
-                </div>
-              </button>
-              {errors.proofFile && (
-                <span className="font-body text-[12px] text-light-error">
-                  {errors.proofFile}
-                </span>
-              )}
-            </div>
-
-            {/* Optional Ref # */}
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="gcash-ref"
-                className="font-label text-label-md text-brand-navy"
-              >
-                GCash / Maya Ref #{" "}
-                <span className="font-body font-normal text-light-on-surface-variant">
-                  (Optional)
-                </span>
-              </label>
-              <input
-                id="gcash-ref"
-                name="gcashRef"
-                type="text"
-                placeholder="e.g. 904182736"
-                value={gcashRef}
-                onChange={(e) => setGcashRef(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm tabular-nums focus:outline-none focus:border-light-primary focus:ring-0"
-              />
             </div>
           </fieldset>
         </form>
@@ -684,8 +527,8 @@ export function CheckoutDrawer({
               {holdSeconds === 0
                 ? "Hold Expired — Reselect"
                 : submitting
-                  ? "Submitting..."
-                  : "Complete Reservation"}
+                  ? "Verifying Payment..."
+                  : `Pay via ${paymentMethod} & Confirm`}
             </span>
             <span className="px-2 py-0.5 rounded-sm bg-black/15 text-light-on-primary text-label-sm tabular-nums">
               {formatPhp(selection.depositPhp)}
@@ -693,9 +536,8 @@ export function CheckoutDrawer({
           </button>
 
           <p className="font-body text-[11px] leading-[1.4] text-light-outline text-center">
-            Reservations are held upon deposit verification. Cancellations or
-            rescheduling requests are accepted at least 24 hours prior to your
-            scheduled session.
+            Demo mode simulates an instant PayMongo / Xendit QRPh webhook.
+            Remaining 60% balance is settled at reception upon arrival.
           </p>
         </div>
       </aside>

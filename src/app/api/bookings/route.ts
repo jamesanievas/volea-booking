@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import {
   generateBookingCode,
+  generatePaymentRef,
   getBookingByCode,
+  getSeededReservedCourtHours,
+  type PaymentMethod,
   SEEDED_RECEIPTS,
   validateCheckoutForm,
   validateCourtSelection,
-  getSeededReservedCourtHours,
 } from "@/data/sample-data";
 
 export async function GET(request: Request) {
@@ -36,11 +38,6 @@ export async function POST(request: Request) {
     fullName: String(body.guestName ?? ""),
     email: String(body.guestEmail ?? ""),
     mobile: String(body.guestMobile ?? ""),
-    proofFile: {
-      type: String(body.proofFileType ?? "image/png"),
-      size: Number(body.proofFileSize ?? 1024),
-      name: String(body.proofFileName ?? "payment-proof.png"),
-    },
   });
 
   if (!formCheck.valid) {
@@ -61,12 +58,21 @@ export async function POST(request: Request) {
     }
   }
 
-  // shortcut: stateless mock response; client overlays localStorage until backed by Postgres
+  const rawMethod = String(body.paymentMethod ?? "QRPh");
+  const paymentMethod: PaymentMethod =
+    rawMethod === "GCash" || rawMethod === "Maya" ? rawMethod : "QRPh";
+
+  // shortcut: simulates instant PayMongo/Xendit QRPh webhook confirmation in Phase 1 demo; Phase 2 verifies real webhook HMAC signature & sends Resend email
   const code = generateBookingCode(new Set(Object.keys(SEEDED_RECEIPTS)));
+  const paymentRef = generatePaymentRef(paymentMethod);
   return NextResponse.json(
     {
       code,
-      status: "Pending Staff Verification",
+      paymentMethod,
+      paymentRef,
+      status: "Confirmed (40% Paid)",
+      webhookVerified: true,
+      confirmationEmailSent: true,
       demo: true,
     },
     { status: 201 },
