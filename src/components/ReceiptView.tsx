@@ -53,7 +53,7 @@ export function ReceiptView({ code }: { code: string }) {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/pickleball"
-              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container transition-all duration-state-change ease-state-change"
+              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion"
             >
               Book a Court
             </Link>
@@ -219,7 +219,7 @@ export function ReceiptView({ code }: { code: string }) {
             href={CLUB_CONTACT.messengerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-court-tint border border-court-border text-brand-navy font-label text-label-md shadow-btn-utility hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-court-tint border border-court-border text-brand-navy font-label text-label-md shadow-btn-utility cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
             <span
               className="material-symbols-outlined text-title-md"

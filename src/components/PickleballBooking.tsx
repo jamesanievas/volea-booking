@@ -226,7 +226,7 @@ export function PickleballBooking() {
                           handleSelectCourt(court.id);
                         }
                       }}
-                      className="cursor-pointer focus:outline-none"
+                      className="court-map-tile cursor-pointer focus:outline-none"
                     >
                       <rect
                         x={court.x}
@@ -249,6 +249,7 @@ export function PickleballBooking() {
                         stroke={isSelected ? "#FFFFFF" : "#1C1917"}
                         strokeWidth={isSelected ? 1.4 : 1.3}
                         opacity={isSelected ? 0.9 : 0.6}
+                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
                       />
                       <line
                         x1={court.x + 10}
@@ -257,6 +258,7 @@ export function PickleballBooking() {
                         y2="102"
                         stroke={isSelected ? "#FFFFFF" : "#1C1917"}
                         strokeWidth={isSelected ? 2.4 : 2}
+                        className="transition-colors duration-state-change ease-state-change"
                       />
                       <line
                         x1={court.x + 14}
@@ -266,6 +268,7 @@ export function PickleballBooking() {
                         stroke={isSelected ? "#FFFFFF" : "#1C1917"}
                         strokeWidth={isSelected ? 1.2 : 1.1}
                         opacity={isSelected ? 0.85 : 0.5}
+                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
                       />
                       <line
                         x1={court.x + 14}
@@ -275,6 +278,7 @@ export function PickleballBooking() {
                         stroke={isSelected ? "#FFFFFF" : "#1C1917"}
                         strokeWidth={isSelected ? 1.2 : 1.1}
                         opacity={isSelected ? 0.85 : 0.5}
+                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
                       />
                       <line
                         x1={court.cx}
@@ -284,6 +288,7 @@ export function PickleballBooking() {
                         stroke={isSelected ? "#FFFFFF" : "#1C1917"}
                         strokeWidth={isSelected ? 1.2 : 1.1}
                         opacity={isSelected ? 0.85 : 0.5}
+                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
                       />
                       <line
                         x1={court.cx}
@@ -293,17 +298,19 @@ export function PickleballBooking() {
                         stroke={isSelected ? "#FFFFFF" : "#1C1917"}
                         strokeWidth={isSelected ? 1.2 : 1.1}
                         opacity={isSelected ? 0.85 : 0.5}
+                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
                       />
                       <rect
-                        x={isSelected ? court.cx - 54 : court.cx - 46}
+                        x={court.cx - 54}
                         y="90"
-                        width={isSelected ? 108 : 92}
+                        width="108"
                         height="24"
                         rx="999"
                         fill={isSelected ? "#1C1917" : "#FFFFFF"}
                         stroke={isSelected ? "none" : "#1C1917"}
                         strokeOpacity={isSelected ? 0 : 0.2}
                         strokeWidth="1"
+                        className="transition-colors duration-state-change ease-state-change"
                       />
                       <text
                         x={court.cx}
@@ -312,6 +319,7 @@ export function PickleballBooking() {
                         fill={isSelected ? "#FFFFFF" : "#1C1917"}
                         fontSize="11"
                         fontWeight="600"
+                        className="transition-colors duration-state-change ease-state-change"
                       >
                         {isSelected ? `✓ ${court.label}` : court.label}
                       </text>
@@ -339,8 +347,8 @@ export function PickleballBooking() {
                   aria-pressed={isSelected}
                   className={
                     isSelected
-                      ? "px-3 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-center gap-0.5 tabular-nums transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                      : "px-3 py-3 rounded-md bg-light-surface shadow-compact-card hover:bg-light-surface-container text-brand-navy flex flex-col items-center gap-0.5 tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                      ? "px-3 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-center gap-0.5 tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                      : "px-3 py-3 rounded-md bg-light-surface shadow-compact-card hover:bg-light-surface-container text-brand-navy flex flex-col items-center gap-0.5 tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                   }
                 >
                   <span
@@ -417,12 +425,19 @@ export function PickleballBooking() {
                         data-slot-state={isSelected ? "selected" : "open"}
                         className={
                           isSelected
-                            ? "min-h-[54px] px-2.5 py-2 rounded bg-light-primary text-light-on-primary tabular-nums flex flex-col items-center justify-center gap-0.5 active:scale-[0.97] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                            : "min-h-[54px] px-2.5 py-2 rounded bg-light-background hover:bg-light-surface-container-high text-brand-navy tabular-nums flex flex-col items-center justify-center gap-0.5 active:scale-[0.97] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                            ? "min-h-[54px] px-2.5 py-2 rounded bg-light-primary text-light-on-primary tabular-nums flex flex-col items-center justify-center gap-0.5 active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                            : "min-h-[54px] px-2.5 py-2 rounded bg-light-background hover:bg-light-surface-container-high text-brand-navy tabular-nums flex flex-col items-center justify-center gap-0.5 active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                         }
                       >
                         <span className="font-label font-medium text-[12px] flex items-center gap-1">
-                          {isSelected && <span aria-hidden="true">✓</span>}
+                          {isSelected && (
+                            <span
+                              aria-hidden="true"
+                              className="slot-check-enter"
+                            >
+                              ✓
+                            </span>
+                          )}
                           <span>{label}</span>
                         </span>
                         <span
@@ -446,13 +461,13 @@ export function PickleballBooking() {
         {/* RIGHT (4 cols, sticky): Your Booking Guest Ticket */}
         <aside
           aria-label="Your Booking Summary"
-          className="lg:col-span-4 lg:sticky lg:top-8 rounded-xl bg-light-surface shadow-elevated-card p-5 flex flex-col gap-4"
+          className="lg:col-span-4 lg:sticky lg:top-24 rounded-xl bg-light-surface shadow-elevated-card p-5 flex flex-col gap-4"
         >
-          <div className="w-full aspect-video rounded-media overflow-hidden bg-court-tint">
+          <div className="group w-full aspect-video rounded-media overflow-hidden bg-court-tint">
             <img
               src={selectedCourt.image}
               alt={`Volea's Indoor ${selectedCourt.name} inside the modern pickleball hall`}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover card-media-zoom"
             />
           </div>
 
@@ -509,7 +524,7 @@ export function PickleballBooking() {
               type="button"
               disabled={!selectionCheck.valid}
               onClick={() => setDrawerOpen(true)}
-              className="w-full inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
             >
               <span>
                 {selectionCheck.valid

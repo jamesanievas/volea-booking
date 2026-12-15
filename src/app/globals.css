@@ -29,6 +29,89 @@ body {
   vertical-align: middle;
 }
 
+.cta-pill-motion {
+  transition:
+    transform var(--motion-state-change) var(--ease-state-change),
+    background-color var(--motion-state-change) var(--ease-state-change),
+    border-color var(--motion-state-change) var(--ease-state-change),
+    color var(--motion-state-change) var(--ease-state-change),
+    opacity var(--motion-state-change) var(--ease-state-change);
+}
+
+.cta-pill-motion:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.card-media-zoom {
+  transition: transform 260ms var(--ease-state-change);
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-fade-up 240ms var(--ease-state-change) both;
+}
+
+.court-map-tile {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--motion-state-change) var(--ease-state-change);
+}
+
+.court-map-tile:active {
+  transform: scale(0.98);
+}
+
+@keyframes slot-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.slot-check-enter {
+  display: inline-block;
+  animation: slot-check-in var(--motion-state-change) var(--ease-state-change) both;
+}
+
+@keyframes proof-reveal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.proof-reveal {
+  animation: proof-reveal-in 180ms var(--ease-state-change) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-pill-motion:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
+  .group:hover .card-media-zoom {
+    transform: scale(1.03);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-state-change: 0.01ms;
@@ -43,5 +126,18 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .cta-pill-motion:not(:disabled):hover,
+  .cta-pill-motion:not(:disabled):active,
+  .court-map-tile:active,
+  .group:hover .card-media-zoom {
+    transform: none;
+  }
+
+  .hero-enter,
+  .slot-check-enter,
+  .proof-reveal {
+    animation: none;
   }
 }

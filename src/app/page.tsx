@@ -15,7 +15,7 @@ export default function HomePage() {
     <>
       {/* Split Hero: 5-col Left Copy + 7-col Right 16:10 Indoor Hall */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-5 relative flex flex-col gap-6">
+        <div className="lg:col-span-5 relative flex flex-col gap-6 hero-enter">
           <span className="font-label font-semibold text-[14px] text-light-on-surface-variant">
             Tanay, Rizal · Indoor Club · Open 6:00 AM – 10:00 PM
           </span>
@@ -33,7 +33,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <Link
               href="/pickleball"
-              className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
             >
               <span>Book a Court</span>
               <span aria-hidden="true">→</span>
@@ -41,7 +41,7 @@ export default function HomePage() {
 
             <Link
               href="/wellness"
-              className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+              className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-[transform,background-color,color] duration-state-change ease-state-change whitespace-nowrap"
             >
               <span>Explore Wellness</span>
             </Link>
@@ -75,7 +75,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div
+          className="lg:col-span-7 hero-enter"
+          style={{ animationDelay: "40ms" }}
+        >
           <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
             <img
               src="/images/volea_indoor_pickleball_courts.jpeg"
@@ -98,13 +101,13 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          <article className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+          <article className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between hero-enter">
             <div className="flex flex-col">
               <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
                 <img
                   src="/images/volea_indoor_pickleball_courts.jpeg"
                   alt="Volea's indoor 4-court pickleball hall with terracotta-and-slate hardcourts"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover card-media-zoom"
                 />
               </div>
               <div className="px-6 pt-5 flex flex-col gap-2">
@@ -131,13 +134,16 @@ export default function HomePage() {
             </div>
           </article>
 
-          <article className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+          <article
+            className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between hero-enter"
+            style={{ animationDelay: "40ms" }}
+          >
             <div className="flex flex-col">
               <div className="w-full aspect-[16/10] overflow-hidden bg-pool-tint">
                 <img
                   src="/images/volea_wellness_studio.jpeg"
                   alt="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors and linen curtains"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover card-media-zoom"
                 />
               </div>
               <div className="px-6 pt-5 flex flex-col gap-2">
@@ -164,13 +170,16 @@ export default function HomePage() {
             </div>
           </article>
 
-          <article className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
+          <article
+            className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between hero-enter"
+            style={{ animationDelay: "80ms" }}
+          >
             <div className="flex flex-col">
               <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
                 <img
                   src="/images/volea_club_cafe.jpeg"
                   alt="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and oak shelving"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover card-media-zoom"
                 />
               </div>
               <div className="px-6 pt-5 flex flex-col gap-2">
@@ -256,7 +265,7 @@ export default function HomePage() {
               href={CLUB_CONTACT.messengerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change w-fit whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 w-fit whitespace-nowrap"
             >
               <span
                 className="material-symbols-outlined text-title-md"

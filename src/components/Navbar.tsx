@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -13,9 +14,23 @@ export const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="w-full py-5 bg-transparent">
+    <header className="sticky top-0 z-40 w-full py-5 bg-transparent">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 -z-10 bg-light-background/85 backdrop-blur-md border-b border-brand-navy/[0.08] transition-opacity duration-state-change ease-state-change ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-y-3 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-8">
         <Link
           href="/"
@@ -56,7 +71,7 @@ export function Navbar() {
 
         <Link
           href="/pickleball"
-          className="justify-self-end inline-flex items-center justify-center h-[36px] px-4 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-sm hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+          className="justify-self-end inline-flex items-center justify-center h-[36px] px-4 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-sm hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
         >
           Book a Court
         </Link>

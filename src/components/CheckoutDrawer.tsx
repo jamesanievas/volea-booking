@@ -54,6 +54,9 @@ export function CheckoutDrawer({
 }: CheckoutDrawerProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const [mounted, setMounted] = useState(open);
   const [visible, setVisible] = useState(false);
@@ -69,14 +72,30 @@ export function CheckoutDrawer({
 
   useEffect(() => {
     if (open) {
+      triggerRef.current = document.activeElement as HTMLElement | null;
       setMounted(true);
-      const raf = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(raf);
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setVisible(true));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
     }
     setVisible(false);
-    const timer = setTimeout(() => setMounted(false), 150);
+    const timer = setTimeout(() => {
+      setMounted(false);
+      triggerRef.current?.focus();
+    }, 150);
     return () => clearTimeout(timer);
   }, [open]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!proofFile) {
@@ -89,10 +108,36 @@ export function CheckoutDrawer({
   }, [proofFile]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !mounted) return;
+
+    const panel = panelRef.current;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]):not(.sr-only), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusables = panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector))
+      : [];
+    focusables[0]?.focus();
 
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && panel) {
+        const items = Array.from(
+          panel.querySelectorAll<HTMLElement>(focusableSelector),
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
 
     function handlePaste(e: ClipboardEvent) {
@@ -115,7 +160,7 @@ export function CheckoutDrawer({
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("paste", handlePaste);
     };
-  }, [open, onClose]);
+  }, [open, mounted, onClose]);
 
   function applyProofFile(file: File | null) {
     const check = validateProofFile(file);
@@ -148,7 +193,8 @@ export function CheckoutDrawer({
       // Fallback ignored in restricted clipboard contexts
     }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 1500);
   }
 
   function handleSubmit(e: FormEvent) {
@@ -206,13 +252,14 @@ export function CheckoutDrawer({
         onClick={onClose}
         className={`fixed inset-0 bg-brand-navy/20 backdrop-blur-[2px] transition-opacity ${
           visible
-            ? "opacity-100 duration-surface-enter ease-surface-enter"
+            ? "opacity-100 duration-[200ms] ease-state-change"
             : "opacity-0 duration-surface-exit ease-surface-exit"
         }`}
       />
 
       {/* 460px Right-Side Slide-Over Drawer */}
       <aside
+        ref={panelRef}
         className={`relative z-10 w-full sm:w-[460px] h-full bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col shadow-2xl transition-transform ${
           visible
             ? "translate-x-0 duration-surface-enter ease-surface-enter"
@@ -233,7 +280,7 @@ export function CheckoutDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="w-10 h-10 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change shrink-0"
+            className="w-10 h-10 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
           >
             <span
               className="material-symbols-outlined text-[20px]"
@@ -473,9 +520,14 @@ export function CheckoutDrawer({
                   <button
                     type="button"
                     onClick={handleCopyNumber}
-                    className="h-[34px] px-3 rounded-btn bg-court-tint border border-court-border text-brand-navy font-label text-[12px] hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+                    aria-live="polite"
+                    className={`h-[34px] px-3 rounded-btn border font-label text-[12px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap ${
+                      copied
+                        ? "bg-brand-navy border-brand-navy text-light-on-primary"
+                        : "bg-court-tint border-court-border text-brand-navy"
+                    }`}
                   >
-                    {copied ? "Copied!" : "Copy Number"}
+                    {copied ? "Copied ✓" : "Copy Number"}
                   </button>
                 </div>
                 <span className="font-body text-[11px] text-light-primary">
@@ -509,9 +561,10 @@ export function CheckoutDrawer({
                 <div className="w-10 h-10 rounded-sm bg-court-tint border border-light-outline-variant flex items-center justify-center shrink-0 overflow-hidden">
                   {previewUrl ? (
                     <img
+                      key={previewUrl}
                       src={previewUrl}
                       alt="Uploaded payment proof preview"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover proof-reveal"
                     />
                   ) : (
                     <span
@@ -569,7 +622,7 @@ export function CheckoutDrawer({
           <button
             type="submit"
             form="checkout-form"
-            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[46px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change whitespace-nowrap"
+            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[46px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
           >
             <span
               className="material-symbols-outlined text-title-md"

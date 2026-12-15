@@ -52,7 +52,7 @@ export default function CafePage() {
           {CAFE_SIGNATURES.map((sig) => (
             <article
               key={sig.id}
-              className="bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col"
+              className="group bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col"
             >
               <div
                 className={`w-full aspect-[4/3] overflow-hidden ${
@@ -62,7 +62,7 @@ export default function CafePage() {
                 <img
                   src={sig.image}
                   alt={sig.alt}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover card-media-zoom"
                 />
               </div>
               <div className="px-6 pt-5 pb-6 flex flex-col gap-1.5">

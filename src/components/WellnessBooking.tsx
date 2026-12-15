@@ -124,18 +124,27 @@ export function WellnessBooking() {
             <div
               role="tablist"
               aria-label="Wellness booking mode"
-              className="inline-flex items-center gap-1 p-1 rounded-full bg-light-surface shadow-compact-card shrink-0"
+              className="relative inline-grid grid-cols-2 items-center p-1 rounded-full bg-light-surface shadow-compact-card shrink-0"
             >
+              <span
+                aria-hidden="true"
+                data-active-tab={mode}
+                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-navy shadow-selected-charcoal transition-transform duration-[200ms] ease-surface-enter"
+                style={{
+                  transform:
+                    mode === "coaches" ? "translateX(100%)" : "translateX(0%)",
+                }}
+              />
               <button
                 type="button"
                 role="tab"
                 aria-selected={mode === "classes"}
                 onClick={() => setMode("classes")}
-                className={
+                className={`relative z-10 h-[38px] px-3 sm:px-4 rounded-full font-label font-medium text-[13px] whitespace-nowrap transition-[color,transform] duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
                   mode === "classes"
-                    ? "h-[38px] px-4 rounded-full bg-brand-navy text-light-on-primary font-label font-medium text-[13px] whitespace-nowrap transition-colors duration-state-change ease-state-change"
-                    : "h-[38px] px-4 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] whitespace-nowrap transition-colors duration-state-change ease-state-change"
-                }
+                    ? "text-light-on-primary"
+                    : "text-light-on-surface-variant hover:text-brand-navy"
+                }`}
               >
                 Group Studio Classes
               </button>
@@ -144,11 +153,11 @@ export function WellnessBooking() {
                 role="tab"
                 aria-selected={mode === "coaches"}
                 onClick={() => setMode("coaches")}
-                className={
+                className={`relative z-10 h-[38px] px-3 sm:px-4 rounded-full font-label font-medium text-[13px] whitespace-nowrap transition-[color,transform] duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
                   mode === "coaches"
-                    ? "h-[38px] px-4 rounded-full bg-brand-navy text-light-on-primary font-label font-medium text-[13px] whitespace-nowrap transition-colors duration-state-change ease-state-change"
-                    : "h-[38px] px-4 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] whitespace-nowrap transition-colors duration-state-change ease-state-change"
-                }
+                    ? "text-light-on-primary"
+                    : "text-light-on-surface-variant hover:text-brand-navy"
+                }`}
               >
                 1-on-1 Coaches
               </button>
@@ -181,8 +190,8 @@ export function WellnessBooking() {
               aria-pressed={isSelected}
               className={
                 isSelected
-                  ? "min-w-[104px] px-4 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-center gap-0.5 tabular-nums transition-all duration-state-change ease-state-change"
-                  : "min-w-[104px] px-4 py-3 rounded-md bg-light-surface shadow-compact-card hover:bg-light-surface-container text-brand-navy flex flex-col items-center gap-0.5 tabular-nums transition-colors duration-state-change ease-state-change"
+                  ? "min-w-[104px] px-4 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-center gap-0.5 tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change"
+                  : "min-w-[104px] px-4 py-3 rounded-md bg-light-surface shadow-compact-card hover:bg-light-surface-container text-brand-navy flex flex-col items-center gap-0.5 tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change"
               }
             >
               <span
@@ -292,7 +301,7 @@ export function WellnessBooking() {
                     type="button"
                     disabled={remaining === 0}
                     onClick={() => openClassCheckout(cls.id)}
-                    className="inline-flex items-center justify-center gap-1.5 h-[42px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] hover:bg-light-primary-container active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-state-change ease-state-change whitespace-nowrap tabular-nums"
+                    className="inline-flex items-center justify-center gap-1.5 h-[42px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] hover:bg-light-primary-container cta-pill-motion disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap tabular-nums"
                   >
                     <span>
                       {remaining === 0
@@ -377,8 +386,8 @@ export function WellnessBooking() {
                           isBooked
                             ? "px-3.5 py-1.5 rounded-full bg-light-background text-light-outline line-through font-label font-medium text-[13px] tabular-nums cursor-not-allowed"
                             : isSelected
-                              ? "px-3.5 py-1.5 rounded-full bg-brand-navy text-light-on-primary font-label font-medium text-[13px] tabular-nums transition-colors duration-state-change ease-state-change"
-                              : "px-3.5 py-1.5 rounded-full bg-light-background hover:bg-light-surface-container-high font-label font-medium text-[13px] text-brand-navy tabular-nums transition-colors duration-state-change ease-state-change"
+                              ? "px-3.5 py-1.5 rounded-full bg-brand-navy text-light-on-primary font-label font-medium text-[13px] tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change"
+                              : "px-3.5 py-1.5 rounded-full bg-light-background hover:bg-light-surface-container-high font-label font-medium text-[13px] text-brand-navy tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change"
                         }
                       >
                         {slot}
@@ -392,7 +401,7 @@ export function WellnessBooking() {
                     type="button"
                     disabled={!hasOpenSlot}
                     onClick={() => openCoachCheckout(coach.id)}
-                    className="inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-full bg-court-tint text-brand-navy font-label font-semibold text-[13px] hover:bg-court-tint-hover active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-state-change ease-state-change whitespace-nowrap tabular-nums"
+                    className="inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-full bg-court-tint text-brand-navy font-label font-semibold text-[13px] hover:bg-court-tint-hover active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color,color,opacity] duration-state-change ease-state-change whitespace-nowrap tabular-nums"
                   >
                     <span>
                       {hasOpenSlot
