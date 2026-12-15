@@ -3,17 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
-import { BookingChatPanel } from "@/components/BookingChatPanel";
 import { getStatusBadgeClass } from "@/components/BookingDetailDrawer";
-import { CalendarIcon, ChatBubbleIcon, SearchIcon } from "@/components/Icons";
+import { CalendarIcon, SearchIcon } from "@/components/Icons";
 import {
-  appendBookingMessage,
-  type BookingMessage,
   type BookingRecord,
   buildBookingIcs,
   formatPhp,
   getBookingByCode,
-  getBookingMessages,
   SEEDED_RECEIPTS,
 } from "@/data/sample-data";
 
@@ -27,24 +23,16 @@ export function ReceiptView({ code }: { code: string }) {
     Boolean(SEEDED_RECEIPTS[normalized]),
   );
   const [lookupInput, setLookupInput] = useState("");
-  const [messages, setMessages] = useState<BookingMessage[]>([]);
 
   useEffect(() => {
     const sync = () => {
       setBooking(getBookingByCode(normalized));
-      setMessages(getBookingMessages(normalized));
       setCheckedStorage(true);
     };
     sync();
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, [normalized]);
-
-  function handleGuestMessage(text: string) {
-    if (!booking) return;
-    appendBookingMessage(booking.code, "guest", text, booking.guestName);
-    setMessages(getBookingMessages(booking.code));
-  }
 
   function handleDownloadIcs() {
     if (!booking) return;
@@ -254,15 +242,7 @@ export function ReceiptView({ code }: { code: string }) {
           </div>
         </div>
 
-        {/* Direct Front-Desk Chat (No Account Required) */}
-        <BookingChatPanel
-          bookingCode={booking.code}
-          role="guest"
-          messages={messages}
-          onSend={handleGuestMessage}
-        />
-
-        {/* Actions: Calendar (.ics) + Concierge */}
+        {/* Actions: Calendar (.ics) + Contact & Policies */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <button
             type="button"
@@ -277,8 +257,7 @@ export function ReceiptView({ code }: { code: string }) {
             href="/contact"
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-court-tint border border-court-border text-brand-navy font-label font-semibold text-[14px] shadow-btn-utility cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
-            <ChatBubbleIcon className="w-4 h-4" />
-            <span>Contact &amp; Policies</span>
+            <span>Contact &amp; Policies →</span>
           </Link>
         </div>
 

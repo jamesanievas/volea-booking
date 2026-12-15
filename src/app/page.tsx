@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroPhotoReel } from "@/components/HeroPhotoReel";
 import { HeroShowcaseVideo } from "@/components/HeroShowcaseVideo";
-import { ChatBubbleIcon, ClockIcon } from "@/components/Icons";
+import { ClockIcon } from "@/components/Icons";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   CafeSpotIllustration,
@@ -289,16 +289,16 @@ export default function HomePage() {
                 Have Questions?
               </h3>
               <p className="font-body text-body-md text-light-on-surface-variant max-w-[55ch]">
-                Message our front desk team for group bookings, company events,
-                paddle rentals, or private coaching inquiries.
+                Find our club location, phone, email, and policies for group
+                bookings, company events, paddle rentals, or private coaching
+                inquiries.
               </p>
             </div>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 w-fit whitespace-nowrap"
             >
-              <ChatBubbleIcon className="w-4 h-4" />
-              <span>Visit Contact &amp; FAQ</span>
+              <span>Club Details &amp; Contact →</span>
             </Link>
           </div>
           </div>

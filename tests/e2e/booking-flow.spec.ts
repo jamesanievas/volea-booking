@@ -78,18 +78,25 @@ test.describe("Guest booking & receipt E2E", () => {
 
     // Blank submission shows inline errors and stays in drawer
     await drawer
-      .getByRole("button", { name: /Pay via QRPh/i })
+      .getByRole("button", { name: /Proceed to QRPh Payment/i })
       .click();
     await expect(drawer).toContainText("Enter your full name.");
     await expect(drawer).toContainText("Enter a valid email address");
 
-    // Fill valid guest info (zero screenshot upload required)
+    // Fill valid guest info (zero signup, zero screenshot upload)
     await drawer.getByLabel("Full Name").fill("Paolo Cruz");
     await drawer.getByLabel(/Email/i).fill("paolo.cruz@example.com");
     await drawer.getByLabel(/Mobile/i).fill("+63 900 123 4567");
 
+    // Step 2: Opens simulated QRPh gateway screen — does NOT confirm until webhook fires
     await drawer
-      .getByRole("button", { name: /Pay via QRPh/i })
+      .getByRole("button", { name: /Proceed to QRPh Payment/i })
+      .click();
+    await expect(drawer).toContainText("Awaiting QRPh Scan");
+
+    // Trigger simulated successful webhook scan
+    await drawer
+      .getByRole("button", { name: /Simulate Successful Scan/i })
       .click();
 
     await expect(page).toHaveURL(/\/receipt\/VL-\d{4}$/);

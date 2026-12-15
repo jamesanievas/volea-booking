@@ -68,16 +68,6 @@ export type BookingStatus =
 
 export type PaymentMethod = "QRPh" | "GCash" | "Maya";
 
-export interface BookingMessage {
-  id: string;
-  bookingCode: string;
-  sender: "guest" | "staff" | "system";
-  senderLabel: string;
-  text: string;
-  createdAt: string;
-  readByStaff?: boolean;
-}
-
 export interface RevenueSummary {
   verifiedDepositPhp: number;
   pendingVenueBalancePhp: number;
@@ -149,7 +139,6 @@ export interface WaitlistEntry {
 
 export const STORAGE_KEY = "volea_demo_bookings_v1";
 export const OVERRIDE_STORAGE_KEY = "volea_demo_booking_overrides_v1";
-export const CHAT_STORAGE_KEY = "volea_demo_booking_messages_v1";
 export const ADMIN_SESSION_KEY = "volea_demo_admin_session_v1";
 export const DEMO_ADMIN_PASSCODE = "VOLEA-2026";
 export const WAITLIST_STORAGE_KEY = "volea_demo_waitlist_v1";
@@ -802,29 +791,6 @@ function writeOverrides(overrides: Record<string, BookingOverride>): void {
   }
 }
 
-function readChatMap(): Record<string, BookingMessage[]> {
-  if (typeof globalThis.localStorage === "undefined") return {};
-  try {
-    const raw = globalThis.localStorage.getItem(CHAT_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object"
-      ? (parsed as Record<string, BookingMessage[]>)
-      : {};
-  } catch {
-    return {};
-  }
-}
-
-function writeChatMap(map: Record<string, BookingMessage[]>): void {
-  if (typeof globalThis.localStorage === "undefined") return;
-  try {
-    globalThis.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(map));
-  } catch {
-    // Ignore quota errors in private browsing demo mode
-  }
-}
-
 function writeStorage(bookings: BookingRecord[]): void {
   if (typeof globalThis.localStorage === "undefined") return;
   try {
@@ -838,7 +804,6 @@ export function resetBookingStorage(): void {
   if (typeof globalThis.localStorage === "undefined") return;
   globalThis.localStorage.removeItem(STORAGE_KEY);
   globalThis.localStorage.removeItem(OVERRIDE_STORAGE_KEY);
-  globalThis.localStorage.removeItem(CHAT_STORAGE_KEY);
   globalThis.localStorage.removeItem(WAITLIST_STORAGE_KEY);
 }
 
@@ -897,62 +862,6 @@ export function getAllBookings(): BookingRecord[] {
   return [...stored, ...seeded];
 }
 
-export function getBookingMessages(code: string): BookingMessage[] {
-  const normalized = code.trim().toUpperCase();
-  return readChatMap()[normalized] ?? [];
-}
-
-export function appendBookingMessage(
-  code: string,
-  sender: "guest" | "staff" | "system",
-  text: string,
-  senderLabel?: string,
-): BookingMessage | null {
-  const cleaned = text.trim();
-  if (!cleaned) return null;
-  const normalized = code.trim().toUpperCase();
-  const map = readChatMap();
-  const existing = map[normalized] ?? [];
-  const defaultLabel =
-    sender === "staff"
-      ? "Volea Front Desk"
-      : sender === "system"
-        ? "Booking Update"
-        : "Guest";
-  const msg: BookingMessage = {
-    id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    bookingCode: normalized,
-    sender,
-    senderLabel: senderLabel?.trim() || defaultLabel,
-    text: cleaned,
-    createdAt: new Date().toISOString(),
-    readByStaff: sender !== "guest",
-  };
-  map[normalized] = [...existing, msg];
-  writeChatMap(map);
-  return msg;
-}
-
-export function markBookingMessagesRead(code: string): void {
-  const normalized = code.trim().toUpperCase();
-  const map = readChatMap();
-  const existing = map[normalized];
-  if (!existing || existing.every((m) => m.readByStaff)) return;
-  map[normalized] = existing.map((m) => ({ ...m, readByStaff: true }));
-  writeChatMap(map);
-}
-
-export function getUnreadMessageCount(code?: string): number {
-  const map = readChatMap();
-  if (code) {
-    const list = map[code.trim().toUpperCase()] ?? [];
-    return list.filter((m) => m.sender === "guest" && !m.readByStaff).length;
-  }
-  return Object.values(map)
-    .flat()
-    .filter((m) => m.sender === "guest" && !m.readByStaff).length;
-}
-
 export function updateBookingStatus(
   code: string,
   nextStatus: BookingStatus,
@@ -1000,12 +909,6 @@ export function updateBookingStatus(
     writeOverrides(overrides);
   }
 
-  const systemText =
-    nextStatus === "Completed (100% Paid)"
-      ? "Guest checked in and 60% venue balance settled. Booking paid in full."
-      : `Booking cancelled / refunded by front desk. Reason: ${trimmedNote}`;
-
-  appendBookingMessage(normalized, "system", systemText);
   return { ok: true, booking: updated };
 }
 
@@ -1051,11 +954,6 @@ export function createBooking(
     createdAt: draft.createdAt ?? nowIso,
   };
   writeStorage([...stored, record]);
-  appendBookingMessage(
-    record.code,
-    "system",
-    `40% deposit verified automatically via ${method} webhook (${paymentRef}). Confirmation pass emailed to ${record.guestEmail}.`,
-  );
   return record;
 }
 

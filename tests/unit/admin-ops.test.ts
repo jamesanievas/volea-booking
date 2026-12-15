@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
-  appendBookingMessage,
   type BookingRecord,
   calculateRevenueSummary,
   canTransitionBookingStatus,
@@ -8,11 +7,8 @@ import {
   getAllBookings,
   getBookedCoachSlots,
   getBookingByCode,
-  getBookingMessages,
   getRemainingClassSpots,
   getReservedCourtHours,
-  getUnreadMessageCount,
-  markBookingMessagesRead,
   resetBookingStorage,
   updateBookingStatus,
 } from "@/data/sample-data";
@@ -95,7 +91,6 @@ describe("Automated QRPh lifecycle & PHP revenue math (manually pre-computed)", 
 
   it("computes exact PHP totals across Confirmed, Completed, and Cancelled bookings", () => {
     const sample: BookingRecord[] = [
-      // Confirmed: ₱520 verified deposit + ₱780 expected at venue
       makeRecord({
         code: "VL-1002",
         status: "Confirmed (40% Paid)",
@@ -103,7 +98,6 @@ describe("Automated QRPh lifecycle & PHP revenue math (manually pre-computed)", 
         depositPhp: 520,
         venueBalancePhp: 780,
       }),
-      // Completed: ₱560 verified deposit + ₱840 venue balance = ₱1,400 collected
       makeRecord({
         code: "VL-1003",
         status: "Completed (100% Paid)",
@@ -111,7 +105,6 @@ describe("Automated QRPh lifecycle & PHP revenue math (manually pre-computed)", 
         depositPhp: 560,
         venueBalancePhp: 840,
       }),
-      // Cancelled: ₱0 across all revenue buckets
       makeRecord({
         code: "VL-1004",
         status: "Cancelled / Refunded",
@@ -122,10 +115,10 @@ describe("Automated QRPh lifecycle & PHP revenue math (manually pre-computed)", 
     ];
 
     expect(calculateRevenueSummary(sample)).toEqual({
-      verifiedDepositPhp: 1080, // 520 + 560
+      verifiedDepositPhp: 1080,
       pendingVenueBalancePhp: 780,
       venueCollectedPhp: 840,
-      totalCollectedPhp: 1920, // 520 + 560 + 840
+      totalCollectedPhp: 1920,
       confirmedCount: 1,
       completedCount: 1,
       cancelledCount: 1,
@@ -133,7 +126,7 @@ describe("Automated QRPh lifecycle & PHP revenue math (manually pre-computed)", 
   });
 });
 
-describe("QRPh auto-confirm, slot release on cancellation & booking-code chat", () => {
+describe("QRPh auto-confirm & slot release on cancellation", () => {
   beforeEach(() => {
     Object.defineProperty(globalThis, "localStorage", {
       value: createMemoryStorage(),
@@ -183,7 +176,7 @@ describe("QRPh auto-confirm, slot release on cancellation & booking-code chat", 
     );
     expect(badCancel.ok).toBe(false);
 
-    // Cancel with reason succeeds, releases slots, and posts system note
+    // Cancel with reason succeeds and releases slots
     const goodCancel = updateBookingStatus(
       courtBooking.code,
       "Cancelled / Refunded",
@@ -201,11 +194,6 @@ describe("QRPh auto-confirm, slot release on cancellation & booking-code chat", 
       chosenHours[1],
     );
 
-    const msgs = getBookingMessages("VL-9101");
-    expect(msgs.length).toBe(2); // 1 webhook confirmation + 1 cancellation note
-    expect(msgs[1].text).toContain("Guest rescheduled 24h prior");
-
-    // Verify class spots and coach slots also release on cancel
     const beforeClassSpots = getRemainingClassSpots("reformer-pilates", dateId);
     const classBooking = createBooking(
       {
@@ -254,7 +242,7 @@ describe("QRPh auto-confirm, slot release on cancellation & booking-code chat", 
     expect(getBookedCoachSlots("coach-mara", dateId)).not.toContain("2:00 PM");
   });
 
-  it("supports checking in seeded receipt VL-8492 and tracks unread guest messages", () => {
+  it("supports checking in seeded receipt VL-8492 and resets cleanly", () => {
     const res = updateBookingStatus("VL-8492", "Completed (100% Paid)");
     expect(res.ok).toBe(true);
     expect(getBookingByCode("VL-8492")?.status).toBe("Completed (100% Paid)");
@@ -262,19 +250,7 @@ describe("QRPh auto-confirm, slot release on cancellation & booking-code chat", 
       getAllBookings().find((b) => b.code === "VL-8492")?.status,
     ).toBe("Completed (100% Paid)");
 
-    appendBookingMessage("VL-8492", "guest", "Can we rent 2 paddles on arrival?");
-    expect(getUnreadMessageCount("VL-8492")).toBe(1);
-    expect(getUnreadMessageCount()).toBe(1);
-
-    markBookingMessagesRead("VL-8492");
-    expect(getUnreadMessageCount("VL-8492")).toBe(0);
-
-    appendBookingMessage("VL-8492", "staff", "Yes, paddles are ₱150 each at reception.");
-    expect(getUnreadMessageCount("VL-8492")).toBe(0);
-    expect(getBookingMessages("VL-8492").length).toBe(3);
-
     resetBookingStorage();
     expect(getBookingByCode("VL-8492")?.status).toBe("Confirmed (40% Paid)");
-    expect(getBookingMessages("VL-8492")).toEqual([]);
   });
 });

@@ -1,25 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Admin Operations & Automated QRPh Flow", () => {
-  test("guest chats on auto-confirmed receipt with zero signup, staff marks 60% paid and replies in /admin", async ({
+test.describe("Admin Operations & 2-Step Simulated QRPh Gateway", () => {
+  test("staff signs into /admin and marks 60% venue balance paid on VL-8492", async ({
     page,
   }) => {
-    // 1. Open seeded receipt VL-8492 (already auto-confirmed via QRPh) and send a message
-    await page.goto("/receipt/VL-8492");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("VL-8492");
-    await expect(
-      page.getByText("Confirmed (40% Paid)", { exact: true }),
-    ).toBeVisible();
-
-    await page
-      .getByLabel("Message front desk")
-      .fill("Hi reception, can we borrow 2 paddles when we arrive?");
-    await page.getByRole("button", { name: "Send" }).click();
-    await expect(
-      page.getByText("Hi reception, can we borrow 2 paddles when we arrive?"),
-    ).toBeVisible();
-
-    // 2. Open /admin — gated behind Staff Sign In
     await page.goto("/admin");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Staff Admin Sign In",
@@ -35,47 +19,27 @@ test.describe("Admin Operations & Automated QRPh Flow", () => {
       "Club Occupancy & Bookings",
     );
 
-    // 3. Unread badge is visible on VL-8492; open detail drawer
-    await expect(page.getByText("1 new")).toBeVisible();
     await page.getByRole("button", { name: "VL-8492" }).click();
-
     const dialog = page.getByRole("dialog", {
       name: "Booking details for VL-8492",
     });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText("QRPh Webhook Verified")).toBeVisible();
-    await expect(
-      dialog.getByText("Hi reception, can we borrow 2 paddles when we arrive?"),
-    ).toBeVisible();
-
-    // 4. Reply to guest and mark 60% venue balance paid (no manual deposit approval needed!)
-    await dialog
-      .getByLabel("Reply to guest for VL-8492")
-      .fill("Yes! 2 paddles reserved for you at reception.");
-    await dialog.getByRole("button", { name: "Send" }).click();
-    await expect(
-      dialog.getByText("Yes! 2 paddles reserved for you at reception."),
-    ).toBeVisible();
 
     await dialog.getByRole("button", { name: "Mark 60% Balance Paid" }).click();
     await expect(
       dialog.getByText("Completed (100% Paid)", { exact: true }),
     ).toBeVisible();
 
-    // 5. Return to guest receipt VL-8492 and verify updated status & staff reply
     await page.goto("/receipt/VL-8492");
     await expect(
       page.getByText("Completed (100% Paid)", { exact: true }),
     ).toBeVisible();
-    await expect(
-      page.getByText("Yes! 2 paddles reserved for you at reception."),
-    ).toBeVisible();
   });
 
-  test("new QRPh checkout auto-confirms immediately and cancelling in /admin releases the slot", async ({
+  test("2-step QRPh gateway blocks failed payment, confirms on paid webhook, and admin cancel releases slot", async ({
     page,
   }) => {
-    // 1. Book an available future court slot via automated QRPh checkout (zero signup, zero screenshot)
     await page.goto("/pickleball");
     const tomorrowBtn = page.locator("button[data-date-id]").nth(1);
     await tomorrowBtn.click();
@@ -98,20 +62,38 @@ test.describe("Admin Operations & Automated QRPh Flow", () => {
     await drawer.getByLabel(/Email/i).fill("elena@example.com");
     await drawer.getByLabel(/Mobile/i).fill("+63 917 555 2026");
     await drawer.getByRole("radio", { name: /GCash/i }).click();
-    await drawer.getByRole("button", { name: /Pay via GCash/i }).click();
+    await drawer
+      .getByRole("button", { name: /Proceed to GCash Payment/i })
+      .click();
+
+    // Gateway screen: simulate failed payment first — transitions to dedicated failed screen
+    await expect(drawer).toContainText("Awaiting GCash Scan");
+    await drawer
+      .getByRole("button", { name: /Simulate Failed/i })
+      .click();
+    await expect(drawer).toContainText("Payment Failed or Cancelled");
+    await expect(drawer).toContainText("No booking was created");
+    await expect(page).toHaveURL(/\/pickleball/);
+
+    // Retry payment -> returns to QR scan screen -> simulate successful scan
+    await drawer
+      .getByRole("button", { name: /Try GCash Payment Again/i })
+      .click();
+    await expect(drawer).toContainText("Awaiting GCash Scan");
+    await drawer
+      .getByRole("button", { name: /Simulate Successful Scan/i })
+      .click();
 
     await expect(page).toHaveURL(/\/receipt\/VL-\d{4}/);
     const code = (
       await page.getByRole("heading", { level: 1 }).innerText()
     ).trim();
-
-    // Immediately auto-confirmed via webhook without waiting for admin
     await expect(
       page.getByText("Confirmed (40% Paid)", { exact: true }),
     ).toBeVisible();
     await expect(page.locator("main")).toContainText("GCASH-");
 
-    // 2. Open /admin, sign in via demo button, inspect webhook ref, and cancel with reason
+    // Admin cancels with reason -> releases slot
     await page.goto("/admin");
     await page.getByRole("button", { name: /Enter Demo Front Desk/i }).click();
     await page.getByRole("button", { name: code }).click();
@@ -134,7 +116,6 @@ test.describe("Admin Operations & Automated QRPh Flow", () => {
       dialog.getByText("Cancelled / Refunded", { exact: true }),
     ).toBeVisible();
 
-    // 3. Guest receipt shows cancellation reason
     await page.goto(`/receipt/${code}`);
     await expect(
       page.getByText("Cancelled / Refunded", { exact: true }),
@@ -143,7 +124,6 @@ test.describe("Admin Operations & Automated QRPh Flow", () => {
       page.getByText(/Guest requested cancellation 24h prior/).first(),
     ).toBeVisible();
 
-    // 4. Released slot is open again on /pickleball
     await page.goto("/pickleball");
     await page.locator("button[data-date-id]").nth(1).click();
     await expect(

@@ -9,8 +9,6 @@ import {
 import { LockIcon, SearchIcon } from "@/components/Icons";
 import {
   ADMIN_SESSION_KEY,
-  appendBookingMessage,
-  type BookingMessage,
   type BookingRecord,
   type BookingStatus,
   calculateRevenueSummary,
@@ -20,18 +18,15 @@ import {
   formatPhp,
   getAllBookings,
   getBookingDates,
-  getBookingMessages,
   getReservedCourtHours,
-  getUnreadMessageCount,
   getWaitlistEntries,
-  markBookingMessagesRead,
   resetBookingStorage,
   SEEDED_RECEIPTS,
   updateBookingStatus,
   type WaitlistEntry,
 } from "@/data/sample-data";
 
-type StatusFilter = "all" | BookingStatus | "unread";
+type StatusFilter = "all" | BookingStatus;
 
 export function AdminDashboard() {
   const today = useMemo(() => getBookingDates(1)[0], []);
@@ -49,7 +44,6 @@ export function AdminDashboard() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
-  const [activeMessages, setActiveMessages] = useState<BookingMessage[]>([]);
 
   useEffect(() => {
     try {
@@ -64,10 +58,7 @@ export function AdminDashboard() {
   useEffect(() => {
     setBookings(getAllBookings());
     setWaitlist(getWaitlistEntries());
-    if (selectedCode) {
-      setActiveMessages(getBookingMessages(selectedCode));
-    }
-  }, [version, selectedCode]);
+  }, [version]);
 
   useEffect(() => {
     const onStorage = () => setVersion((v) => v + 1);
@@ -76,10 +67,6 @@ export function AdminDashboard() {
   }, []);
 
   const revenue = useMemo(() => calculateRevenueSummary(bookings), [bookings]);
-  const totalUnread = useMemo(() => {
-    void version;
-    return getUnreadMessageCount();
-  }, [version]);
 
   const courtStats = useMemo(() => {
     void version;
@@ -100,12 +87,9 @@ export function AdminDashboard() {
   );
 
   const filteredBookings = useMemo(() => {
-    void version;
     const q = searchQuery.trim().toLowerCase();
     return bookings.filter((b) => {
-      if (statusFilter === "unread") {
-        if (getUnreadMessageCount(b.code) === 0) return false;
-      } else if (statusFilter !== "all" && b.status !== statusFilter) {
+      if (statusFilter !== "all" && b.status !== statusFilter) {
         return false;
       }
       if (!q) return true;
@@ -116,7 +100,7 @@ export function AdminDashboard() {
         b.reservationTitle.toLowerCase().includes(q)
       );
     });
-  }, [bookings, statusFilter, searchQuery, version]);
+  }, [bookings, statusFilter, searchQuery]);
 
   const selectedBooking = useMemo(
     () => bookings.find((b) => b.code === selectedCode) ?? null,
@@ -154,10 +138,7 @@ export function AdminDashboard() {
   }
 
   function handleOpenBooking(code: string) {
-    markBookingMessagesRead(code);
     setSelectedCode(code);
-    setActiveMessages(getBookingMessages(code));
-    setVersion((v) => v + 1);
   }
 
   function handleStatusChange(
@@ -170,11 +151,6 @@ export function AdminDashboard() {
       setVersion((v) => v + 1);
     }
     return res;
-  }
-
-  function handleSendMessage(code: string, text: string) {
-    appendBookingMessage(code, "staff", text, "Volea Front Desk");
-    setVersion((v) => v + 1);
   }
 
   function handleReset() {
@@ -204,7 +180,7 @@ export function AdminDashboard() {
           <p className="font-body text-[14px] leading-[1.55] text-light-on-surface-variant">
             40% QRPh deposits verify automatically via webhook—no manual
             screenshot checking. Sign in to check guests in, collect 60% venue
-            balances, and reply to booking threads.
+            balances, and manage cancellations.
           </p>
 
           <form onSubmit={handleSignIn} className="flex flex-col gap-3">
@@ -273,7 +249,7 @@ export function AdminDashboard() {
             <p className="font-body text-[15px] text-light-on-surface-variant max-w-[64ch]">
               40% QRPh deposits auto-confirm via gateway webhook. Use this
               dashboard for front-desk check-ins, 60% venue balance tracking,
-              cancellations, and guest threads.
+              and cancellations.
             </p>
           </div>
 
@@ -402,8 +378,8 @@ export function AdminDashboard() {
                 Bookings Queue ({filteredBookings.length})
               </h2>
               <p className="font-body text-[12px] text-light-on-surface-variant">
-                Click any booking to inspect proof, update payment status, or
-                message the guest.
+                Click any booking to view verified payment details, mark 60%
+                venue balance paid, or cancel and release the slot.
               </p>
             </div>
 
@@ -437,7 +413,6 @@ export function AdminDashboard() {
                   id: "Cancelled / Refunded",
                   label: `Cancelled (${revenue.cancelledCount})`,
                 },
-                { id: "unread", label: `Unread Chat (${totalUnread})` },
               ] as const
             ).map((tab) => {
               const active = statusFilter === tab.id;
@@ -482,72 +457,59 @@ export function AdminDashboard() {
                     </td>
                   </tr>
                 ) : (
-                  filteredBookings.map((b) => {
-                    const unread = getUnreadMessageCount(b.code);
-                    return (
-                      <tr
-                        key={b.code}
-                        className="hover:bg-light-surface-container-low/60 transition-colors"
-                      >
-                        <td className="py-3 pr-4 font-label font-semibold">
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenBooking(b.code)}
-                              className="text-light-primary hover:underline"
-                            >
-                              {b.code}
-                            </button>
-                            {unread > 0 && (
-                              <span
-                                className="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-[10px] font-semibold"
-                                aria-label={`${unread} unread messages`}
-                              >
-                                {unread} new
-                              </span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-3 pr-4">
-                          <div className="flex flex-col">
-                            <span className="font-medium">{b.guestName}</span>
-                            <span className="text-[11px] text-light-outline">
-                              {b.paymentMethod} · {b.paymentRef}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="py-3 pr-4">{b.reservationTitle}</td>
-                        <td className="py-3 pr-4 text-light-on-surface-variant">
-                          {b.scheduleLabel}
-                        </td>
-                        <td className="py-3 pr-4">
-                          <span className="font-semibold">
-                            {formatPhp(b.depositPhp)}
+                  filteredBookings.map((b) => (
+                    <tr
+                      key={b.code}
+                      className="hover:bg-light-surface-container-low/60 transition-colors"
+                    >
+                      <td className="py-3 pr-4 font-label font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenBooking(b.code)}
+                          className="text-light-primary hover:underline"
+                        >
+                          {b.code}
+                        </button>
+                      </td>
+                      <td className="py-3 pr-4">
+                        <div className="flex flex-col">
+                          <span className="font-medium">{b.guestName}</span>
+                          <span className="text-[11px] text-light-outline">
+                            {b.paymentMethod} · {b.paymentRef}
                           </span>
-                          <span className="text-light-outline">
-                            {" "}
-                            / {formatPhp(b.venueBalancePhp)}
-                          </span>
-                        </td>
-                        <td className="py-3 pr-4">
-                          <span
-                            className={`px-2.5 py-0.5 rounded-full font-label font-semibold text-[11px] whitespace-nowrap ${getStatusBadgeClass(b.status)}`}
-                          >
-                            {b.status}
-                          </span>
-                        </td>
-                        <td className="py-3 text-right">
-                          <button
-                            type="button"
-                            onClick={() => handleOpenBooking(b.code)}
-                            className="min-h-[34px] px-3.5 rounded-full bg-light-surface-container hover:bg-light-surface-container-high text-brand-navy font-label font-semibold text-[12px]"
-                          >
-                            Review
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })
+                        </div>
+                      </td>
+                      <td className="py-3 pr-4">{b.reservationTitle}</td>
+                      <td className="py-3 pr-4 text-light-on-surface-variant">
+                        {b.scheduleLabel}
+                      </td>
+                      <td className="py-3 pr-4">
+                        <span className="font-semibold">
+                          {formatPhp(b.depositPhp)}
+                        </span>
+                        <span className="text-light-outline">
+                          {" "}
+                          / {formatPhp(b.venueBalancePhp)}
+                        </span>
+                      </td>
+                      <td className="py-3 pr-4">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full font-label font-semibold text-[11px] whitespace-nowrap ${getStatusBadgeClass(b.status)}`}
+                        >
+                          {b.status}
+                        </span>
+                      </td>
+                      <td className="py-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenBooking(b.code)}
+                          className="min-h-[34px] px-3.5 rounded-full bg-light-surface-container hover:bg-light-surface-container-high text-brand-navy font-label font-semibold text-[12px]"
+                        >
+                          Review
+                        </button>
+                      </td>
+                    </tr>
+                  ))
                 )}
               </tbody>
             </table>
@@ -581,10 +543,8 @@ export function AdminDashboard() {
 
       <BookingDetailDrawer
         booking={selectedBooking}
-        messages={activeMessages}
         onClose={() => setSelectedCode(null)}
         onStatusChange={handleStatusChange}
-        onSendMessage={handleSendMessage}
       />
     </div>
   );

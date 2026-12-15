@@ -59,12 +59,14 @@ export function CheckoutDrawer({
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("QRPh");
+  const [step, setStep] = useState<"details" | "gateway" | "failed">("details");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [holdSeconds, setHoldSeconds] = useState(HOLD_DURATION_SECONDS);
 
   useEffect(() => {
     if (!open) return;
+    setStep("details");
     setHoldSeconds(HOLD_DURATION_SECONDS);
     const id = setInterval(() => {
       setHoldSeconds((s) => (s > 0 ? s - 1 : 0));
@@ -132,7 +134,7 @@ export function CheckoutDrawer({
     };
   }, [open, mounted, onClose]);
 
-  async function handleSubmit(e: FormEvent) {
+  function handleProceedToGateway(e: FormEvent) {
     e.preventDefault();
     if (!selection || submitting || holdSeconds === 0) return;
 
@@ -146,6 +148,13 @@ export function CheckoutDrawer({
       setErrors(result.errors);
       return;
     }
+
+    setErrors({});
+    setStep("gateway");
+  }
+
+  async function handleSimulateWebhookPaid() {
+    if (!selection || submitting || holdSeconds === 0) return;
 
     setSubmitting(true);
     let apiCode: string | undefined;
@@ -212,6 +221,10 @@ export function CheckoutDrawer({
     router.push(`/receipt/${booking.code}`);
   }
 
+  function handleSimulateWebhookFailed() {
+    setStep("failed");
+  }
+
   if (!mounted || !selection) return null;
 
   return (
@@ -261,12 +274,156 @@ export function CheckoutDrawer({
         </div>
 
         {/* Scrollable Body */}
-        <form
-          id="checkout-form"
-          onSubmit={handleSubmit}
-          noValidate
-          className="flex-1 overflow-y-auto px-6 sm:px-7 py-5 flex flex-col gap-6"
-        >
+        {step === "failed" ? (
+          <div className="flex-1 overflow-y-auto px-6 sm:px-7 py-6 flex flex-col justify-between gap-6">
+            <div className="flex flex-col gap-4">
+              <button
+                type="button"
+                onClick={() => setStep("details")}
+                className="w-fit font-label font-semibold text-[13px] text-light-on-surface-variant hover:text-brand-navy"
+              >
+                ← Edit Guest Details
+              </button>
+
+              <div
+                role="alert"
+                className="rounded-xl bg-light-error-container/60 border border-light-error/25 p-5 flex flex-col gap-2.5"
+              >
+                <span className="w-fit px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label font-semibold text-[11px]">
+                  Payment Not Completed
+                </span>
+                <h3 className="font-display font-bold text-[22px] leading-tight text-brand-navy">
+                  Payment Failed or Cancelled
+                </h3>
+                <p className="font-body text-[13px] leading-[1.5] text-brand-navy/85">
+                  The {paymentMethod} gateway did not confirm payment.{" "}
+                  <strong>No booking was created</strong> and you were not
+                  charged. Your slot hold is still active if you want to retry.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2.5 pt-4 border-t border-light-outline-variant">
+              <button
+                type="button"
+                disabled={holdSeconds === 0}
+                onClick={() => setStep("gateway")}
+                className="w-full min-h-[46px] px-5 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container disabled:opacity-50 transition-colors"
+              >
+                Try {paymentMethod} Payment Again
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full min-h-[44px] px-5 rounded-btn bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] hover:bg-light-surface-container-high transition-colors"
+              >
+                Close Checkout
+              </button>
+            </div>
+          </div>
+        ) : step === "gateway" ? (
+          <div className="flex-1 overflow-y-auto px-6 sm:px-7 py-5 flex flex-col gap-5">
+            <div className="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setStep("details")}
+                className="font-label font-semibold text-[13px] text-light-on-surface-variant hover:text-brand-navy"
+              >
+                ← Edit Guest Details
+              </button>
+              <span className="px-2.5 py-0.5 rounded-full bg-court-tint border border-court-border font-label font-semibold text-[11px] text-light-primary">
+                Awaiting {paymentMethod} Scan
+              </span>
+            </div>
+
+            <div className="rounded-xl bg-light-background border border-light-outline-variant p-5 flex flex-col items-center text-center gap-3.5">
+              <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-on-surface-variant">
+                PayMongo / Xendit {paymentMethod} Checkout (Demo)
+              </span>
+              <span className="font-display font-bold text-[32px] leading-none text-brand-navy tabular-nums">
+                {formatPhp(selection.depositPhp)}
+              </span>
+              <p className="font-body text-[12px] text-light-on-surface-variant max-w-[34ch]">
+                Scan this dynamic {paymentMethod} code in your banking or
+                e-wallet app. Your booking stays unconfirmed until the gateway
+                webhook reports payment received.
+              </p>
+
+              <div className="w-40 h-40 rounded-lg bg-light-surface border border-light-outline-variant p-3 flex items-center justify-center shadow-compact-card">
+                <svg
+                  viewBox="0 0 64 64"
+                  className="w-full h-full text-brand-navy"
+                  fill="currentColor"
+                  role="img"
+                  aria-label={`Dynamic ${paymentMethod} Payment Code`}
+                >
+                  <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+                  <rect x="9" y="9" width="8" height="8" />
+                  <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+                  <rect x="47" y="9" width="8" height="8" />
+                  <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+                  <rect x="9" y="47" width="8" height="8" />
+                  <rect x="28" y="6" width="6" height="6" />
+                  <rect x="28" y="16" width="6" height="6" />
+                  <rect x="6" y="28" width="6" height="6" />
+                  <rect x="16" y="28" width="10" height="6" />
+                  <rect x="30" y="28" width="8" height="8" />
+                  <rect x="44" y="28" width="6" height="6" />
+                  <rect x="54" y="28" width="6" height="6" />
+                  <rect x="28" y="42" width="6" height="6" />
+                  <rect x="38" y="42" width="8" height="6" />
+                  <rect x="50" y="42" width="10" height="6" />
+                  <rect x="28" y="52" width="10" height="8" />
+                  <rect x="44" y="52" width="6" height="8" />
+                  <rect x="54" y="52" width="6" height="8" />
+                </svg>
+              </div>
+
+              <span className="font-body text-[12px] text-light-outline">
+                Pass will be emailed to <strong>{email.trim()}</strong> once
+                verified
+              </span>
+            </div>
+
+            {/* Explicit Sandbox Webhook Controls */}
+            <div className="rounded-lg bg-light-surface-container-low border border-dashed border-light-outline p-4 flex flex-col gap-2.5">
+              <span className="font-label font-semibold text-[11px] uppercase tracking-[0.06em] text-light-on-surface-variant">
+                Demo Sandbox — Simulate Gateway Webhook
+              </span>
+              <p className="font-body text-[12px] text-light-on-surface-variant">
+                No real money is charged. Trigger a simulated gateway callback
+                to test how Volea handles paid vs. unpaid attempts:
+              </p>
+              <div className="flex flex-col gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={submitting || holdSeconds === 0}
+                  onClick={handleSimulateWebhookPaid}
+                  className="w-full min-h-[44px] px-4 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container disabled:opacity-50 transition-colors"
+                >
+                  {submitting
+                    ? "Confirming Webhook..."
+                    : `Simulate Successful Scan (${formatPhp(selection.depositPhp)} Paid)`}
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleSimulateWebhookFailed}
+                  className="w-full min-h-[40px] px-4 rounded-btn bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[12px] hover:bg-light-surface-container transition-colors"
+                >
+                  Simulate Failed / Cancelled Payment
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <form
+              id="checkout-form"
+              onSubmit={handleProceedToGateway}
+              noValidate
+              className="flex-1 overflow-y-auto px-6 sm:px-7 py-5 flex flex-col gap-6"
+            >
           {/* Demo Banner + 10-Minute Slot Hold */}
           <div className="rounded-md bg-court-tint border border-court-border px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12px]">
             <span className="font-body text-brand-navy">
@@ -426,10 +583,10 @@ export function CheckoutDrawer({
             </div>
           </fieldset>
 
-          {/* Step 2: Automated 40% QRPh / E-Wallet Deposit */}
+          {/* Step 2: Select Payment Channel */}
           <fieldset className="flex flex-col gap-3.5 pt-1 border-t border-light-outline-variant">
             <legend className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-on-surface-variant pt-4 mb-2">
-              2. Instant 40% QRPh Deposit
+              2. Choose 40% Deposit Method
             </legend>
 
             {/* Payment Method Selector */}
@@ -464,53 +621,11 @@ export function CheckoutDrawer({
               })}
             </div>
 
-            {/* Dynamic QRPh Gateway Card */}
-            <div className="rounded-md bg-light-background border border-light-outline-variant p-3.5 flex items-center gap-3.5">
-              <div className="w-[76px] h-[76px] rounded-btn bg-light-surface border border-light-outline-variant p-1.5 shrink-0 flex items-center justify-center">
-                <svg
-                  viewBox="0 0 64 64"
-                  className="w-full h-full text-brand-navy"
-                  fill="currentColor"
-                  role="img"
-                  aria-label="Dynamic QRPh Payment Code"
-                >
-                  <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                  <rect x="9" y="9" width="8" height="8" />
-                  <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                  <rect x="47" y="9" width="8" height="8" />
-                  <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                  <rect x="9" y="47" width="8" height="8" />
-                  <rect x="28" y="6" width="6" height="6" />
-                  <rect x="28" y="16" width="6" height="6" />
-                  <rect x="6" y="28" width="6" height="6" />
-                  <rect x="16" y="28" width="10" height="6" />
-                  <rect x="30" y="28" width="8" height="8" />
-                  <rect x="44" y="28" width="6" height="6" />
-                  <rect x="54" y="28" width="6" height="6" />
-                  <rect x="28" y="42" width="6" height="6" />
-                  <rect x="38" y="42" width="8" height="6" />
-                  <rect x="50" y="42" width="10" height="6" />
-                  <rect x="28" y="52" width="10" height="8" />
-                  <rect x="44" y="52" width="6" height="8" />
-                  <rect x="54" y="52" width="6" height="8" />
-                </svg>
-              </div>
-              <div className="flex flex-col gap-1 flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-title font-semibold text-[14px] text-brand-navy">
-                    Auto-Verified {paymentMethod}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-court-tint border border-court-border font-label font-semibold text-[11px] text-light-primary tabular-nums">
-                    {formatPhp(selection.depositPhp)}
-                  </span>
-                </div>
-                <p className="font-body text-[12px] leading-[1.45] text-light-on-surface-variant">
-                  No screenshot upload needed. Payment is verified automatically
-                  via gateway webhook and your confirmed pass is emailed
-                  instantly.
-                </p>
-              </div>
-            </div>
+            <p className="font-body text-[12px] leading-[1.45] text-light-on-surface-variant">
+              Next step opens a dynamic {paymentMethod} QR payment screen. Your
+              reservation only confirms once payment is verified—no screenshot
+              upload or guest account required.
+            </p>
           </fieldset>
         </form>
 
@@ -526,9 +641,7 @@ export function CheckoutDrawer({
             <span>
               {holdSeconds === 0
                 ? "Hold Expired — Reselect"
-                : submitting
-                  ? "Verifying Payment..."
-                  : `Pay via ${paymentMethod} & Confirm`}
+                : `Proceed to ${paymentMethod} Payment`}
             </span>
             <span className="px-2 py-0.5 rounded-sm bg-black/15 text-light-on-primary text-label-sm tabular-nums">
               {formatPhp(selection.depositPhp)}
@@ -536,10 +649,11 @@ export function CheckoutDrawer({
           </button>
 
           <p className="font-body text-[11px] leading-[1.4] text-light-outline text-center">
-            Demo mode simulates an instant PayMongo / Xendit QRPh webhook.
             Remaining 60% balance is settled at reception upon arrival.
           </p>
         </div>
+          </>
+        )}
       </aside>
     </div>
   );

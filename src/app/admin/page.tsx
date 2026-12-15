@@ -4,7 +4,7 @@ import { AdminDashboard } from "@/components/AdminDashboard";
 export const metadata: Metadata = {
   title: "Front Desk Admin",
   description:
-    "Protected front-desk dashboard for verifying 40% deposits, tracking 60% venue balances, and messaging guests.",
+    "Protected front-desk dashboard for check-ins, 60% venue balance tracking, and slot cancellations.",
 };
 
 export default function AdminPage() {

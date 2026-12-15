@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BookingChatPanel } from "@/components/BookingChatPanel";
 import { CloseIcon } from "@/components/Icons";
 import {
-  type BookingMessage,
   type BookingRecord,
   type BookingStatus,
   canTransitionBookingStatus,
@@ -14,14 +12,12 @@ import {
 
 interface BookingDetailDrawerProps {
   booking: BookingRecord | null;
-  messages: BookingMessage[];
   onClose: () => void;
   onStatusChange: (
     code: string,
     nextStatus: BookingStatus,
     note?: string,
   ) => { ok: boolean; error?: string };
-  onSendMessage: (code: string, text: string) => void;
 }
 
 export function getStatusBadgeClass(status: BookingStatus): string {
@@ -37,10 +33,8 @@ export function getStatusBadgeClass(status: BookingStatus): string {
 
 export function BookingDetailDrawer({
   booking,
-  messages,
   onClose,
   onStatusChange,
-  onSendMessage,
 }: BookingDetailDrawerProps) {
   const [showCancelBox, setShowCancelBox] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
@@ -259,7 +253,7 @@ export function BookingDetailDrawer({
                   htmlFor="cancel-reason-input"
                   className="font-label font-semibold text-[12px] text-brand-navy"
                 >
-                  Reason (shown in guest receipt chat &amp; releases slot)
+                  Reason (shown on guest receipt &amp; releases slot)
                 </label>
                 <input
                   id="cancel-reason-input"
@@ -294,13 +288,6 @@ export function BookingDetailDrawer({
             )}
           </div>
 
-          {/* Direct Guest Chat */}
-          <BookingChatPanel
-            bookingCode={booking.code}
-            role="staff"
-            messages={messages}
-            onSend={(text) => onSendMessage(booking.code, text)}
-          />
         </div>
       </aside>
     </div>
