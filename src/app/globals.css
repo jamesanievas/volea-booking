@@ -61,6 +61,45 @@ body {
   animation: hero-fade-up 240ms var(--ease-state-change) both;
 }
 
+@keyframes hero-reel-ken-burns {
+  from {
+    transform: scale(1.02) translate3d(-0.7%, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(0.7%, 0, 0);
+  }
+}
+
+@keyframes hero-reel-ken-burns-alt {
+  from {
+    transform: scale(1.02) translate3d(0.7%, 0.3%, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(-0.7%, -0.3%, 0);
+  }
+}
+
+@keyframes hero-reel-pill-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-reel-drift {
+  animation: hero-reel-ken-burns 6000ms linear forwards;
+}
+
+.hero-reel-drift-alt {
+  animation: hero-reel-ken-burns-alt 6000ms linear forwards;
+}
+
+.hero-reel-pill-active {
+  animation: hero-reel-pill-fill 5000ms linear forwards;
+}
+
 .court-map-tile {
   transform-box: fill-box;
   transform-origin: center;

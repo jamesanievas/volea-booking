@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroPhotoReel } from "@/components/HeroPhotoReel";
 import { HeroShowcaseVideo } from "@/components/HeroShowcaseVideo";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { CLUB_CONTACT } from "@/data/sample-data";
@@ -91,12 +92,37 @@ export default function HomePage() {
           className="lg:col-span-7 hero-enter"
           style={{ animationDelay: "40ms" }}
         >
-          <HeroShowcaseVideo />
+          <HeroPhotoReel />
         </div>
       </section>
 
+      {/* Dedicated Walkthrough Video Band */}
+      <section className="bg-light-surface-container border-y border-brand-navy/[0.06] py-16 sm:py-20">
+        <ScrollReveal>
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
+            <div className="flex flex-col items-center text-center gap-3 max-w-2xl mx-auto">
+              <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
+                Quick Walkthrough
+              </span>
+              <h2 className="font-display font-bold text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-brand-navy text-balance">
+                From slot pick to courtside in 29 seconds
+              </h2>
+              <p className="font-body text-[16px] sm:text-[17px] font-normal leading-[1.55] text-light-on-surface-variant text-pretty">
+                See how guests reserve an indoor court with a 40% GCash or Maya
+                QR deposit, receive an instant check-in receipt, and explore the
+                wellness studio and cafe.
+              </p>
+            </div>
+
+            <div className="max-w-5xl w-full mx-auto">
+              <HeroShowcaseVideo />
+            </div>
+          </div>
+        </ScrollReveal>
+      </section>
+
       {/* Three Spaces */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-20 flex flex-col gap-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-20 flex flex-col gap-10">
         <div className="flex flex-col items-center text-center gap-2">
           <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
             Three Spaces
