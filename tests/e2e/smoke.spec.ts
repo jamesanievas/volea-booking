@@ -79,4 +79,49 @@ test.describe("Phase 0+1 smoke navigation", () => {
 
     expect(errors).toEqual([]);
   });
+
+  test("adjusts home page launch film audio via volume slider and mute toggle", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const video = page.locator('video[src="/videos/volea-launch.mp4"]');
+    const slider = page.getByRole("slider", { name: "Launch film volume" });
+    await slider.scrollIntoViewIfNeeded();
+
+    await expect(slider).toHaveValue("0");
+    expect(await video.evaluate((el: HTMLVideoElement) => el.muted)).toBe(true);
+
+    await page.getByRole("button", { name: "Unmute launch film" }).click();
+    await expect(slider).toHaveValue("35");
+    expect(
+      await video.evaluate((el: HTMLVideoElement) => ({
+        muted: el.muted,
+        volume: Math.round(el.volume * 100),
+      })),
+    ).toEqual({ muted: false, volume: 35 });
+
+    await slider.fill("60");
+    await expect(slider).toHaveValue("60");
+    await expect(slider).toHaveAttribute("aria-valuetext", "60%");
+    expect(
+      await video.evaluate((el: HTMLVideoElement) => ({
+        muted: el.muted,
+        volume: Math.round(el.volume * 100),
+      })),
+    ).toEqual({ muted: false, volume: 60 });
+
+    await slider.fill("0");
+    await expect(slider).toHaveAttribute("aria-valuetext", "Muted");
+    expect(await video.evaluate((el: HTMLVideoElement) => el.muted)).toBe(true);
+
+    await page.getByRole("button", { name: "Unmute launch film" }).click();
+    await expect(slider).toHaveValue("60");
+    expect(
+      await video.evaluate((el: HTMLVideoElement) => ({
+        muted: el.muted,
+        volume: Math.round(el.volume * 100),
+      })),
+    ).toEqual({ muted: false, volume: 60 });
+  });
 });
