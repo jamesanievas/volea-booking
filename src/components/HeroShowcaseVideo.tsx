@@ -70,7 +70,7 @@ export function HeroShowcaseVideo() {
   }
 
   return (
-    <div className="relative w-full aspect-video rounded-xl overflow-hidden shadow-hero-media bg-brand-navy border border-brand-navy/[0.08]">
+    <div className="relative w-full aspect-video rounded-xl overflow-hidden shadow-hero-media bg-light-surface-container">
       <video
         ref={videoRef}
         src="/videos/volea-launch.mp4"

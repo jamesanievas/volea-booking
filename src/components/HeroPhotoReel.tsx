@@ -36,7 +36,7 @@ export function HeroPhotoReel() {
 
   return (
     <div
-      className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-brand-navy border border-brand-navy/[0.08]"
+      className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-light-surface-container"
       aria-label="Volea spaces photo reel"
     >
       {SLIDES.map((slide, index) => {
