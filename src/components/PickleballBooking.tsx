@@ -764,6 +764,19 @@ export function PickleballBooking() {
                 <span className="text-center font-body text-[12px] text-light-on-surface-variant">
                   Concept demo · 10-min slot hold during checkout
                 </span>
+                <div className="rounded-md bg-court-tint border border-court-border px-3.5 py-2.5 text-left font-body text-[12px] leading-[1.45] text-brand-navy">
+                  <strong className="font-label font-semibold">
+                    Booking 2+ courts for a group?
+                  </strong>{" "}
+                  Reserve one court per booking, or{" "}
+                  <Link
+                    href="/contact"
+                    className="text-light-primary hover:underline font-label font-semibold"
+                  >
+                    contact reception
+                  </Link>{" "}
+                  for group &amp; event rates.
+                </div>
               </div>
             </div>
           </ScrollReveal>
