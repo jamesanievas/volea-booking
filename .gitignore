@@ -31,6 +31,9 @@ playwright/.cache/
 # Vercel
 .vercel/
 
+# HyperFrames build/snapshot cache
+.hyperframes/
+
 # OS & editor files
 .DS_Store
 Thumbs.db

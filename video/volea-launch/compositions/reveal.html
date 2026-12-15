@@ -1,0 +1,195 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "DM Sans", sans-serif;
+    }
+    #reveal-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--groundColor, #f7f5f0);
+    }
+    #reveal-header {
+      position: absolute;
+      top: 56px;
+      left: 192px;
+      right: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    #reveal-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--inkColor, #1c1917);
+    }
+    #reveal-accent {
+      color: var(--accentColor, #c2410c);
+    }
+    #reveal-sub {
+      font-size: 30px;
+      font-weight: 500;
+      color: #57534e;
+    }
+    #reveal-frame-shell {
+      position: absolute;
+      top: 146px;
+      left: 140px;
+      width: 1640px;
+      height: 880px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #f7f5f0;
+      border: 1px solid rgba(28, 25, 23, 0.08);
+      box-shadow: 0 28px 72px rgba(28, 25, 23, 0.14);
+      z-index: 2;
+    }
+    #reveal-camera {
+      width: 100%;
+      height: 100%;
+      transform-origin: 28% 58%;
+    }
+    #reveal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    #reveal-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 8px 16px rgba(28, 25, 23, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="reveal-bg"></div>
+
+    <div
+      id="reveal-clip"
+      class="clip"
+      data-start="0"
+      data-duration="4.5"
+      data-beat="reveal"
+      style="position: absolute; inset: 0"
+    >
+      <div id="reveal-header">
+        <div id="reveal-title">
+          One indoor roof. <span id="reveal-accent">Zero logins</span>
+        </div>
+        <div id="reveal-sub">Pickleball &middot; Wellness &middot; Cafe</div>
+      </div>
+
+      <div id="reveal-frame-shell" data-layout-allow-overflow>
+        <div id="reveal-camera">
+          <img
+            id="reveal-img"
+            src="assets/screens/home.png"
+            alt="Volea Homepage"
+          />
+        </div>
+      </div>
+
+      <svg
+        id="reveal-cursor"
+        viewBox="0 0 48 48"
+        fill="none"
+        data-layout-ignore
+      >
+        <path
+          d="M8 5L38 22L24 26L18 40L8 5Z"
+          fill="#1C1917"
+          stroke="#FFFFFF"
+          stroke-width="3.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Editorial line lands crisp and stays dead still while read
+    tl.fromTo(
+      "#reveal-header",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+      0.08,
+    );
+
+    // Real Volea Home frame settles smoothly from slightly large
+    tl.fromTo(
+      "#reveal-frame-shell",
+      { opacity: 0, scale: 1.07 },
+      { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" },
+      0.0,
+    );
+
+    // Camera punch-in onto the hero headline & Book a Court button (headline stays unclipped)
+    tl.fromTo(
+      "#reveal-camera",
+      { scale: 1, x: 0, y: 0 },
+      { scale: 1.36, x: 40, y: 55, duration: 0.8, ease: "power2.inOut" },
+      2.05,
+    );
+
+    // Cursor glides cleanly, presses immediately on arrival, and match-cuts on rebound at 4.5s
+    tl.fromTo(
+      "#reveal-cursor",
+      { opacity: 0, x: 920, y: 920, scale: 1 },
+      { opacity: 1, x: 355, y: 695, duration: 0.62, ease: "power3.out" },
+      3.3,
+    );
+    tl.fromTo(
+      "#reveal-cursor",
+      { scale: 1 },
+      { scale: 0.82, duration: 0.08, ease: "power2.in", immediateRender: false },
+      3.94,
+    );
+    tl.fromTo(
+      "#reveal-cursor",
+      { scale: 0.82 },
+      { scale: 1, duration: 0.12, ease: "power3.out", immediateRender: false },
+      4.02,
+    );
+    tl.fromTo(
+      "#reveal-frame-shell",
+      { scale: 1 },
+      { scale: 1.07, duration: 0.44, ease: "power3.in", immediateRender: false },
+      4.06,
+    );
+
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>

@@ -1,0 +1,185 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "DM Sans", sans-serif;
+    }
+    #endcard-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--groundColor, #f7f5f0);
+    }
+    #endcard-claim-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 108px 192px;
+      text-align: center;
+    }
+    #endcard-claim {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--inkColor, #1c1917);
+      max-width: 1320px;
+    }
+    #endcard-lockup-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 108px 192px;
+    }
+    #endcard-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    #endcard-logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+    }
+    #endcard-wordmark {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 110px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--inkColor, #1c1917);
+    }
+    #endcard-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 44px;
+      border-radius: 9999px;
+      background: var(--accentColor, #c2410c);
+      color: #ffffff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.22),
+        0 14px 36px rgba(194, 65, 12, 0.3);
+    }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="endcard-bg"></div>
+
+    <div
+      id="endcard-clip"
+      class="clip"
+      data-start="0"
+      data-duration="4.8"
+      data-beat="endcard"
+      data-hold
+      style="position: absolute; inset: 0"
+    >
+      <div id="endcard-claim-layer">
+        <div id="endcard-claim" data-var-text="claimText">
+          No account. 40% QR. Play
+        </div>
+      </div>
+
+      <div id="endcard-lockup-layer">
+        <div id="endcard-brand-row">
+          <img
+            id="endcard-logo"
+            src="assets/images/volea-logo.png"
+            alt="Volea Logo"
+          />
+          <div id="endcard-wordmark" data-var-text="brandName">Volea</div>
+        </div>
+        <div id="endcard-cta">
+          <span data-var-text="ctaText">Book a Court</span>
+          <span aria-hidden="true">&rarr;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Lockup hidden initially via autoAlpha
+    tl.fromTo(
+      "#endcard-lockup-layer",
+      { autoAlpha: 0 },
+      { autoAlpha: 0, duration: 0.01 },
+      0,
+    );
+
+    // Claim lands sharp and holds cleanly for 1.85s
+    tl.fromTo(
+      "#endcard-claim",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0.04,
+    );
+    tl.fromTo(
+      "#endcard-claim-layer",
+      { autoAlpha: 1, filter: "blur(0px)" },
+      { autoAlpha: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" },
+      1.86,
+    );
+
+    // Performed Volea logo lockup: fully landed by 2.38s and holds >= 2.4s cleanly to 4.8s
+    tl.fromTo(
+      "#endcard-lockup-layer",
+      { autoAlpha: 0 },
+      { autoAlpha: 1, duration: 0.01, immediateRender: false },
+      2.02,
+    );
+    tl.fromTo(
+      "#endcard-logo",
+      { opacity: 0, scale: 0.88, y: 12 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "expo.out" },
+      2.04,
+    );
+    tl.fromTo(
+      "#endcard-wordmark",
+      { opacity: 0, x: -24, filter: "blur(6px)" },
+      { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "expo.out" },
+      2.12,
+    );
+    tl.fromTo(
+      "#endcard-cta",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" },
+      2.2,
+    );
+
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

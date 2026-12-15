@@ -1,0 +1,241 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "DM Sans", sans-serif;
+    }
+    #checkout-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--sandGroundColor, #efece6);
+    }
+    #checkout-copy {
+      position: absolute;
+      left: 140px;
+      top: 230px;
+      width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      z-index: 4;
+    }
+    #checkout-eyebrow {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accentColor, #c2410c);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    #checkout-headline {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--inkColor, #1c1917);
+    }
+    #checkout-split-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 28px 32px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid #e5e0d8;
+      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.07);
+    }
+    .checkout-split-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 32px;
+      font-weight: 500;
+      color: #57534e;
+      font-variant-numeric: tabular-nums;
+    }
+    .checkout-split-row strong {
+      font-weight: 700;
+      color: #1c1917;
+    }
+    .checkout-split-row-accent {
+      color: var(--accentColor, #c2410c);
+      font-weight: 700;
+    }
+    .checkout-split-row-accent strong {
+      color: var(--accentColor, #c2410c);
+    }
+    #checkout-frame-shell {
+      position: absolute;
+      right: 120px;
+      top: 76px;
+      width: 980px;
+      height: 928px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(28, 25, 23, 0.1);
+      box-shadow: 0 28px 72px rgba(28, 25, 23, 0.16);
+      z-index: 3;
+    }
+    #checkout-camera {
+      width: 100%;
+      height: 100%;
+      transform-origin: 85% 65%;
+    }
+    #checkout-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right top;
+      display: block;
+    }
+    #checkout-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 8px 16px rgba(28, 25, 23, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="checkout" data-width="1920" data-height="1080">
+    <div id="checkout-bg"></div>
+
+    <div
+      id="checkout-clip"
+      class="clip"
+      data-start="0"
+      data-duration="5.5"
+      data-beat="checkout"
+      style="position: absolute; inset: 0"
+    >
+      <div id="checkout-copy">
+        <div id="checkout-eyebrow">Guest Checkout</div>
+        <div id="checkout-headline">Lock your slot with 40% QR</div>
+        <div id="checkout-split-box">
+          <div class="checkout-split-row checkout-split-row-accent">
+            <span>40% GCash / Maya</span>
+            <strong>&#8369;340</strong>
+          </div>
+          <div class="checkout-split-row">
+            <span>60% at Venue</span>
+            <strong>&#8369;510</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="checkout-frame-shell" data-layout-allow-overflow>
+        <div id="checkout-camera">
+          <img
+            id="checkout-img"
+            src="assets/screens/checkout-drawer.png"
+            alt="Volea 40% QR Checkout Drawer"
+          />
+        </div>
+      </div>
+
+      <svg
+        id="checkout-cursor"
+        viewBox="0 0 48 48"
+        fill="none"
+        data-layout-ignore
+      >
+        <path
+          d="M8 5L38 22L24 26L18 40L8 5Z"
+          fill="#1C1917"
+          stroke="#FFFFFF"
+          stroke-width="3.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Drawer panel whips in cleanly from right
+    tl.fromTo(
+      "#checkout-frame-shell",
+      { x: 180, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.54, ease: "expo.out" },
+      0,
+    );
+
+    // Copy column lands with tight blur settle and holds steady
+    tl.fromTo(
+      "#checkout-copy",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" },
+      0.16,
+    );
+
+    // Fluid punch-in onto the QR proof & sticky Submit Proof button (full button visible)
+    tl.fromTo(
+      "#checkout-camera",
+      { scale: 1, x: 0, y: 0 },
+      { scale: 1.3, x: -20, y: -55, duration: 0.82, ease: "power2.inOut" },
+      1.75,
+    );
+
+    // Cursor glides dead-center onto Submit Proof & Lock Slot, clicks immediately, and triggers transition on rebound
+    tl.fromTo(
+      "#checkout-cursor",
+      { opacity: 0, x: 1020, y: 460, scale: 1 },
+      { opacity: 1, x: 1485, y: 942, duration: 0.66, ease: "power3.out" },
+      4.18,
+    );
+    tl.fromTo(
+      "#checkout-cursor",
+      { scale: 1 },
+      { scale: 0.82, duration: 0.08, ease: "power2.in", immediateRender: false },
+      4.86,
+    );
+    tl.fromTo(
+      "#checkout-cursor",
+      { scale: 0.82 },
+      { scale: 1, duration: 0.12, ease: "power3.out", immediateRender: false },
+      4.94,
+    );
+
+    // Smooth scale push on rebound straight into dark espresso receipt payoff
+    tl.fromTo(
+      "#checkout-frame-shell",
+      { scale: 1, opacity: 1 },
+      { scale: 1.07, opacity: 0, duration: 0.5, ease: "power3.in", immediateRender: false },
+      5.0,
+    );
+    tl.fromTo(
+      "#checkout-copy",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.36, ease: "power2.in", immediateRender: false },
+      5.08,
+    );
+
+    window.__timelines["checkout"] = tl;
+  </script>
+</template>

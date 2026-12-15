@@ -1,0 +1,141 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandName","type":"string","label":"Brand Name","default":"Volea"},
+    {"id":"groundColor","type":"color","label":"Light Ground","default":"#F7F5F0"},
+    {"id":"darkGroundColor","type":"color","label":"Dark Ground","default":"#1C1917"},
+    {"id":"sandGroundColor","type":"color","label":"Sand Ground","default":"#EFECE6"},
+    {"id":"inkColor","type":"color","label":"Primary Ink","default":"#1C1917"},
+    {"id":"accentColor","type":"color","label":"Terracotta Accent","default":"#C2410C"},
+    {"id":"claimText","type":"string","label":"Final Claim","default":"No account. 40% QR. Play"},
+    {"id":"ctaText","type":"string","label":"CTA Button","default":"Book a Court"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Volea — Launch Film</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #1c1917;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="29.3"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="reveal"
+        data-composition-id="reveal"
+        data-composition-src="compositions/reveal.html"
+        data-start="4"
+        data-duration="4.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="courts"
+        data-composition-id="courts"
+        data-composition-src="compositions/courts.html"
+        data-start="8.5"
+        data-duration="5.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="checkout"
+        data-composition-id="checkout"
+        data-composition-src="compositions/checkout.html"
+        data-start="14"
+        data-duration="5.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+      <div
+        id="payoff"
+        data-composition-id="payoff"
+        data-composition-src="compositions/payoff.html"
+        data-start="19.5"
+        data-duration="5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+      <div
+        id="endcard"
+        data-composition-id="endcard"
+        data-composition-src="compositions/endcard.html"
+        data-start="24.5"
+        data-duration="4.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 6"
+      ></div>
+      <audio
+        id="bgm"
+        class="clip"
+        src="assets/audio/snap-crackle.mp3"
+        data-start="0"
+        data-duration="29.3"
+        data-media-start="1"
+        data-volume="0.82"
+        data-fade-in="0.35"
+        data-fade-out="1.6"
+        data-track-index="1"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

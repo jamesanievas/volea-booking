@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroShowcaseVideo } from "@/components/HeroShowcaseVideo";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { CLUB_CONTACT } from "@/data/sample-data";
 
@@ -90,13 +91,7 @@ export default function HomePage() {
           className="lg:col-span-7 hero-enter"
           style={{ animationDelay: "40ms" }}
         >
-          <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
-            <img
-              src="/images/volea_indoor_pickleball_courts.jpeg"
-              alt="Volea's modern indoor pickleball hall with terracotta-and-slate hardcourts and linear overhead lighting"
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <HeroShowcaseVideo />
         </div>
       </section>
 

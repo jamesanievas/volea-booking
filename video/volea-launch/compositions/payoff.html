@@ -1,0 +1,241 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "DM Sans", sans-serif;
+    }
+    #payoff-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--darkGroundColor, #1c1917);
+    }
+    #payoff-part-a {
+      position: absolute;
+      inset: 0;
+    }
+    #payoff-badge {
+      position: absolute;
+      top: 56px;
+      left: 192px;
+      right: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    #payoff-title-a {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #f7f5f0;
+    }
+    #payoff-code {
+      font-size: 30px;
+      font-weight: 700;
+      color: #fdba74;
+      font-variant-numeric: tabular-nums;
+    }
+    #payoff-receipt-shell {
+      position: absolute;
+      top: 144px;
+      left: 160px;
+      width: 1600px;
+      height: 874px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #f7f5f0;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.42);
+    }
+    #payoff-receipt-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+    }
+    #payoff-part-b {
+      position: absolute;
+      inset: 0;
+      background: var(--groundColor, #f7f5f0);
+    }
+    #payoff-header-b {
+      position: absolute;
+      top: 56px;
+      left: 192px;
+      right: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #payoff-title-b {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--inkColor, #1c1917);
+    }
+    #payoff-sub-b {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accentColor, #c2410c);
+    }
+    #payoff-dual {
+      position: absolute;
+      top: 152px;
+      left: 120px;
+      right: 120px;
+      bottom: 72px;
+      display: flex;
+      gap: 36px;
+    }
+    .payoff-card {
+      flex: 1;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(28, 25, 23, 0.08);
+      box-shadow: 0 24px 64px rgba(28, 25, 23, 0.14);
+      position: relative;
+    }
+    .payoff-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #payoff-wellness-img {
+      object-position: left top;
+    }
+    #payoff-ai-img {
+      object-position: right top;
+    }
+  </style>
+
+  <div id="root" data-composition-id="payoff" data-width="1920" data-height="1080">
+    <div id="payoff-bg"></div>
+
+    <div
+      id="payoff-clip"
+      class="clip"
+      data-start="0"
+      data-duration="5"
+      data-beat="payoff"
+      style="position: absolute; inset: 0"
+    >
+      <div id="payoff-part-a">
+        <div id="payoff-badge">
+          <div id="payoff-title-a">Guest receipt ready at check-in</div>
+          <div id="payoff-code">VL-8492 &middot; 40% Paid</div>
+        </div>
+        <div id="payoff-receipt-shell" data-layout-allow-overflow>
+          <img
+            id="payoff-receipt-img"
+            src="assets/screens/receipt.png"
+            alt="Volea Guest Receipt VL-8492"
+          />
+        </div>
+      </div>
+
+      <div id="payoff-part-b" data-layout-allow-overflow>
+        <div id="payoff-header-b">
+          <div id="payoff-title-b">Plus Wellness, Cafe &amp; Ask Volea AI</div>
+          <div id="payoff-sub-b">Powered by Gemini</div>
+        </div>
+        <div id="payoff-dual">
+          <div id="payoff-card-wellness" class="payoff-card" data-layout-allow-overflow>
+            <img
+              id="payoff-wellness-img"
+              src="assets/screens/wellness-coaches.png"
+              alt="Volea Wellness Studio and 1-on-1 Coaches"
+            />
+          </div>
+          <div id="payoff-card-ai" class="payoff-card" data-layout-allow-overflow>
+            <img
+              id="payoff-ai-img"
+              src="assets/screens/ai-assistant.png"
+              alt="Ask Volea AI Concierge Drawer"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Beat A: VL-8492 Receipt lands with fluid weight on deep espresso
+    tl.fromTo(
+      "#payoff-receipt-shell",
+      { opacity: 0, scale: 1.07 },
+      { opacity: 1, scale: 1, duration: 0.56, ease: "expo.out" },
+      0,
+    );
+    tl.fromTo(
+      "#payoff-badge",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      0.08,
+    );
+
+    // Beat B starts hidden via autoAlpha on nested wrapper (never .clip)
+    tl.fromTo(
+      "#payoff-part-b",
+      { autoAlpha: 0, x: 160 },
+      { autoAlpha: 0, x: 160, duration: 0.01 },
+      0,
+    );
+
+    // Fluid whip transition into Wellness + Ask Volea AI showcase
+    tl.fromTo(
+      "#payoff-part-a",
+      { x: 0, autoAlpha: 1 },
+      { x: -180, autoAlpha: 0, duration: 0.34, ease: "power3.in" },
+      2.02,
+    );
+    tl.fromTo(
+      "#payoff-part-b",
+      { autoAlpha: 0, x: 140 },
+      { autoAlpha: 1, x: 0, duration: 0.48, ease: "expo.out", immediateRender: false },
+      2.18,
+    );
+    tl.fromTo(
+      "#payoff-card-ai",
+      { y: 24, opacity: 0.7 },
+      { y: 0, opacity: 1, duration: 0.42, ease: "expo.out" },
+      2.3,
+    );
+
+    // Gentle dissolve out into warm-stone Endcard at 5.0s
+    tl.fromTo(
+      "#payoff-part-b",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false },
+      4.68,
+    );
+
+    window.__timelines["payoff"] = tl;
+  </script>
+</template>

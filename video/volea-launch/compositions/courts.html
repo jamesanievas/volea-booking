@@ -1,0 +1,232 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "DM Sans", sans-serif;
+    }
+    #courts-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--groundColor, #f7f5f0);
+    }
+    #courts-header {
+      position: absolute;
+      top: 56px;
+      left: 192px;
+      right: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    #courts-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--inkColor, #1c1917);
+    }
+    #courts-rate {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accentColor, #c2410c);
+      font-variant-numeric: tabular-nums;
+    }
+    #courts-frame-shell {
+      position: absolute;
+      top: 146px;
+      left: 140px;
+      width: 1640px;
+      height: 880px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #f7f5f0;
+      border: 1px solid rgba(28, 25, 23, 0.08);
+      box-shadow: 0 28px 72px rgba(28, 25, 23, 0.14);
+      z-index: 2;
+    }
+    #courts-camera {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 82% 62%;
+    }
+    .courts-screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    #courts-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 8px 16px rgba(28, 25, 23, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="courts" data-width="1920" data-height="1080">
+    <div id="courts-bg"></div>
+
+    <div
+      id="courts-clip"
+      class="clip"
+      data-start="0"
+      data-duration="5.5"
+      data-beat="courts"
+      style="position: absolute; inset: 0"
+    >
+      <div id="courts-header">
+        <div id="courts-title">Pick your court &amp; consecutive slots</div>
+        <div id="courts-rate">&#8369;650&ndash;&#8369;850 / hr &middot; 40% QR</div>
+      </div>
+
+      <div id="courts-frame-shell" data-layout-allow-overflow>
+        <div id="courts-camera">
+          <img
+            id="courts-img-1"
+            class="courts-screen"
+            src="assets/screens/pickleball-court1.png"
+            alt="Pickleball Court 1 selected"
+          />
+          <img
+            id="courts-img-2"
+            class="courts-screen"
+            src="assets/screens/pickleball-court2.png"
+            alt="Pickleball Court 2 selected"
+          />
+        </div>
+      </div>
+
+      <svg
+        id="courts-cursor"
+        viewBox="0 0 48 48"
+        fill="none"
+        data-layout-ignore
+      >
+        <path
+          d="M8 5L38 22L24 26L18 40L8 5Z"
+          fill="#1C1917"
+          stroke="#FFFFFF"
+          stroke-width="3.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Match-cut rebound landing from scene 2 click
+    tl.fromTo(
+      "#courts-frame-shell",
+      { scale: 1.05, opacity: 0.9 },
+      { scale: 1, opacity: 1, duration: 0.48, ease: "expo.out" },
+      0,
+    );
+    tl.fromTo(
+      "#courts-header",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+      0.06,
+    );
+
+    // Keep court 2 hidden until real cursor click
+    tl.fromTo("#courts-img-2", { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0);
+
+    // Cursor glides dead-center onto Court 2 and clicks immediately on arrival
+    tl.fromTo(
+      "#courts-cursor",
+      { opacity: 0, x: 340, y: 840, scale: 1 },
+      { opacity: 1, x: 625, y: 642, duration: 0.64, ease: "power3.out" },
+      0.66,
+    );
+    tl.fromTo(
+      "#courts-cursor",
+      { scale: 1 },
+      { scale: 0.82, duration: 0.08, ease: "power2.in", immediateRender: false },
+      1.32,
+    );
+    tl.fromTo(
+      "#courts-cursor",
+      { scale: 0.82 },
+      { scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false },
+      1.4,
+    );
+
+    // Real UI swaps live to Court 2 state on exact click frame
+    tl.fromTo(
+      "#courts-img-2",
+      { autoAlpha: 0 },
+      { autoAlpha: 1, duration: 0.16, ease: "power2.out", immediateRender: false },
+      1.4,
+    );
+
+    // Fluid camera punch-in onto sticky "Your Booking" 40% deposit summary & CTA
+    tl.fromTo(
+      "#courts-camera",
+      { scale: 1, x: 0, y: 0 },
+      { scale: 1.54, x: -75, y: -35, duration: 0.82, ease: "power2.inOut" },
+      2.35,
+    );
+
+    // Cursor glides to Continue to Deposit, presses immediately, and whips on rebound at 5.5s
+    tl.fromTo(
+      "#courts-cursor",
+      { x: 625, y: 642 },
+      { x: 1385, y: 878, duration: 0.66, ease: "power3.out", immediateRender: false },
+      4.18,
+    );
+    tl.fromTo(
+      "#courts-cursor",
+      { scale: 1 },
+      { scale: 0.82, duration: 0.08, ease: "power2.in", immediateRender: false },
+      4.86,
+    );
+    tl.fromTo(
+      "#courts-cursor",
+      { scale: 0.82 },
+      { scale: 1, duration: 0.12, ease: "power3.out", immediateRender: false },
+      4.94,
+    );
+
+    // Whip slide left starts right on click rebound into CheckoutDrawer
+    tl.fromTo(
+      "#courts-frame-shell",
+      { x: 0, opacity: 1 },
+      { x: -160, opacity: 0, duration: 0.5, ease: "power3.in", immediateRender: false },
+      5.0,
+    );
+
+    window.__timelines["courts"] = tl;
+  </script>
+</template>

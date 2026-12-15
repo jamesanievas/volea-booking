@@ -1,0 +1,279 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "DM Sans", sans-serif;
+    }
+    #hook-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--darkGroundColor, #1c1917);
+    }
+    #hook-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 108px 192px;
+      gap: 28px;
+    }
+    #hook-headline {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #f7f5f0;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    #hook-headline-accent {
+      color: #fdba74;
+    }
+    #hook-chat-stack {
+      width: 1180px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hook-bubble {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 36px;
+      border-radius: 24px;
+      background: #292524;
+      border: 1px solid rgba(247, 245, 240, 0.1);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    }
+    .hook-bubble-left {
+      align-self: flex-start;
+      max-width: 860px;
+    }
+    .hook-bubble-right {
+      align-self: flex-end;
+      max-width: 860px;
+      background: #332e2b;
+    }
+    .hook-bubble-text {
+      color: #f7f5f0;
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .hook-bubble-meta {
+      color: #a8a29e;
+      font-size: 28px;
+      font-weight: 500;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    #hook-cta-wrap {
+      position: relative;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hook-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 26px 52px;
+      border-radius: 9999px;
+      background: var(--accentColor, #c2410c);
+      color: #ffffff;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.24),
+        0 18px 44px rgba(194, 65, 12, 0.42);
+      white-space: nowrap;
+    }
+    #hook-flood {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240px;
+      height: 240px;
+      margin-left: -120px;
+      margin-top: -120px;
+      border-radius: 9999px;
+      background: var(--groundColor, #f7f5f0);
+      pointer-events: none;
+    }
+    #hook-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-bg"></div>
+
+    <div
+      id="hook-clip"
+      class="clip"
+      data-start="0"
+      data-duration="4"
+      data-beat="hook"
+      style="position: absolute; inset: 0"
+    >
+      <div id="hook-stage">
+        <div id="hook-headline">
+          Still booking courts <span id="hook-headline-accent">like this?</span>
+        </div>
+        <div id="hook-chat-stack">
+          <div id="hook-msg-1" class="hook-bubble hook-bubble-left">
+            <span class="hook-bubble-text">Sunday 4 PM court?</span>
+            <span class="hook-bubble-meta">1:12 PM</span>
+          </div>
+          <div id="hook-msg-2" class="hook-bubble hook-bubble-right">
+            <span class="hook-bubble-text">Still no DM reply...</span>
+            <span class="hook-bubble-meta">1:18 PM</span>
+          </div>
+          <div id="hook-msg-3" class="hook-bubble hook-bubble-left">
+            <span class="hook-bubble-text">App wants a login first</span>
+            <span class="hook-bubble-meta">1:24 PM</span>
+          </div>
+        </div>
+
+        <div id="hook-cta-wrap" data-layout-allow-overflow>
+          <div id="hook-cta-pill">
+            <span data-var-text="ctaText">Book a Court</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="hook-flood" data-layout-allow-overflow data-layout-ignore></div>
+
+      <svg
+        id="hook-cursor"
+        viewBox="0 0 48 48"
+        fill="none"
+        data-layout-ignore
+      >
+        <path
+          d="M8 5L38 22L24 26L18 40L8 5Z"
+          fill="#1C1917"
+          stroke="#FFFFFF"
+          stroke-width="3.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 already shows message 1 (never empty black frame)
+    tl.fromTo("#hook-msg-1", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+    tl.fromTo(
+      "#hook-msg-2",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.24, ease: "expo.out" },
+      0.32,
+    );
+    tl.fromTo(
+      "#hook-msg-3",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.24, ease: "expo.out" },
+      0.72,
+    );
+
+    // Dim old chat noise after readers finish reading as terracotta CTA enters
+    tl.fromTo(
+      "#hook-chat-stack",
+      { opacity: 1, scale: 1 },
+      { opacity: 0.28, scale: 0.96, duration: 0.32, ease: "power2.inOut" },
+      2.4,
+    );
+    tl.fromTo(
+      "#hook-cta-pill",
+      { opacity: 0, y: 36, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "expo.out" },
+      2.15,
+    );
+
+    // Big cursor glides smoothly and clicks dead-center on Book a Court (zero pause before press)
+    tl.fromTo(
+      "#hook-cursor",
+      { opacity: 0, x: 1440, y: 980, scale: 1 },
+      { opacity: 1, x: 990, y: 790, duration: 0.54, ease: "power3.out" },
+      2.68,
+    );
+    tl.fromTo(
+      "#hook-cursor",
+      { scale: 1 },
+      { scale: 0.82, duration: 0.08, ease: "power2.in", immediateRender: false },
+      3.24,
+    );
+    tl.fromTo(
+      "#hook-cursor",
+      { scale: 0.82 },
+      { scale: 1, duration: 0.12, ease: "power3.out", immediateRender: false },
+      3.32,
+    );
+    tl.fromTo(
+      "#hook-cta-pill",
+      { scale: 1 },
+      { scale: 0.94, duration: 0.08, ease: "power2.in", immediateRender: false },
+      3.24,
+    );
+    tl.fromTo(
+      "#hook-cta-pill",
+      { scale: 0.94 },
+      { scale: 1.05, duration: 0.14, ease: "power3.out", immediateRender: false },
+      3.32,
+    );
+
+    // Flood starts right on the click rebound and completes at exact 4.0s seam
+    tl.fromTo(
+      "#hook-flood",
+      { opacity: 0, scale: 0.1 },
+      { opacity: 1, duration: 0.06, ease: "none" },
+      3.4,
+    );
+    tl.fromTo(
+      "#hook-flood",
+      { scale: 0.1 },
+      { scale: 14, duration: 0.6, ease: "power3.in", immediateRender: false },
+      3.4,
+    );
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
