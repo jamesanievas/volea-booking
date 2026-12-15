@@ -5,7 +5,7 @@ import {
   validateAssistantRequest,
 } from "@/lib/assistant";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"] as const;
 
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -63,60 +63,93 @@ export async function POST(request: Request) {
     },
   ];
 
+  const payload = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: buildClubSystemPrompt() }],
+    },
+    contents,
+    generationConfig: {
+      temperature: 0.3,
+      maxOutputTokens: 320,
+    },
+  });
+
   try {
-    const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: buildClubSystemPrompt() }],
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.3,
-            maxOutputTokens: 320,
-          },
-        }),
-      },
-    );
+    let lastStatus = 502;
+    let lastReason = "";
 
-    if (!geminiRes.ok) {
-      return NextResponse.json(
+    for (const model of GEMINI_MODELS) {
+      const geminiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
-          error:
-            "Volea Assistant couldn't reach Gemini right now. Please try again in a moment.",
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          body: payload,
         },
-        { status: 502 },
       );
+
+      if (geminiRes.ok) {
+        const data = (await geminiRes.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string }> };
+          }>;
+        };
+
+        const reply =
+          data.candidates?.[0]?.content?.parts
+            ?.map((p) => p.text ?? "")
+            .join("")
+            .trim() || "";
+
+        if (!reply) {
+          return NextResponse.json(
+            {
+              error:
+                "No reply was generated. Please try rephrasing your question.",
+            },
+            { status: 502 },
+          );
+        }
+
+        return NextResponse.json({ reply });
+      }
+
+      lastStatus = geminiRes.status;
+      try {
+        const errBody = (await geminiRes.json()) as {
+          error?: { message?: string };
+        };
+        lastReason = errBody.error?.message ?? "";
+      } catch {
+        lastReason = "";
+      }
+
+      console.error(
+        `[assistant] Gemini ${model} failed (${lastStatus}): ${lastReason}`,
+      );
+
+      // Retry next model only for model-not-found, rate-limit, or temporary overload
+      if (lastStatus !== 404 && lastStatus !== 429 && lastStatus !== 503) {
+        break;
+      }
     }
 
-    const data = (await geminiRes.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-    };
+    const userError =
+      lastStatus === 400 || lastStatus === 401 || lastStatus === 403
+        ? "Gemini rejected the API key. Double-check GEMINI_API_KEY in .env.local (no quotes or extra spaces)."
+        : lastStatus === 429
+          ? "Gemini free-tier rate limit reached right now. Please wait a minute and try again."
+          : "Volea Assistant couldn't reach Gemini right now. Please try again in a moment.";
 
-    const reply =
-      data.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text ?? "")
-        .join("")
-        .trim() || "";
-
-    if (!reply) {
-      return NextResponse.json(
-        { error: "No reply was generated. Please try rephrasing your question." },
-        { status: 502 },
-      );
-    }
-
-    return NextResponse.json({ reply });
-  } catch {
+    return NextResponse.json({ error: userError }, { status: 502 });
+  } catch (err) {
+    console.error("[assistant] Network error calling Gemini:", err);
     return NextResponse.json(
       {
-        error:
-          "Network error reaching Gemini. Please try again in a moment.",
+        error: "Network error reaching Gemini. Please try again in a moment.",
       },
       { status: 502 },
     );
