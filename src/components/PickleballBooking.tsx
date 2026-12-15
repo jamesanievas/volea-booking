@@ -5,6 +5,7 @@ import {
   CheckoutDrawer,
   type CheckoutSelection,
 } from "@/components/CheckoutDrawer";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   BOOKING_DATES,
   calculateCourtTotal,
@@ -138,7 +139,7 @@ export function PickleballBooking() {
     <div className="bg-light-background relative">
       {/* Compact Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-8">
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2.5 hero-enter">
           <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
             Pickleball · Asia/Manila
           </span>
@@ -156,7 +157,8 @@ export function PickleballBooking() {
         {/* LEFT (8 cols) */}
         <div className="lg:col-span-8 flex flex-col gap-8">
           {/* Indoor Hall SVG Court Map */}
-          <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-4">
+          <ScrollReveal>
+            <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <h2 className="font-title font-semibold text-[18px] text-brand-navy">
@@ -329,9 +331,11 @@ export function PickleballBooking() {
               </svg>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* 6-Day Date Tiles */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          <ScrollReveal delayMs={60}>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
             {BOOKING_DATES.map((date) => {
               const isSelected = selectedDateId === date.id;
               void storageVersion;
@@ -380,9 +384,11 @@ export function PickleballBooking() {
               );
             })}
           </div>
+          </ScrollReveal>
 
           {/* Hourly Time Slot Grid */}
-          <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-7">
+          <ScrollReveal delayMs={120}>
+            <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-7">
             {SLOT_GROUPS.map((group) => (
               <div key={group.title} className="flex flex-col gap-3">
                 <span className="font-title font-semibold text-[15px] text-brand-navy">
@@ -456,13 +462,16 @@ export function PickleballBooking() {
               </div>
             ))}
           </div>
+          </ScrollReveal>
         </div>
 
         {/* RIGHT (4 cols, sticky): Your Booking Guest Ticket */}
         <aside
           aria-label="Your Booking Summary"
-          className="lg:col-span-4 lg:sticky lg:top-24 rounded-xl bg-light-surface shadow-elevated-card p-5 flex flex-col gap-4"
+          className="lg:col-span-4 lg:sticky lg:top-24"
         >
+          <ScrollReveal delayMs={60}>
+            <div className="rounded-xl bg-light-surface shadow-elevated-card p-5 flex flex-col gap-4">
           <div className="group w-full aspect-video rounded-media overflow-hidden bg-court-tint">
             <img
               src={selectedCourt.image}
@@ -536,6 +545,8 @@ export function PickleballBooking() {
               GCash / Maya QR · No account needed
             </span>
           </div>
+            </div>
+          </ScrollReveal>
         </aside>
       </section>
 
