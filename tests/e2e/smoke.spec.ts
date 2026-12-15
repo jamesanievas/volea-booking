@@ -33,6 +33,12 @@ test.describe("Phase 0+1 smoke navigation", () => {
 
     await page.goto("/");
 
+    await expect(page).toHaveTitle("Volea | Indoor Pickleball, Wellness & Cafe");
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+      "href",
+      "/images/volea-favicon.png",
+    );
+
     const logo = page.locator('header img[alt="Volea logo"]');
     await expect(logo).toBeVisible();
     const logoLoaded = await logo.evaluate(

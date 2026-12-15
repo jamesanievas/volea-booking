@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CLUB_CONTACT } from "@/data/sample-data";
 
 export const metadata: Metadata = {
-  title: "Contact & Location — Volea",
+  title: "Contact & Location",
   description:
     "Visit Volea in Tanay, Rizal, Philippines (portfolio concept demo) or message our front desk.",
 };

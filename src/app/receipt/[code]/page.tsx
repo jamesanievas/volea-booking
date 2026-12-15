@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ReceiptView } from "@/components/ReceiptView";
 
 export const metadata: Metadata = {
-  title: "Guest Online Receipt — Volea",
+  title: "Booking Receipt",
   description:
     "View your Volea booking code, check-in QR pass, and 40%/60% PHP deposit breakdown.",
 };

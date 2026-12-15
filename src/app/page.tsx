@@ -3,7 +3,9 @@ import Link from "next/link";
 import { CLUB_CONTACT } from "@/data/sample-data";
 
 export const metadata: Metadata = {
-  title: "Volea — Pickleball, Wellness Studio & Cafe",
+  title: {
+    absolute: "Volea | Indoor Pickleball, Wellness & Cafe",
+  },
   description:
     "Book an indoor pickleball court, join a studio wellness class, or unwind at Volea's courtside cafe in Tanay, Rizal.",
 };

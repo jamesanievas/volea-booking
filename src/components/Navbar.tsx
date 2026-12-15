@@ -24,9 +24,9 @@ export function Navbar() {
           <img
             src="/images/volea-logo.jpeg"
             alt="Volea logo"
-            className="mix-blend-multiply h-[28px] w-auto object-contain"
+            className="mix-blend-multiply h-[40px] w-auto object-contain"
           />
-          <span className="font-display font-bold text-[18px] leading-none tracking-[-0.02em] text-brand-navy">
+          <span className="font-display font-bold text-[20px] leading-none tracking-[-0.02em] text-brand-navy">
             Volea
           </span>
         </Link>

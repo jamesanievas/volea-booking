@@ -14,7 +14,7 @@ export function Footer() {
           <img
             src="/images/volea-logo.jpeg"
             alt="Volea logo"
-            className="mix-blend-multiply h-7 w-auto object-contain"
+            className="mix-blend-multiply h-9 w-auto object-contain"
           />
           <span className="font-body text-body-sm text-light-on-surface-variant">
             Volea · Tanay, Rizal, Philippines (PHP ₱)

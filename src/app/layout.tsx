@@ -19,9 +19,16 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Volea — Pickleball, Wellness Studio & Cafe",
+  title: {
+    default: "Volea | Indoor Pickleball, Wellness & Cafe",
+    template: "%s | Volea",
+  },
   description:
     "Indoor pickleball courts, studio wellness classes, and a courtside walk-in cafe in Tanay, Rizal.",
+  icons: {
+    icon: [{ url: "/images/volea-favicon.png", type: "image/png" }],
+    apple: "/images/volea-favicon.png",
+  },
 };
 
 export default function RootLayout({

@@ -6,7 +6,7 @@ import {
 } from "@/data/sample-data";
 
 export const metadata: Metadata = {
-  title: "Club Cafe — Volea",
+  title: "Club Cafe",
   description:
     "Courtside espresso, ceremonial matcha, cold brew tonics, and recovery bowls served fresh daily at Volea Tanay, Rizal.",
 };
