@@ -16,10 +16,6 @@ export default function HomePage() {
       {/* Split Hero: 5-col Left Copy + 7-col Right 16:10 Indoor Hall */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-5 relative flex flex-col gap-6 hero-enter">
-          <span className="font-label font-semibold text-[14px] text-light-on-surface-variant">
-            Tanay, Rizal · Indoor Club · Open 6:00 AM – 10:00 PM
-          </span>
-
           <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
             Indoor pickleball, studio wellness &amp; a courtside cafe.
           </h1>
@@ -73,6 +69,20 @@ export default function HomePage() {
               </span>
             </div>
           </div>
+
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-[13px] text-light-on-surface-variant tabular-nums">
+            <span
+              className="material-symbols-outlined text-[16px] text-light-primary"
+              aria-hidden="true"
+            >
+              schedule
+            </span>
+            <span>Open daily: Courts &amp; Studio 6:00 AM – 10:00 PM</span>
+            <span aria-hidden="true">·</span>
+            <span>Cafe 6:30 AM – 9:30 PM</span>
+            <span aria-hidden="true">·</span>
+            <span>Tanay, Rizal</span>
+          </p>
         </div>
 
         <div

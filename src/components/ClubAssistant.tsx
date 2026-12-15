@@ -146,15 +146,20 @@ export function ClubAssistant() {
         onClick={() => setOpen(true)}
         aria-label="Open Volea AI Assistant"
         aria-expanded={open}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 h-[44px] px-4 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[14px] shadow-selected-charcoal cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 h-[50px] pl-2.5 pr-4 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[14px] ring-2 ring-light-surface/90 shadow-hero-media cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
       >
-        <span
-          className="material-symbols-outlined text-[18px] text-light-inverse-primary"
-          aria-hidden="true"
-        >
-          auto_awesome
+        <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span
+            className="material-symbols-outlined text-[18px]"
+            aria-hidden="true"
+          >
+            auto_awesome
+          </span>
         </span>
-        <span>Ask Volea</span>
+        <span className="whitespace-nowrap">Ask Volea</span>
+        <span className="px-1.5 py-0.5 rounded-sm bg-white/10 text-light-inverse-primary font-label font-semibold text-[11px] uppercase tracking-[0.04em]">
+          AI
+        </span>
       </button>
 
       {/* Slide-Over Assistant Drawer */}
