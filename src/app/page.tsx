@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "Volea | Indoor Pickleball, Wellness & Cafe",
   },
   description:
-    "Experience Volea Sports & Wellness Club in Tanay, Rizal—championship indoor pickleball courts, a sunlit wellness studio, and a courtside specialty cafe.",
+    "Welcome to Volea Sports & Wellness Club in Tanay, Rizal. Enjoy indoor pickleball courts, a calm wellness studio, and a courtside cafe.",
 };
 
 export default function HomePage() {
@@ -24,10 +24,9 @@ export default function HomePage() {
           </h1>
 
           <p className="font-body text-[17px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[46ch] text-pretty">
-            An architectural sanctuary for movement and community in Tanay,
-            Rizal. Play on climate-controlled indoor hardcourts, restore in our
-            sunlit Reformer Pilates studio, and gather over specialty espresso
-            and ceremonial matcha.
+            A calm, modern space for sport and wellness in Tanay, Rizal. Play on
+            comfortable indoor courts, unwind in our bright Pilates studio, and
+            relax at our courtside cafe.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -106,12 +105,12 @@ export default function HomePage() {
                 Inside Volea
               </span>
               <h2 className="font-display font-bold text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-brand-navy text-balance">
-                A closer look at our spaces and guest experience
+                Take a look inside our club
               </h2>
               <p className="font-body text-[16px] sm:text-[17px] font-normal leading-[1.55] text-light-on-surface-variant text-pretty">
-                Step inside our terracotta-and-slate pickleball hall, sunlit
-                Reformer Pilates studio, and travertine courtside cafe—designed
-                for effortless arrival and unhurried time on and off the court.
+                Explore our indoor pickleball hall, sunlit wellness studio, and
+                courtside cafe. Everything is designed for a smooth and
+                comfortable visit from arrival to check-out.
               </p>
             </div>
 
@@ -129,7 +128,7 @@ export default function HomePage() {
             Our Spaces
           </span>
           <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
-            Thoughtfully crafted under one indoor roof
+            Three thoughtfully designed spaces under one roof
           </h2>
         </div>
 
@@ -149,9 +148,8 @@ export default function HomePage() {
                     Pickleball Courts
                   </h3>
                   <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                    Four tournament-grade indoor hardcourts finished in warm
-                    terracotta and slate, paired with glare-free acoustic
-                    lighting for all-weather play.
+                    Four indoor hardcourts with balanced lighting and cool air
+                    conditioning, built for comfortable play in any weather.
                   </p>
                 </div>
               </div>
@@ -185,9 +183,9 @@ export default function HomePage() {
                     Wellness Studio
                   </h3>
                   <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                    A calm, daylight-filled sanctuary of pale oak and natural
-                    linen offering Reformer Pilates, athletic recovery, and
-                    bespoke private coaching.
+                    A bright, peaceful studio with natural light and warm wood
+                    finishes for Reformer Pilates, recovery classes, and private
+                    coaching.
                   </p>
                 </div>
               </div>
@@ -221,9 +219,8 @@ export default function HomePage() {
                     Club Cafe
                   </h3>
                   <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                    Single-origin espresso, first-harvest ceremonial matcha, and
-                    wholesome recovery bowls crafted fresh at our travertine
-                    courtside counter.
+                    Freshly brewed espresso, ceremonial matcha, and healthy
+                    rice bowls served daily at our courtside counter.
                   </p>
                 </div>
               </div>
@@ -254,36 +251,35 @@ export default function HomePage() {
                 Guest Experience
               </span>
               <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-light-on-primary">
-                Effortless reservations in three steps
+                Simple reservations in three steps
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch flex-1">
               <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
                 <span className="font-title font-semibold text-[16px] text-brand-navy">
-                  1. Select Your Experience
+                  1. Choose Your Activity
                 </span>
                 <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
-                  Choose an indoor court, studio class, or private coaching
-                  session.
+                  Pick an indoor court, studio class, or private coach.
                 </p>
               </div>
 
               <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
                 <span className="font-title font-semibold text-[16px] text-brand-navy">
-                  2. Confirm Your Booking
+                  2. Confirm Online
                 </span>
                 <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
-                  Complete guest registration and secure your time online.
+                  Enter your guest details to reserve your time slot.
                 </p>
               </div>
 
               <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
                 <span className="font-title font-semibold text-[16px] text-brand-navy">
-                  3. Arrive &amp; Enjoy
+                  3. Arrive &amp; Play
                 </span>
                 <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
-                  Present your digital pass at reception upon arrival.
+                  Show your digital pass at the front desk when you arrive.
                 </p>
               </div>
             </div>
@@ -292,12 +288,11 @@ export default function HomePage() {
           <div className="lg:col-span-5 bg-light-surface text-brand-navy rounded-xl p-7 shadow-elevated-card flex flex-col justify-between gap-5 h-full">
             <div className="flex flex-col gap-2">
               <h3 className="font-title text-title-lg text-brand-navy">
-                Personal Concierge &amp; Inquiries
+                Have Questions?
               </h3>
               <p className="font-body text-body-md text-light-on-surface-variant max-w-[55ch]">
-                Connect with our reception team for private group bookings,
-                corporate gatherings, equipment rentals, or tailored coaching
-                requests.
+                Message our front desk team for group bookings, company events,
+                paddle rentals, or private coaching inquiries.
               </p>
             </div>
             <a

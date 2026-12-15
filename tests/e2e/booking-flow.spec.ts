@@ -42,7 +42,7 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     await expect(summary).toContainText("₱1,020");
 
     await summary
-      .getByRole("button", { name: /Continue to Deposit ₱680/i })
+      .getByRole("button", { name: /Proceed to Reservation \(₱680\)/i })
       .click();
 
     const drawer = page.getByRole("dialog", { name: "Guest Booking Checkout" });
@@ -50,7 +50,7 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
 
     // Blank submission shows inline errors and stays in drawer
     await drawer
-      .getByRole("button", { name: /Submit Proof & Lock Slot/i })
+      .getByRole("button", { name: /Complete Reservation/i })
       .click();
     await expect(drawer).toContainText("Enter your full name.");
     await expect(drawer).toContainText(
@@ -70,7 +70,7 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     await expect(drawer).toContainText("gcash-proof-680.png");
 
     await drawer
-      .getByRole("button", { name: /Submit Proof & Lock Slot/i })
+      .getByRole("button", { name: /Complete Reservation/i })
       .click();
 
     await expect(page).toHaveURL(/\/receipt\/VL-\d{4}$/);

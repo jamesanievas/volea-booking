@@ -24,7 +24,7 @@ export function ClubAssistant() {
     {
       id: "welcome",
       role: "model",
-      text: "Welcome to Volea. I am your virtual concierge—how may I assist you with our indoor pickleball courts, wellness studio, private coaching, or courtside cafe?",
+      text: "Welcome to Volea. How may I help you today? Ask about our indoor pickleball courts, wellness studio, private coaching, or courtside cafe.",
     },
   ]);
 

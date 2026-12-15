@@ -6,7 +6,9 @@ test.describe("Volea AI Club Assistant", () => {
   }) => {
     await page.route("**/api/assistant", async (route) => {
       const payload = route.request().postDataJSON() as { message?: string };
-      expect(payload.message).toBe("What are the court rates & hours?");
+      expect(payload.message).toBe(
+        "Tell me about the facilities & operating hours",
+      );
       await route.fulfill({
         status: 200,
         contentType: "application/json",
@@ -23,13 +25,17 @@ test.describe("Volea AI Club Assistant", () => {
       name: "Open Volea AI Assistant",
     });
     await expect(trigger).toBeVisible();
+    await page.waitForTimeout(200);
+    await expect(trigger).not.toBeFocused();
     await trigger.click();
 
     const dialog = page.getByRole("dialog", { name: "Volea AI Assistant" });
     await expect(dialog).toBeVisible();
 
     await dialog
-      .getByRole("button", { name: "What are the court rates & hours?" })
+      .getByRole("button", {
+        name: "Tell me about the facilities & operating hours",
+      })
       .click();
 
     await expect(dialog).toContainText(

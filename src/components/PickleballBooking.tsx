@@ -141,13 +141,15 @@ export function PickleballBooking() {
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-8">
         <div className="flex flex-col gap-2.5 hero-enter">
           <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-            Pickleball · Asia/Manila
+            Indoor Pickleball Hall · Tanay, Rizal
           </span>
           <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy">
             Reserve a Court
           </h1>
-          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant tabular-nums">
-            ₱650 off-peak (6 AM–4 PM) · ₱850 prime (4–10 PM)
+          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[64ch] tabular-nums">
+            Four air-conditioned indoor hardcourts built for comfortable play in
+            any weather. Off-peak (6:00 AM to 4:00 PM): ₱650/hr · Prime (4:00 PM
+            to 10:00 PM): ₱850/hr.
           </p>
         </div>
       </section>
@@ -512,7 +514,7 @@ export function PickleballBooking() {
           <div className="flex flex-col gap-2 tabular-nums">
             <div className="flex items-center justify-between">
               <span className="font-label font-medium text-[14px] text-light-primary">
-                40% deposit today
+                Reservation deposit (40%)
               </span>
               <span className="font-title font-semibold text-[17px] text-light-primary">
                 {formatPhp(pricing.deposit)}
@@ -520,7 +522,7 @@ export function PickleballBooking() {
             </div>
             <div className="flex items-center justify-between">
               <span className="font-body text-[13px] text-light-on-surface-variant">
-                60% at venue
+                Balance upon arrival (60%)
               </span>
               <span className="font-title font-medium text-[14px] text-brand-navy">
                 {formatPhp(pricing.venueBalance)}
@@ -537,12 +539,12 @@ export function PickleballBooking() {
             >
               <span>
                 {selectionCheck.valid
-                  ? `Continue to Deposit ${formatPhp(pricing.deposit)} →`
+                  ? `Proceed to Reservation (${formatPhp(pricing.deposit)}) →`
                   : "Select at least 1 hour"}
               </span>
             </button>
             <span className="text-center font-body text-[12px] text-light-on-surface-variant">
-              GCash / Maya QR · No account needed
+              GCash &amp; Maya QR accepted · Instant guest booking
             </span>
           </div>
             </div>

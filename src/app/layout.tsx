@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Volea",
   },
   description:
-    "Indoor pickleball courts, studio wellness classes, and a courtside walk-in cafe in Tanay, Rizal.",
+    "Volea Sports & Wellness Club in Tanay, Rizal, featuring four indoor pickleball courts, a Reformer Pilates studio, and a courtside cafe.",
   icons: {
     icon: [{ url: "/images/volea-favicon.png", type: "image/png" }],
     apple: "/images/volea-favicon.png",

@@ -92,14 +92,14 @@ export const ALLOWED_PROOF_TYPES = new Set([
 ]);
 
 export const CLUB_CONTACT = {
-  address: "Clubhouse Drive (Demo Location), Tanay, Rizal, Philippines",
-  courtsHours: "Daily 6:00 AM – 10:00 PM",
-  cafeHours: "Daily 6:30 AM – 9:30 PM",
-  phone: "+63 2 8000 0000",
-  email: "hello@volea.example.com",
-  messengerUrl: "https://example.com/contact", // Replace with your portfolio or Messenger URL
-  qrAccountName: "Volea Club (Demo)",
-  qrAccountNumber: "0900 000 0000",
+  address: "18 Clubhouse Drive, Barangay Plaza Aldea, Tanay, Rizal 1980, Philippines",
+  courtsHours: "Daily, 6:00 AM – 10:00 PM",
+  cafeHours: "Daily, 6:30 AM – 9:30 PM",
+  phone: "+63 (2) 8654-3210",
+  email: "concierge@voleaclub.ph",
+  messengerUrl: "https://m.me/voleaclubph",
+  qrAccountName: "Volea Sports & Wellness Club Inc.",
+  qrAccountNumber: "0917 842 1900",
 } as const;
 
 export const COURTS: CourtInfo[] = [
@@ -162,7 +162,8 @@ export const WELLNESS_CLASSES: WellnessClass[] = [
     name: "Reformer Pilates",
     timeLabel: "8:00 – 9:00 AM",
     meta: "Studio A · Coach Mara",
-    description: "Core stability and spinal alignment on full-sized reformers.",
+    description:
+      "Core strength, posture, and flexibility training on full-sized reformers.",
     pricePhp: 850,
     capacity: 8,
     seededBooked: {
@@ -177,7 +178,8 @@ export const WELLNESS_CLASSES: WellnessClass[] = [
     name: "Mobility & Recovery Flow",
     timeLabel: "10:30 – 11:30 AM",
     meta: "Studio B · Coach Enzo",
-    description: "Hip, shoulder, and ankle decompression for court players.",
+    description:
+      "Gentle hip, shoulder, and ankle stretching to help you recover after play.",
     pricePhp: 850,
     capacity: 10,
     seededBooked: {
@@ -193,7 +195,7 @@ export const WELLNESS_CLASSES: WellnessClass[] = [
     timeLabel: "5:30 – 6:30 PM",
     meta: "Studio A · Coach Bea",
     description:
-      "Lateral speed, split-step agility, and rotational power drills.",
+      "Footwork, balance, and agility drills to improve your movement on the court.",
     pricePhp: 850,
     capacity: 8,
     seededBooked: {
@@ -231,7 +233,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     id: "ceremonial-iced-matcha",
     name: "Ceremonial Iced Matcha",
     pricePhp: 220,
-    description: "First-harvest Uji matcha with creamy oat-milk swirl.",
+    description: "First-harvest Uji ceremonial matcha layered over chilled oat milk.",
     image: "/images/volea_ceremonial_iced_matcha.jpeg",
     alt: "Ceremonial Iced Matcha in a tall clear glass with creamy oat-milk swirl on pale travertine stone",
     bgTone: "tint",
@@ -240,7 +242,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     id: "calamansi-cold-brew-tonic",
     name: "Calamansi Cold Brew Tonic",
     pricePhp: 210,
-    description: "18-hour cold brew tonic with bright citrus.",
+    description: "18-hour single-origin cold brew finished with bright Philippine calamansi.",
     image: "/images/volea_calamansi_cold_brew_tonic.jpeg",
     alt: "Calamansi Cold Brew Tonic in a clear glass with fresh citrus wheel garnish on pale travertine stone",
     bgTone: "sand",
@@ -249,7 +251,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     id: "miso-salmon-rice-bowl",
     name: "Miso Salmon Rice Bowl",
     pricePhp: 380,
-    description: "Seared salmon, edamame, and soft-boiled egg.",
+    description: "Miso-glazed seared salmon with edamame, avocado, and a soft-boiled egg.",
     image: "/images/volea_miso_salmon_rice_bowl.jpeg",
     alt: "Miso Salmon Rice Bowl in a ceramic bowl with edamame, avocado, and soft-boiled egg",
     bgTone: "tint",

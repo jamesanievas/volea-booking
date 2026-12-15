@@ -17,7 +17,7 @@ export function Footer() {
             className="h-7 w-auto object-contain"
           />
           <span className="font-body text-body-sm text-light-on-surface-variant">
-            Volea · Tanay, Rizal, Philippines (PHP ₱)
+            © 2026 Volea Sports &amp; Wellness Club · Tanay, Rizal, Philippines
           </span>
         </div>
 

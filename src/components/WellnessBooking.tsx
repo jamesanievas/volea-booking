@@ -117,9 +117,9 @@ export function WellnessBooking() {
           </h1>
 
           <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[46ch]">
-            A tranquil, daylight-filled sanctuary of pale oak and natural linen.
-            Join intimate small-group classes or train privately with our
-            certified Reformer Pilates and court-conditioning specialists.
+            A bright, calm studio designed for focus and recovery. Join our
+            small-group classes or book a private 1-on-1 session with our
+            certified coaches.
           </p>
 
           <div className="pt-1">

@@ -29,12 +29,11 @@ export default function ContactPage() {
             style={{ animationDelay: "60ms" }}
           >
             <h2 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
-              Concierge &amp; Guest Inquiries
+              Front Desk &amp; Inquiries
             </h2>
             <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[55ch]">
-              Reach our reception team directly for court availability,
-              equipment rentals, private coaching arrangements, or corporate and
-              group events.
+              Contact our front desk team for court availability, paddle
+              rentals, private coaching, or group and company events.
             </p>
             <div>
               <a
@@ -222,9 +221,8 @@ export default function ContactPage() {
                 Covered Guest Parking
               </span>
               <p className="font-body text-[13px] text-light-on-surface-variant">
-                Complimentary basement parking accessible via the Clubhouse
-                Drive entrance, with direct elevator access to the courts and
-                studio.
+                Free basement parking via the Clubhouse Drive entrance, with
+                direct access to the courts and studio.
               </p>
             </div>
             <div className="bg-light-background rounded-md p-4 flex flex-col gap-1">
@@ -232,8 +230,8 @@ export default function ContactPage() {
                 Main Lobby Drop-Off
               </span>
               <p className="font-body text-[13px] text-light-on-surface-variant">
-                Sheltered arrival bay positioned directly outside the reception
-                lobby for smooth, all-weather check-in.
+                Covered drop-off area right outside the main lobby for easy
+                check-in in any weather.
               </p>
             </div>
           </div>

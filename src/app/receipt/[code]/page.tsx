@@ -4,7 +4,7 @@ import { ReceiptView } from "@/components/ReceiptView";
 export const metadata: Metadata = {
   title: "Booking Receipt",
   description:
-    "View your Volea booking code, check-in QR pass, and 40%/60% PHP deposit breakdown.",
+    "View your Volea Sports & Wellness Club reservation details, digital check-in pass, and booking summary.",
 };
 
 export default async function ReceiptPage({

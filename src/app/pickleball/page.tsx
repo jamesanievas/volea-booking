@@ -4,7 +4,7 @@ import { PickleballBooking } from "@/components/PickleballBooking";
 export const metadata: Metadata = {
   title: "Pickleball Court Booking",
   description:
-    "Reserve one of 4 indoor pickleball hardcourts in Tanay, Rizal. ₱650 off-peak / ₱850 prime with 40% GCash or Maya QR deposit.",
+    "Reserve one of four climate-controlled indoor pickleball hardcourts at Volea Sports & Wellness Club in Tanay, Rizal.",
 };
 
 export default function PickleballPage() {

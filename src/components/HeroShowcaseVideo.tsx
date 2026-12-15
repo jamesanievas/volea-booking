@@ -82,7 +82,7 @@ export function HeroShowcaseVideo() {
         onClick={togglePlayback}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        aria-label="Volea launch film showcasing court booking, 40% GCash QR checkout, guest receipt, wellness studio, and Ask Volea AI"
+        aria-label="Volea club showcase film featuring our indoor pickleball hall, wellness studio, courtside cafe, and guest reservation experience"
         className="w-full h-full object-cover cursor-pointer"
       />
 
@@ -92,7 +92,7 @@ export function HeroShowcaseVideo() {
             className="w-1.5 h-1.5 rounded-full bg-light-inverse-primary"
             aria-hidden="true"
           />
-          <span>Product Film · 29s</span>
+          <span>Club Film · 29s</span>
         </div>
       )}
 

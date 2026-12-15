@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "Club Cafe",
   description:
-    "Artisanal espresso, ceremonial Uji matcha, cold brew tonics, and restorative grain bowls served daily at Volea's courtside cafe in Tanay, Rizal.",
+    "Fresh espresso, ceremonial matcha, cold brew tonics, and healthy grain bowls served daily at Volea's courtside cafe in Tanay, Rizal.",
 };
 
 export default function CafePage() {
@@ -27,10 +27,9 @@ export default function CafePage() {
           </h1>
 
           <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[44ch]">
-            Set around a sunlit travertine counter and warm oak lounge, our cafe
-            serves single-origin espresso, ceremonial Uji matcha, and nourishing
-            recovery bowls—welcoming players, studio guests, and walk-in
-            visitors daily.
+            Enjoy freshly brewed coffee, ceremonial matcha, and healthy meals in
+            our bright courtside lounge. Open daily to players, studio guests,
+            and walk-in visitors.
           </p>
         </div>
 
