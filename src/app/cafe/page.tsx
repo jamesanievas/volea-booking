@@ -85,6 +85,16 @@ export default function CafePage() {
                   <p className="font-body text-[14px] text-light-on-surface-variant">
                     {sig.description}
                   </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {sig.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-sm bg-light-background border border-light-outline-variant font-label text-[11px] text-light-on-surface-variant"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </article>
             </ScrollReveal>
@@ -118,6 +128,18 @@ export default function CafePage() {
                     <span className="font-body text-[12px] text-light-on-surface-variant">
                       {item.description}
                     </span>
+                    {item.tags && item.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1 pt-0.5">
+                        {item.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-1.5 py-0.5 rounded-sm bg-light-background border border-light-outline-variant font-label text-[10px] text-light-on-surface-variant"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

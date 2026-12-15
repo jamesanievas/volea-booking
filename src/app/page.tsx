@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroPhotoReel } from "@/components/HeroPhotoReel";
 import { HeroShowcaseVideo } from "@/components/HeroShowcaseVideo";
+import { ChatBubbleIcon, ClockIcon } from "@/components/Icons";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   CafeSpotIllustration,
   CourtsSpotIllustration,
   WellnessSpotIllustration,
 } from "@/components/SpaceCardIllustrations";
-import { CLUB_CONTACT } from "@/data/sample-data";
 
 export const metadata: Metadata = {
   title: {
@@ -79,13 +79,8 @@ export default function HomePage() {
           </div>
 
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-[13px] text-light-on-surface-variant tabular-nums">
-            <span
-              className="material-symbols-outlined text-[16px] text-light-primary"
-              aria-hidden="true"
-            >
-              schedule
-            </span>
-            <span>Open daily: Courts &amp; Studio 6:00 AM – 10:00 PM</span>
+            <ClockIcon className="w-4 h-4 text-light-primary shrink-0" />
+            <span>Courts &amp; Studio 6:00 AM – 10:00 PM</span>
             <span aria-hidden="true">·</span>
             <span>Cafe 6:30 AM – 9:30 PM</span>
             <span aria-hidden="true">·</span>
@@ -122,6 +117,22 @@ export default function HomePage() {
             <div className="max-w-5xl w-full mx-auto">
               <HeroShowcaseVideo />
             </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/pickleball"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+              >
+                <span>Check Live Court Availability</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/admin"
+                className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+              >
+                <span>View Demo Admin</span>
+              </Link>
+            </div>
           </div>
         </ScrollReveal>
       </section>
@@ -147,8 +158,8 @@ export default function HomePage() {
                     Pickleball Courts
                   </h3>
                   <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                    Four indoor hardcourts with balanced lighting and cool air
-                    conditioning, built for comfortable play in any weather.
+                    Four cushioned acrylic indoor hardcourts with balanced
+                    lighting, ₱150 paddle rentals, and weekend beginner clinics.
                   </p>
                 </div>
               </div>
@@ -282,20 +293,13 @@ export default function HomePage() {
                 paddle rentals, or private coaching inquiries.
               </p>
             </div>
-            <a
-              href={CLUB_CONTACT.messengerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 w-fit whitespace-nowrap"
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 w-fit whitespace-nowrap"
             >
-              <span
-                className="material-symbols-outlined text-title-md"
-                aria-hidden="true"
-              >
-                chat_bubble_outline
-              </span>
-              <span>Contact Concierge</span>
-            </a>
+              <ChatBubbleIcon className="w-4 h-4" />
+              <span>Visit Contact &amp; FAQ</span>
+            </Link>
           </div>
           </div>
         </ScrollReveal>

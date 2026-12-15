@@ -2,11 +2,12 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { CloseIcon, SparklesIcon } from "@/components/Icons";
 import type { AssistantTurn } from "@/lib/assistant";
 
 const STARTER_PROMPTS = [
   "Tell me about the facilities & operating hours",
-  "Which Sunday evening court slots are open?",
+  "What are the court rates and paddle rentals?",
   "What do you recommend at the Club Cafe?",
 ] as const;
 
@@ -154,12 +155,7 @@ export function ClubAssistant() {
         className="volea-ai-trigger justify-self-end inline-flex items-center gap-2 h-[38px] pl-1.5 pr-3 rounded-full border border-light-inverse-primary/70 text-white font-label font-semibold text-[14px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
       >
         <span className="relative z-10 w-[26px] h-[26px] rounded-full bg-white/20 ring-1 ring-white/40 text-white flex items-center justify-center shrink-0">
-          <span
-            className="material-symbols-outlined text-[15px]"
-            aria-hidden="true"
-          >
-            auto_awesome
-          </span>
+          <SparklesIcon className="w-[15px] h-[15px]" />
         </span>
         <span className="relative z-10 whitespace-nowrap [text-shadow:0_1px_1px_rgba(124,45,18,0.28)]">
           Ask Volea
@@ -200,12 +196,7 @@ export function ClubAssistant() {
             <div className="px-5 py-4 bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#DE591E] to-[#B53C0B] text-white shadow-[0_2px_10px_rgba(194,65,12,0.35)] flex items-center justify-center shrink-0">
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    aria-hidden="true"
-                  >
-                    auto_awesome
-                  </span>
+                  <SparklesIcon className="w-[18px] h-[18px]" />
                 </span>
                 <div className="flex flex-col">
                   <h2 className="font-display font-semibold text-[17px] leading-tight text-brand-navy">
@@ -221,14 +212,9 @@ export function ClubAssistant() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="w-9 h-9 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
+                className="w-11 h-11 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
               >
-                <span
-                  className="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                >
-                  close
-                </span>
+                <CloseIcon className="w-[18px] h-[18px]" />
               </button>
             </div>
 

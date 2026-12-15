@@ -9,36 +9,63 @@ export function Footer() {
 
   return (
     <footer className="bg-light-surface-container-lowest border-t border-light-outline-variant py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <img
-            src="/images/volea-logo.png"
-            alt="Volea logo"
-            className="h-7 w-auto object-contain"
-          />
-          <span className="font-body text-body-sm text-light-on-surface-variant">
-            © 2026 Volea Sports &amp; Wellness Club · Tanay, Rizal, Philippines
-          </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/volea-logo.png"
+              alt="Volea logo"
+              className="h-7 w-auto object-contain"
+            />
+            <span className="font-body text-body-sm text-light-on-surface-variant">
+              © 2026 Volea Sports &amp; Wellness Club · Tanay, Rizal, Philippines
+            </span>
+          </div>
+
+          <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-5">
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={
+                    isActive
+                      ? "font-label text-label-md text-brand-navy"
+                      : "font-label text-label-md text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change"
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/admin"
+              className={
+                pathname === "/admin"
+                  ? "font-label text-label-md text-brand-navy"
+                  : "font-label text-label-md text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change"
+              }
+            >
+              Demo Admin
+            </Link>
+          </nav>
         </div>
 
-        <nav aria-label="Footer" className="flex items-center gap-6">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={
-                  isActive
-                    ? "font-label text-label-md text-brand-navy"
-                    : "font-label text-label-md text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change"
-                }
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="pt-3 border-t border-brand-navy/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-body text-light-outline">
+          <span>
+            Concept project — no real bookings or payments. Built as a
+            portfolio demo.
+          </span>
+          <div className="flex items-center gap-4">
+            <Link href="/contact#faq" className="hover:text-brand-navy">
+              FAQ &amp; Weather Policy
+            </Link>
+            <Link href="/contact#policies" className="hover:text-brand-navy">
+              Terms &amp; Privacy
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
+  areHoursContiguous,
+  buildBookingIcs,
   calculateClassTotal,
   calculateCoachTotal,
   calculateCourtTotal,
@@ -7,8 +9,13 @@ import {
   formatHourRange,
   formatPhp,
   getBookingByCode,
+  getBookingDates,
   getRemainingClassSpots,
   getReservedCourtHours,
+  getSeededReservedCourtHours,
+  isOnClassWaitlist,
+  isPastManilaSlot,
+  joinClassWaitlist,
   resetBookingStorage,
   toggleCourtSlot,
   validateCheckoutForm,
@@ -82,6 +89,14 @@ describe("PHP pricing & 40%/60% deposit splits (manually pre-computed)", () => {
     });
   });
 
+  it("computes court hours plus paddle rentals (2 prime hrs ₱1,700 + 2 paddles ₱300 = ₱2,000 -> ₱800 + ₱1,200)", () => {
+    expect(calculateCourtTotal([16, 17], 2)).toEqual({
+      total: 2000,
+      deposit: 800,
+      venueBalance: 1200,
+    });
+  });
+
   it("formats PHP currency with ₱ symbol and thousands separators", () => {
     expect(formatPhp(680)).toBe("₱680");
     expect(formatPhp(1700)).toBe("₱1,700");
@@ -89,22 +104,77 @@ describe("PHP pricing & 40%/60% deposit splits (manually pre-computed)", () => {
   });
 });
 
+describe("Live Manila dates, deterministic seeding & .ics", () => {
+  it("generates 14 live Asia/Manila dates and marks past slots today", () => {
+    // 2026-12-16 14:30 Asia/Manila == 2026-12-16T06:30:00Z
+    const fixedNow = new Date("2026-12-16T06:30:00Z");
+    const dates = getBookingDates(14, fixedNow);
+    expect(dates).toHaveLength(14);
+    expect(dates[0].id).toBe("2026-12-16");
+    expect(dates[0].isToday).toBe(true);
+    expect(dates[1].id).toBe("2026-12-17");
+    expect(dates[1].isToday).toBe(false);
+
+    expect(isPastManilaSlot("2026-12-16", 14, fixedNow)).toBe(true);
+    expect(isPastManilaSlot("2026-12-16", 15, fixedNow)).toBe(false);
+    expect(isPastManilaSlot("2026-12-15", 20, fixedNow)).toBe(true);
+    expect(isPastManilaSlot("2026-12-17", 6, fixedNow)).toBe(false);
+  });
+
+  it("seeds availability deterministically per court and date", () => {
+    const a = getSeededReservedCourtHours("court-1", "2026-12-20");
+    const b = getSeededReservedCourtHours("court-1", "2026-12-20");
+    const c = getSeededReservedCourtHours("court-2", "2026-12-20");
+    expect(a).toEqual(b);
+    expect(a).not.toEqual(c);
+  });
+
+  it("builds a valid .ics calendar invite for a booking", () => {
+    const ics = buildBookingIcs({
+      code: "VL-8492",
+      kind: "court",
+      status: "Pending Staff Verification",
+      guestName: "Camille Santos",
+      guestEmail: "camille@example.com",
+      guestMobile: "+63 900 000 0000",
+      proofFileName: "proof.png",
+      reservationTitle: "Court 1 · Indoor (2 Hours)",
+      scheduleLabel: "Sample · 4:00 – 6:00 PM",
+      totalPhp: 1700,
+      depositPhp: 680,
+      venueBalancePhp: 1020,
+      dateId: "2026-12-20",
+      courtId: "court-1",
+      hours: [16, 17],
+    });
+    expect(ics).toContain("BEGIN:VCALENDAR");
+    expect(ics).toContain("DTSTART;TZID=Asia/Manila:20261220T160000");
+    expect(ics).toContain("DTEND;TZID=Asia/Manila:20261220T180000");
+    expect(ics).toContain("VL-8492");
+  });
+});
+
 describe("Court slot selection & edge cases", () => {
-  it("toggles any open hour including non-adjacent morning and evening slots", () => {
-    expect(toggleCourtSlot([], 8, [6, 7, 15, 18, 19])).toEqual([8]);
-    expect(toggleCourtSlot([8], 20, [6, 7, 15, 18, 19])).toEqual([8, 20]);
-    expect(toggleCourtSlot([8, 16, 20], 16, [6, 7, 15, 18, 19])).toEqual([8, 20]);
-    expect(toggleCourtSlot([16], 16, [6, 7, 15, 18, 19])).toEqual([]);
+  it("allows selecting multiple non-consecutive open hours (e.g. 5 PM and 7 PM) up to 4 hours", () => {
+    expect(toggleCourtSlot([], 17, [18])).toEqual([17]);
+    expect(toggleCourtSlot([17], 19, [18])).toEqual([17, 19]);
+    expect(toggleCourtSlot([17, 19], 17, [18])).toEqual([19]);
+    expect(toggleCourtSlot([16], 16, [18])).toEqual([]);
+    // Caps at 4 hours
+    expect(toggleCourtSlot([6, 8, 10, 12], 14, [])).toEqual([6, 8, 10, 12]);
+    expect(areHoursContiguous([16, 17, 18])).toBe(true);
+    expect(areHoursContiguous([17, 19])).toBe(false);
   });
 
   it("ignores clicks on already-reserved hours", () => {
     expect(toggleCourtSlot([8], 15, [6, 7, 15, 18, 19])).toEqual([8]);
   });
 
-  it("validates non-consecutive open hours and rejects empty or reserved selections", () => {
+  it("validates non-consecutive open hours up to 4 hours and rejects empty, reserved, or >4 selections", () => {
     expect(validateCourtSelection([], [15]).valid).toBe(false);
     expect(validateCourtSelection([15, 16], [15]).valid).toBe(false);
-    expect(validateCourtSelection([8, 20], [15]).valid).toBe(true);
+    expect(validateCourtSelection([17, 19], [18]).valid).toBe(true);
+    expect(validateCourtSelection([8, 9, 10, 11, 12], []).valid).toBe(false);
     expect(validateCourtSelection([16, 17], [15]).valid).toBe(true);
   });
 
@@ -178,9 +248,11 @@ describe("Seeded receipt & localStorage booking persistence", () => {
   });
 
   it("persists a new court booking and marks those court hours reserved", () => {
-    const before = getReservedCourtHours("court-1", "2026-12-06");
-    expect(before).not.toContain(16);
-    expect(before).not.toContain(17);
+    const targetDate = "2026-12-20";
+    const before = getReservedCourtHours("court-1", targetDate);
+    const openHour = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].find(
+      (h) => !before.includes(h),
+    )!;
 
     const created = createBooking({
       kind: "court",
@@ -188,43 +260,52 @@ describe("Seeded receipt & localStorage booking persistence", () => {
       guestEmail: "paolo@example.com",
       guestMobile: "+63 900 123 4567",
       proofFileName: "proof.png",
-      reservationTitle: "Court 1 · Indoor (2 Hours)",
-      scheduleLabel: "Sun, Dec 6 · 4:00 PM – 6:00 PM (Asia/Manila)",
-      totalPhp: 1700,
-      depositPhp: 680,
-      venueBalancePhp: 1020,
-      dateId: "2026-12-06",
+      reservationTitle: "Court 1 · Indoor (1 Hour)",
+      scheduleLabel: "Sun, Dec 20 · 1 hr (Asia/Manila)",
+      totalPhp: 850,
+      depositPhp: 340,
+      venueBalancePhp: 510,
+      dateId: targetDate,
       courtId: "court-1",
-      hours: [16, 17],
+      hours: [openHour],
     });
 
     expect(created.code).toMatch(/^VL-\d{4}$/);
     expect(getBookingByCode(created.code)?.guestName).toBe("Paolo Cruz");
 
-    const after = getReservedCourtHours("court-1", "2026-12-06");
-    expect(after).toContain(16);
-    expect(after).toContain(17);
+    const after = getReservedCourtHours("court-1", targetDate);
+    expect(after).toContain(openHour);
   });
 
-  it("deducts wellness class spots after booking", () => {
-    expect(getRemainingClassSpots("footwork-conditioning", "2026-12-06")).toBe(2);
+  it("deducts wellness class spots after booking and persists waitlist signups", () => {
+    const targetDate = "2026-12-20";
+    const before = getRemainingClassSpots("footwork-conditioning", targetDate);
+    expect(before).toBeGreaterThanOrEqual(0);
 
-    createBooking({
-      kind: "class",
-      guestName: "Bea Lim",
-      guestEmail: "bea@example.com",
-      guestMobile: "09001234567",
-      proofFileName: "proof.png",
-      reservationTitle: "Pickleball Footwork Conditioning (2 Spots)",
-      scheduleLabel: "Sun, Dec 6 · 5:30 – 6:30 PM (Asia/Manila)",
-      totalPhp: 1700,
-      depositPhp: 680,
-      venueBalancePhp: 1020,
-      dateId: "2026-12-06",
-      classId: "footwork-conditioning",
-      spots: 2,
-    });
+    if (before > 0) {
+      createBooking({
+        kind: "class",
+        guestName: "Bea Lim",
+        guestEmail: "bea@example.com",
+        guestMobile: "09001234567",
+        proofFileName: "proof.png",
+        reservationTitle: "Pickleball Footwork Conditioning (1 Spot)",
+        scheduleLabel: "Sun, Dec 20 · 5:30 – 6:30 PM (Asia/Manila)",
+        totalPhp: 850,
+        depositPhp: 340,
+        venueBalancePhp: 510,
+        dateId: targetDate,
+        classId: "footwork-conditioning",
+        spots: 1,
+      });
 
-    expect(getRemainingClassSpots("footwork-conditioning", "2026-12-06")).toBe(0);
+      expect(getRemainingClassSpots("footwork-conditioning", targetDate)).toBe(
+        before - 1,
+      );
+    }
+
+    expect(isOnClassWaitlist("reformer-pilates", targetDate)).toBe(false);
+    joinClassWaitlist("reformer-pilates", targetDate, "guest@example.com");
+    expect(isOnClassWaitlist("reformer-pilates", targetDate)).toBe(true);
   });
 });

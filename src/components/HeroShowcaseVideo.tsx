@@ -1,6 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
+import {
+  FullscreenIcon,
+  PauseIcon,
+  PlayIcon,
+  ReplayIcon,
+  VolumeDownIcon,
+  VolumeOffIcon,
+  VolumeUpIcon,
+} from "@/components/Icons";
 
 const DEFAULT_VOLUME = 0.35;
 
@@ -122,12 +131,12 @@ export function HeroShowcaseVideo() {
   }
 
   const volumePercent = muted ? 0 : Math.round(volume * 100);
-  const volumeIcon =
+  const VolumeIcon =
     muted || volume === 0
-      ? "volume_off"
+      ? VolumeOffIcon
       : volume < 0.5
-        ? "volume_down"
-        : "volume_up";
+        ? VolumeDownIcon
+        : VolumeUpIcon;
 
   return (
     <div className="relative w-full aspect-video rounded-xl overflow-hidden shadow-hero-media bg-light-surface-container">
@@ -145,7 +154,14 @@ export function HeroShowcaseVideo() {
         onVolumeChange={syncVolumeFromVideo}
         aria-label="Volea club showcase film featuring our indoor pickleball hall, wellness studio, courtside cafe, and guest reservation experience"
         className="w-full h-full object-cover cursor-pointer"
-      />
+      >
+        <track
+          kind="captions"
+          src="/videos/volea-launch.vtt"
+          srcLang="en"
+          label="English captions"
+        />
+      </video>
 
       {!playing && (
         <div className="pointer-events-none absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy/85 backdrop-blur-md text-light-on-primary font-label font-medium text-[12px] shadow-glass-chip">
@@ -162,14 +178,13 @@ export function HeroShowcaseVideo() {
           type="button"
           onClick={togglePlayback}
           aria-label={playing ? "Pause launch film" : "Play launch film"}
-          className="inline-flex items-center gap-1.5 h-[32px] px-3 rounded-full text-light-on-primary hover:bg-white/15 font-label font-medium text-[12px] active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full text-light-on-primary hover:bg-white/15 font-label font-medium text-[12px] active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
-          <span
-            className="material-symbols-outlined text-[16px]"
-            aria-hidden="true"
-          >
-            {playing ? "pause" : "play_arrow"}
-          </span>
+          {playing ? (
+            <PauseIcon className="w-4 h-4" />
+          ) : (
+            <PlayIcon className="w-4 h-4" />
+          )}
           <span>{playing ? "Pause" : "Watch Film"}</span>
         </button>
 
@@ -178,14 +193,9 @@ export function HeroShowcaseVideo() {
             type="button"
             onClick={toggleMute}
             aria-label={muted ? "Unmute launch film" : "Mute launch film"}
-            className="w-8 h-8 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
-            <span
-              className="material-symbols-outlined text-[16px]"
-              aria-hidden="true"
-            >
-              {volumeIcon}
-            </span>
+            <VolumeIcon className="w-4 h-4" />
           </button>
 
           <input
@@ -204,7 +214,7 @@ export function HeroShowcaseVideo() {
                 "--control-value": volumePercent,
               } as CSSProperties
             }
-            className="video-volume-slider w-16 sm:w-20 h-8"
+            className="video-volume-slider w-16 sm:w-20 h-9"
           />
         </div>
 
@@ -212,28 +222,18 @@ export function HeroShowcaseVideo() {
           type="button"
           onClick={handleReplay}
           aria-label="Replay launch film from start"
-          className="w-8 h-8 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
-          <span
-            className="material-symbols-outlined text-[16px]"
-            aria-hidden="true"
-          >
-            replay
-          </span>
+          <ReplayIcon className="w-4 h-4" />
         </button>
 
         <button
           type="button"
           onClick={handleFullscreen}
           aria-label="View launch film fullscreen"
-          className="w-8 h-8 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
-          <span
-            className="material-symbols-outlined text-[16px]"
-            aria-hidden="true"
-          >
-            open_in_full
-          </span>
+          <FullscreenIcon className="w-4 h-4" />
         </button>
       </div>
     </div>

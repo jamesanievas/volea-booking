@@ -2,6 +2,7 @@ export interface CourtInfo {
   id: string;
   name: string;
   subtitle: string;
+  surface: string;
   image: string;
 }
 
@@ -9,18 +10,21 @@ export interface BookingDate {
   id: string;
   dayShort: string;
   dayNum: string;
+  monthShort: string;
   label: string;
+  isToday: boolean;
+  isWeekend: boolean;
 }
 
 export interface WellnessClass {
   id: string;
   name: string;
   timeLabel: string;
+  startHour: number;
   meta: string;
   description: string;
   pricePhp: number;
   capacity: number;
-  seededBooked: Record<string, number>;
 }
 
 export interface CoachInfo {
@@ -28,6 +32,8 @@ export interface CoachInfo {
   name: string;
   initials: string;
   specialty: string;
+  credentials: string;
+  bio: string;
   pricePhp: number;
   slots: string[];
   avatarVariant: "tint" | "sand";
@@ -38,6 +44,7 @@ export interface CafeSignature {
   name: string;
   pricePhp: number;
   description: string;
+  tags: string[];
   image: string;
   alt: string;
   bgTone: "tint" | "sand";
@@ -45,7 +52,7 @@ export interface CafeSignature {
 
 export interface CafeMenuSection {
   title: string;
-  items: { name: string; pricePhp: number; description: string }[];
+  items: { name: string; pricePhp: number; description: string; tags?: string[] }[];
 }
 
 export interface DepositSplit {
@@ -71,10 +78,12 @@ export interface BookingRecord {
   dateId: string;
   courtId?: string;
   hours?: number[];
+  paddleCount?: number;
   classId?: string;
   spots?: number;
   coachId?: string;
   coachSlot?: string;
+  createdAt?: string;
 }
 
 export interface ProofFileMeta {
@@ -83,8 +92,43 @@ export interface ProofFileMeta {
   name?: string;
 }
 
+export interface CourtAvailabilityItem {
+  courtId: string;
+  name: string;
+  subtitle: string;
+  reservedHours: number[];
+  pastHours: number[];
+  availableCount: number;
+}
+
+export interface ClassAvailabilityItem {
+  classId: string;
+  booked: number;
+  remaining: number;
+  capacity: number;
+}
+
+export interface DayAvailabilityResponse {
+  dateId: string;
+  timezone: "Asia/Manila";
+  courts: CourtAvailabilityItem[];
+  classes: ClassAvailabilityItem[];
+}
+
+export interface WaitlistEntry {
+  classId: string;
+  dateId: string;
+  email: string;
+  createdAt: string;
+}
+
 export const STORAGE_KEY = "volea_demo_bookings_v1";
+export const WAITLIST_STORAGE_KEY = "volea_demo_waitlist_v1";
 export const MAX_PROOF_BYTES = 5 * 1024 * 1024;
+export const MAX_COURT_HOURS = 4;
+export const MAX_PADDLE_RENTALS = 4;
+export const PADDLE_RENTAL_PHP = 150;
+export const HOLD_DURATION_SECONDS = 10 * 60;
 export const ALLOWED_PROOF_TYPES = new Set([
   "image/jpeg",
   "image/png",
@@ -92,118 +136,262 @@ export const ALLOWED_PROOF_TYPES = new Set([
 ]);
 
 export const CLUB_CONTACT = {
-  address: "18 Clubhouse Drive, Barangay Plaza Aldea, Tanay, Rizal 1980, Philippines",
+  address: "18 Clubhouse Drive, Barangay Plaza Aldea, Tanay, Rizal 1980 (Concept Location)",
   courtsHours: "Daily, 6:00 AM – 10:00 PM",
   cafeHours: "Daily, 6:30 AM – 9:30 PM",
-  phone: "+63 (2) 8654-3210",
-  email: "concierge@voleaclub.ph",
-  messengerUrl: "https://m.me/voleaclubph",
-  qrAccountName: "Volea Sports & Wellness Club Inc.",
-  qrAccountNumber: "0917 842 1900",
+  phone: "Demo line · +63 (2) 0000-0000",
+  email: "demo@volea-concept.example",
+  instagramLabel: "@volea.concept (demo)",
+  facebookLabel: "Volea Club Demo",
+  qrAccountName: "Volea Demo Account (Concept Only)",
+  qrAccountNumber: "0900 000 0000",
 } as const;
+
+export const CLUB_SPECS = {
+  surface: "Cushioned 7-layer acrylic indoor hardcourts (USAPA-standard dimensions)",
+  paddleRental: "₱150 / session (carbon-face paddle; Franklin X-26 indoor balls included)",
+  beginnerClinic: "Intro to Pickleball Clinics every Sat & Sun, 9:00 – 10:30 AM (₱450/player, paddle included)",
+  parking: "Complimentary covered basement parking via Clubhouse Drive",
+} as const;
+
+export const CLUB_FAQS = [
+  {
+    q: "I'm a complete beginner — can I still play?",
+    a: "Yes. We run weekend Intro to Pickleball clinics (Sat & Sun, 9:00 AM, ₱450/player with paddle included) covering scoring, kitchen rules, and dinking basics.",
+  },
+  {
+    q: "Do you rent paddles and balls?",
+    a: "Carbon-face paddles rent for ₱150 per session at reception. Indoor balls are complimentary with every court booking.",
+  },
+  {
+    q: "What should I wear?",
+    a: "Non-marking court or athletic shoes and breathable sportswear. For Reformer Pilates, grip socks are required (available at reception for ₱250).",
+  },
+  {
+    q: "Is parking available?",
+    a: "Yes — complimentary covered basement parking is accessed via Clubhouse Drive with direct elevator access to the courts and studio.",
+  },
+  {
+    q: "What is your cancellation and weather policy?",
+    a: "Free rescheduling or deposit credit up to 24 hours before your session. Because all four courts are fully enclosed and air-conditioned, sessions run rain or shine; typhoon Signal #2+ closures receive automatic full credit.",
+  },
+] as const;
 
 export const COURTS: CourtInfo[] = [
   {
     id: "court-1",
     name: "Court 1",
-    subtitle: "Indoor",
+    subtitle: "Indoor · Cushioned Acrylic",
+    surface: "Cushioned Acrylic",
     image: "/images/volea_indoor_pickleball_courts.webp",
   },
   {
     id: "court-2",
     name: "Court 2",
-    subtitle: "Indoor",
+    subtitle: "Indoor · Cushioned Acrylic",
+    surface: "Cushioned Acrylic",
     image: "/images/volea_indoor_pickleball_courts.webp",
   },
   {
     id: "court-3",
     name: "Court 3",
-    subtitle: "Indoor",
+    subtitle: "Indoor · Cushioned Acrylic",
+    surface: "Cushioned Acrylic",
     image: "/images/volea_indoor_pickleball_courts.webp",
   },
   {
     id: "court-4",
     name: "Court 4",
-    subtitle: "Indoor",
+    subtitle: "Indoor · Cushioned Acrylic",
+    surface: "Cushioned Acrylic",
     image: "/images/volea_indoor_pickleball_courts.webp",
   },
 ];
-
-export const BOOKING_DATES: BookingDate[] = [
-  { id: "2026-12-06", dayShort: "SUN", dayNum: "6", label: "Sun, Dec 6" },
-  { id: "2026-12-07", dayShort: "MON", dayNum: "7", label: "Mon, Dec 7" },
-  { id: "2026-12-08", dayShort: "TUE", dayNum: "8", label: "Tue, Dec 8" },
-  { id: "2026-12-09", dayShort: "WED", dayNum: "9", label: "Wed, Dec 9" },
-  { id: "2026-12-10", dayShort: "THU", dayNum: "10", label: "Thu, Dec 10" },
-  { id: "2026-12-11", dayShort: "FRI", dayNum: "11", label: "Fri, Dec 11" },
-];
-
-export const WELLNESS_DATES = BOOKING_DATES.slice(0, 4);
 
 export const COURT_HOURS = [
   6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
 ] as const;
 
-const SEEDED_RESERVED_COURT_HOURS: Record<string, number[]> = {
-  "court-1:2026-12-06": [6, 7, 15, 18, 19],
-  "court-1:2026-12-07": [7, 8, 18, 19],
-  "court-1:2026-12-08": [6, 17, 18, 19, 20],
-  "court-1:2026-12-09": [18, 19],
-  "court-1:2026-12-10": [6, 7, 16, 17, 18, 19],
-  "court-1:2026-12-11": [6, 7, 8, 16, 17, 18, 19, 20],
-  "court-2:2026-12-06": [8, 9, 17, 18],
-  "court-3:2026-12-06": [10, 11, 19, 20],
-  "court-4:2026-12-06": [6, 16, 18],
-};
+const DAY_SHORTS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as const;
+const DAY_TITLES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+const MONTH_SHORTS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+] as const;
+
+export interface ManilaNow {
+  dateId: string;
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  dayOfWeek: number;
+}
+
+export function getManilaNow(now: Date = new Date()): ManilaNow {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+
+  const get = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0);
+
+  const year = get("year");
+  const month = get("month");
+  const day = get("day");
+  const rawHour = get("hour");
+  const hour = rawHour === 24 ? 0 : rawHour;
+  const minute = get("minute");
+  const dateId = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  const dayOfWeek = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+
+  return { dateId, year, month, day, hour, minute, dayOfWeek };
+}
+
+export function getBookingDates(
+  days = 14,
+  now: Date = new Date(),
+): BookingDate[] {
+  const m = getManilaNow(now);
+  const baseUtc = Date.UTC(m.year, m.month - 1, m.day);
+  const result: BookingDate[] = [];
+
+  for (let i = 0; i < days; i++) {
+    const d = new Date(baseUtc + i * 86_400_000);
+    const y = d.getUTCFullYear();
+    const mo = d.getUTCMonth();
+    const da = d.getUTCDate();
+    const dow = d.getUTCDay();
+    const id = `${y}-${String(mo + 1).padStart(2, "0")}-${String(da).padStart(2, "0")}`;
+    const monthShort = MONTH_SHORTS[mo];
+    result.push({
+      id,
+      dayShort: DAY_SHORTS[dow],
+      dayNum: String(da),
+      monthShort,
+      label: `${DAY_TITLES[dow]}, ${monthShort} ${da}`,
+      isToday: i === 0,
+      isWeekend: dow === 0 || dow === 6,
+    });
+  }
+  return result;
+}
+
+export function getWellnessDates(
+  days = 7,
+  now: Date = new Date(),
+): BookingDate[] {
+  return getBookingDates(days, now);
+}
+
+// Live snapshots for callers that only need default ranges
+export const BOOKING_DATES: BookingDate[] = getBookingDates(14);
+export const WELLNESS_DATES: BookingDate[] = getWellnessDates(7);
+
+export function isPastManilaSlot(
+  dateId: string,
+  hour: number,
+  now: Date = new Date(),
+): boolean {
+  const m = getManilaNow(now);
+  if (dateId < m.dateId) return true;
+  if (dateId > m.dateId) return false;
+  // Same-day cutoff: slots starting at or before the current Manila hour are closed
+  return hour <= m.hour;
+}
+
+export function getPastCourtHours(
+  dateId: string,
+  now: Date = new Date(),
+): number[] {
+  return COURT_HOURS.filter((h) => isPastManilaSlot(dateId, h, now));
+}
+
+function seedHash(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function isWeekendDateId(dateId: string): boolean {
+  const [y, m, d] = dateId.split("-").map(Number);
+  if (!y || !m || !d) return false;
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return dow === 0 || dow === 6;
+}
+
+export function getSeededReservedCourtHours(
+  courtId: string,
+  dateId: string,
+): number[] {
+  const weekend = isWeekendDateId(dateId);
+  const reserved: number[] = [];
+
+  for (const hour of COURT_HOURS) {
+    const roll = seedHash(`${courtId}:${dateId}:${hour}`) % 100;
+    const isPrime = hour >= 16;
+    const isEarlyMorning = hour <= 8;
+    const threshold = isPrime
+      ? weekend
+        ? 58
+        : 44
+      : isEarlyMorning
+        ? weekend
+          ? 36
+          : 22
+        : weekend
+          ? 28
+          : 16;
+    if (roll < threshold) {
+      reserved.push(hour);
+    }
+  }
+  return reserved;
+}
 
 export const WELLNESS_CLASSES: WellnessClass[] = [
   {
     id: "reformer-pilates",
     name: "Reformer Pilates",
     timeLabel: "8:00 – 9:00 AM",
+    startHour: 8,
     meta: "Studio A · Coach Mara",
     description:
       "Core strength, posture, and flexibility training on full-sized reformers.",
     pricePhp: 850,
     capacity: 8,
-    seededBooked: {
-      "2026-12-06": 5,
-      "2026-12-07": 3,
-      "2026-12-08": 4,
-      "2026-12-09": 5,
-    },
   },
   {
     id: "mobility-recovery",
     name: "Mobility & Recovery Flow",
     timeLabel: "10:30 – 11:30 AM",
+    startHour: 10,
     meta: "Studio B · Coach Enzo",
     description:
       "Gentle hip, shoulder, and ankle stretching to help you recover after play.",
     pricePhp: 850,
     capacity: 10,
-    seededBooked: {
-      "2026-12-06": 5,
-      "2026-12-07": 5,
-      "2026-12-08": 6,
-      "2026-12-09": 6,
-    },
   },
   {
     id: "footwork-conditioning",
     name: "Pickleball Footwork Conditioning",
     timeLabel: "5:30 – 6:30 PM",
+    startHour: 17,
     meta: "Studio A · Coach Bea",
     description:
       "Footwork, balance, and agility drills to improve your movement on the court.",
     pricePhp: 850,
     capacity: 8,
-    seededBooked: {
-      "2026-12-06": 6,
-      "2026-12-07": 4,
-      "2026-12-08": 4,
-      "2026-12-09": 5,
-    },
   },
 ];
 
@@ -213,6 +401,8 @@ export const COACHES: CoachInfo[] = [
     name: "Coach Mara Villanueva",
     initials: "MV",
     specialty: "Reformer Pilates & Athletic Recovery",
+    credentials: "STOTT Pilates Certified · 7 yrs studio coaching",
+    bio: "Focuses on rotational core stability and shoulder longevity for racket-sport players.",
     pricePhp: 1400,
     slots: ["1:00 PM", "3:00 PM", "4:00 PM"],
     avatarVariant: "tint",
@@ -222,6 +412,8 @@ export const COACHES: CoachInfo[] = [
     name: "Coach Enzo Reyes",
     initials: "ER",
     specialty: "Pickleball Footwork & Conditioning",
+    credentials: "IPTPA Level II · Former collegiate tennis coach",
+    bio: "Specializes in third-shot drops, kitchen-line transitions, and lateral speed drills.",
     pricePhp: 1400,
     slots: ["2:00 PM", "6:00 PM", "7:00 PM"],
     avatarVariant: "sand",
@@ -234,6 +426,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     name: "Ceremonial Iced Matcha",
     pricePhp: 220,
     description: "First-harvest Uji ceremonial matcha layered over chilled oat milk.",
+    tags: ["DF", "V"],
     image: "/images/volea_ceremonial_iced_matcha.webp",
     alt: "Ceremonial Iced Matcha in a tall clear glass with creamy oat-milk swirl on pale travertine stone",
     bgTone: "tint",
@@ -243,6 +436,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     name: "Calamansi Cold Brew Tonic",
     pricePhp: 210,
     description: "18-hour single-origin cold brew finished with bright Philippine calamansi.",
+    tags: ["DF", "V", "GF"],
     image: "/images/volea_calamansi_cold_brew_tonic.webp",
     alt: "Calamansi Cold Brew Tonic in a clear glass with fresh citrus wheel garnish on pale travertine stone",
     bgTone: "sand",
@@ -252,6 +446,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     name: "Miso Salmon Rice Bowl",
     pricePhp: 380,
     description: "Miso-glazed seared salmon with edamame, avocado, and a soft-boiled egg.",
+    tags: ["High Protein", "GF"],
     image: "/images/volea_miso_salmon_rice_bowl.webp",
     alt: "Miso Salmon Rice Bowl in a ceramic bowl with edamame, avocado, and soft-boiled egg",
     bgTone: "tint",
@@ -260,77 +455,71 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
 
 export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
   {
-    title: "Espresso & Ceremonial Matcha",
+    title: "Espresso & Matcha Bar",
     items: [
-      {
-        name: "Ceremonial Iced Matcha",
-        pricePhp: 220,
-        description: "First-harvest Uji matcha over oat milk",
-      },
       {
         name: "Flat White",
         pricePhp: 180,
-        description: "Double ristretto, silky steamed milk",
+        description: "Double ristretto, silky steamed milk (oat milk +₱30)",
+        tags: ["V"],
       },
       {
         name: "Single-Origin Pour Over",
         pricePhp: 190,
         description: "Washed Benguet arabica, hot or iced",
+        tags: ["DF", "V"],
       },
       {
         name: "Dirty Matcha Latte",
         pricePhp: 240,
-        description: "Espresso shot layered over cold matcha",
+        description: "Espresso shot layered over cold ceremonial matcha",
+        tags: ["V"],
       },
     ],
   },
   {
-    title: "Cold Brew & Electrolyte Tonics",
+    title: "Hydration & Recovery",
     items: [
-      {
-        name: "Calamansi Cold Brew Tonic",
-        pricePhp: 210,
-        description: "18-hour cold brew with bright citrus",
-      },
       {
         name: "Coconut Sea-Salt Cooler",
         pricePhp: 160,
         description: "Fresh buko water, lime, and electrolytes",
+        tags: ["DF", "GF", "V"],
       },
       {
         name: "Yuzu Ginger Spritz",
         pricePhp: 190,
         description: "Sparkling yuzu press with fresh ginger",
+        tags: ["DF", "GF", "V"],
       },
       {
         name: "Berry Whey Recovery Shake",
         pricePhp: 260,
         description: "28g whey isolate, blueberries, almond milk",
+        tags: ["High Protein", "GF"],
       },
     ],
   },
   {
-    title: "Recovery Grain Bowls & Toast",
+    title: "Grain Bowls & Sourdough",
     items: [
       {
         name: "Grilled Chicken Quinoa Bowl",
         pricePhp: 380,
         description: "Adlai & quinoa, avocado, roasted sesame",
-      },
-      {
-        name: "Miso Salmon Rice Bowl",
-        pricePhp: 380,
-        description: "Seared salmon, edamame, soft-boiled egg",
+        tags: ["High Protein", "DF"],
       },
       {
         name: "Avocado & Poached Egg Toast",
         pricePhp: 290,
         description: "Country sourdough, dukkah, microgreens",
+        tags: ["V"],
       },
       {
         name: "Whipped Ricotta & Honey Toast",
         pricePhp: 270,
         description: "Sourdough, roasted figs, flaky sea salt",
+        tags: ["V"],
       },
     ],
   },
@@ -347,11 +536,11 @@ export const SEEDED_RECEIPTS: Record<string, BookingRecord> = {
     gcashRef: "904182736",
     proofFileName: "gcash-receipt-680.png",
     reservationTitle: "Court 1 · Indoor (2 Hours)",
-    scheduleLabel: "Sun, Dec 6 · 4:00 PM – 6:00 PM (Asia/Manila)",
+    scheduleLabel: "Sample Booking · 4:00 PM – 6:00 PM (Asia/Manila)",
     totalPhp: 1700,
     depositPhp: 680,
     venueBalancePhp: 1020,
-    dateId: "2026-12-06",
+    dateId: BOOKING_DATES[0].id,
     courtId: "court-1",
     hours: [16, 17],
   },
@@ -413,9 +602,13 @@ export function splitDeposit(totalPhp: number): DepositSplit {
   return { total, deposit, venueBalance };
 }
 
-export function calculateCourtTotal(hours: number[]): DepositSplit {
-  const total = hours.reduce((sum, hour) => sum + getHourRate(hour), 0);
-  return splitDeposit(total);
+export function calculateCourtTotal(
+  hours: number[],
+  paddleCount = 0,
+): DepositSplit {
+  const courtTotal = hours.reduce((sum, hour) => sum + getHourRate(hour), 0);
+  const rentalTotal = Math.max(0, Math.min(MAX_PADDLE_RENTALS, paddleCount)) * PADDLE_RENTAL_PHP;
+  return splitDeposit(courtTotal + rentalTotal);
 }
 
 export function calculateClassTotal(spots: number, pricePerSpot = 850): DepositSplit {
@@ -424,6 +617,15 @@ export function calculateClassTotal(spots: number, pricePerSpot = 850): DepositS
 
 export function calculateCoachTotal(hours: number, pricePerHour = 1400): DepositSplit {
   return splitDeposit(hours * pricePerHour);
+}
+
+export function areHoursContiguous(hours: number[]): boolean {
+  if (hours.length <= 1) return true;
+  const sorted = [...hours].sort((a, b) => a - b);
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i] !== sorted[i - 1] + 1) return false;
+  }
+  return true;
 }
 
 export function toggleCourtSlot(
@@ -437,18 +639,37 @@ export function toggleCourtSlot(
   if (currentHours.includes(clickedHour)) {
     return currentHours.filter((h) => h !== clickedHour).sort((a, b) => a - b);
   }
+  if (currentHours.length >= MAX_COURT_HOURS) {
+    return currentHours;
+  }
   return [...currentHours, clickedHour].sort((a, b) => a - b);
 }
 
 export function validateCourtSelection(
   hours: number[],
   reservedHours: number[],
+  options?: { dateId?: string; now?: Date },
 ): { valid: boolean; error?: string } {
   if (hours.length < 1) {
     return { valid: false, error: "Select at least 1 hour to continue." };
   }
+  if (hours.length > MAX_COURT_HOURS) {
+    return {
+      valid: false,
+      error: `Maximum of ${MAX_COURT_HOURS} hours per booking.`,
+    };
+  }
   if (hours.some((h) => reservedHours.includes(h))) {
     return { valid: false, error: "Selected range includes a reserved slot." };
+  }
+  if (
+    options?.dateId &&
+    hours.some((h) => isPastManilaSlot(options.dateId!, h, options.now))
+  ) {
+    return {
+      valid: false,
+      error: "Selected range includes a slot past the same-day cutoff.",
+    };
   }
   return { valid: true };
 }
@@ -554,6 +775,7 @@ function writeStorage(bookings: BookingRecord[]): void {
 export function resetBookingStorage(): void {
   if (typeof globalThis.localStorage === "undefined") return;
   globalThis.localStorage.removeItem(STORAGE_KEY);
+  globalThis.localStorage.removeItem(WAITLIST_STORAGE_KEY);
 }
 
 export function getStoredBookings(): BookingRecord[] {
@@ -571,6 +793,7 @@ export function generateBookingCode(existingCodes: Set<string>): string {
 
 export function createBooking(
   draft: Omit<BookingRecord, "code" | "status">,
+  forcedCode?: string,
 ): BookingRecord {
   const stored = readStorage();
   const existingCodes = new Set<string>([
@@ -579,8 +802,9 @@ export function createBooking(
   ]);
   const record: BookingRecord = {
     ...draft,
-    code: generateBookingCode(existingCodes),
+    code: forcedCode ?? generateBookingCode(existingCodes),
     status: "Pending Staff Verification",
+    createdAt: draft.createdAt ?? new Date().toISOString(),
   };
   writeStorage([...stored, record]);
   return record;
@@ -594,7 +818,7 @@ export function getBookingByCode(code: string): BookingRecord | null {
 }
 
 export function getReservedCourtHours(courtId: string, dateId: string): number[] {
-  const seeded = SEEDED_RESERVED_COURT_HOURS[`${courtId}:${dateId}`] ?? [];
+  const seeded = getSeededReservedCourtHours(courtId, dateId);
   const dynamic = readStorage()
     .filter(
       (b) => b.kind === "court" && b.courtId === courtId && b.dateId === dateId,
@@ -606,14 +830,31 @@ export function getReservedCourtHours(courtId: string, dateId: string): number[]
 export function getAvailableCourtSlotCount(
   courtId: string,
   dateId: string,
+  now: Date = new Date(),
 ): number {
-  return COURT_HOURS.length - getReservedCourtHours(courtId, dateId).length;
+  const reserved = new Set(getReservedCourtHours(courtId, dateId));
+  return COURT_HOURS.filter(
+    (h) => !reserved.has(h) && !isPastManilaSlot(dateId, h, now),
+  ).length;
+}
+
+export function getSeededClassBooked(
+  classId: string,
+  dateId: string,
+  capacity: number,
+): number {
+  const roll = seedHash(`class:${classId}:${dateId}`) % 10;
+  // Make ~10% of class-date pairs full so the waitlist flow is reachable in demo mode
+  if (roll === 0) return capacity;
+  const minBooked = Math.max(2, Math.floor(capacity * 0.4));
+  const span = Math.max(1, capacity - minBooked);
+  return minBooked + (roll % span);
 }
 
 export function getRemainingClassSpots(classId: string, dateId: string): number {
   const cls = WELLNESS_CLASSES.find((c) => c.id === classId);
   if (!cls) return 0;
-  const seeded = cls.seededBooked[dateId] ?? 0;
+  const seeded = getSeededClassBooked(classId, dateId, cls.capacity);
   const dynamic = readStorage()
     .filter(
       (b) => b.kind === "class" && b.classId === classId && b.dateId === dateId,
@@ -636,4 +877,123 @@ export function getBookedCoachSlots(coachId: string, dateId: string): string[] {
     )
     .map((b) => b.coachSlot)
     .filter((slot): slot is string => Boolean(slot));
+}
+
+export function getAvailability(
+  dateId: string,
+  now: Date = new Date(),
+): DayAvailabilityResponse {
+  const pastHours = getPastCourtHours(dateId, now);
+  const pastSet = new Set(pastHours);
+
+  const courts: CourtAvailabilityItem[] = COURTS.map((court) => {
+    const reservedHours = getReservedCourtHours(court.id, dateId);
+    const reservedSet = new Set(reservedHours);
+    const availableCount = COURT_HOURS.filter(
+      (h) => !reservedSet.has(h) && !pastSet.has(h),
+    ).length;
+    return {
+      courtId: court.id,
+      name: court.name,
+      subtitle: court.subtitle,
+      reservedHours,
+      pastHours,
+      availableCount,
+    };
+  });
+
+  const classes: ClassAvailabilityItem[] = WELLNESS_CLASSES.map((cls) => {
+    const remaining = getRemainingClassSpots(cls.id, dateId);
+    return {
+      classId: cls.id,
+      booked: cls.capacity - remaining,
+      remaining,
+      capacity: cls.capacity,
+    };
+  });
+
+  return {
+    dateId,
+    timezone: "Asia/Manila",
+    courts,
+    classes,
+  };
+}
+
+export function getWaitlistEntries(): WaitlistEntry[] {
+  if (typeof globalThis.localStorage === "undefined") return [];
+  try {
+    const raw = globalThis.localStorage.getItem(WAITLIST_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as WaitlistEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function joinClassWaitlist(
+  classId: string,
+  dateId: string,
+  email: string,
+): WaitlistEntry {
+  const existing = getWaitlistEntries();
+  const entry: WaitlistEntry = {
+    classId,
+    dateId,
+    email: email.trim(),
+    createdAt: new Date().toISOString(),
+  };
+  if (typeof globalThis.localStorage !== "undefined") {
+    try {
+      globalThis.localStorage.setItem(
+        WAITLIST_STORAGE_KEY,
+        JSON.stringify([...existing, entry]),
+      );
+    } catch {
+      // Ignore quota errors in private browsing demo mode
+    }
+  }
+  return entry;
+}
+
+export function isOnClassWaitlist(classId: string, dateId: string): boolean {
+  return getWaitlistEntries().some(
+    (e) => e.classId === classId && e.dateId === dateId,
+  );
+}
+
+export function buildBookingIcs(booking: BookingRecord): string {
+  const compactDate = booking.dateId.replace(/-/g, "");
+  const startHour =
+    booking.kind === "court" && booking.hours?.length
+      ? Math.min(...booking.hours)
+      : booking.kind === "class"
+        ? (WELLNESS_CLASSES.find((c) => c.id === booking.classId)?.startHour ?? 8)
+        : 13;
+  const endHour =
+    booking.kind === "court" && booking.hours?.length
+      ? Math.max(...booking.hours) + 1
+      : startHour + 1;
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const dtStart = `${compactDate}T${pad(startHour)}0000`;
+  const dtEnd = `${compactDate}T${pad(endHour)}0000`;
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Volea Concept//Booking Demo//EN",
+    "BEGIN:VEVENT",
+    `UID:${booking.code}@volea-concept.example`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;TZID=Asia/Manila:${dtStart}`,
+    `DTEND;TZID=Asia/Manila:${dtEnd}`,
+    `SUMMARY:Volea — ${booking.reservationTitle} (${booking.code})`,
+    `LOCATION:${CLUB_CONTACT.address}`,
+    `DESCRIPTION:Concept demo booking ${booking.code}. Total ${formatPhp(booking.totalPhp)} (Deposit ${formatPhp(booking.depositPhp)}).`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   buildClubSystemPrompt,
+  buildFallbackReply,
   checkRateLimit,
   validateAssistantRequest,
 } from "@/lib/assistant";
@@ -15,15 +16,6 @@ function getClientIp(request: Request): string {
 
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    return NextResponse.json(
-      {
-        error:
-          "Volea AI Assistant isn't connected yet. Add GEMINI_API_KEY in .env.local (or Vercel Environment Variables) to enable live replies.",
-      },
-      { status: 503 },
-    );
-  }
 
   const ip = getClientIp(request);
   const rate = checkRateLimit(ip);
@@ -50,6 +42,13 @@ export async function POST(request: Request) {
   const parsed = validateAssistantRequest(body);
   if (!parsed.valid) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
+  }
+
+  if (!apiKey) {
+    return NextResponse.json({
+      reply: buildFallbackReply(parsed.message),
+      mode: "faq-fallback",
+    });
   }
 
   const contents = [
@@ -137,21 +136,15 @@ export async function POST(request: Request) {
       }
     }
 
-    const userError =
-      lastStatus === 400 || lastStatus === 401 || lastStatus === 403
-        ? "Gemini rejected the API key. Double-check GEMINI_API_KEY in .env.local (no quotes or extra spaces)."
-        : lastStatus === 429
-          ? "Gemini free-tier rate limit reached right now. Please wait a minute and try again."
-          : "Volea Assistant couldn't reach Gemini right now. Please try again in a moment.";
-
-    return NextResponse.json({ error: userError }, { status: 502 });
+    return NextResponse.json({
+      reply: buildFallbackReply(parsed.message),
+      mode: "faq-fallback",
+    });
   } catch (err) {
     console.error("[assistant] Network error calling Gemini:", err);
-    return NextResponse.json(
-      {
-        error: "Network error reaching Gemini. Please try again in a moment.",
-      },
-      { status: 502 },
-    );
+    return NextResponse.json({
+      reply: buildFallbackReply(parsed.message),
+      mode: "faq-fallback",
+    });
   }
 }

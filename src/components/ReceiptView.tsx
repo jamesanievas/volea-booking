@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useEffect, useState } from "react";
+import { CalendarIcon, ChatBubbleIcon, SearchIcon } from "@/components/Icons";
 import {
   type BookingRecord,
-  CLUB_CONTACT,
+  buildBookingIcs,
   formatPhp,
   getBookingByCode,
   SEEDED_RECEIPTS,
 } from "@/data/sample-data";
 
 export function ReceiptView({ code }: { code: string }) {
+  const router = useRouter();
   const normalized = code.trim().toUpperCase();
   const [booking, setBooking] = useState<BookingRecord | null>(
     () => SEEDED_RECEIPTS[normalized] ?? null,
@@ -18,11 +21,33 @@ export function ReceiptView({ code }: { code: string }) {
   const [checkedStorage, setCheckedStorage] = useState(
     Boolean(SEEDED_RECEIPTS[normalized]),
   );
+  const [lookupInput, setLookupInput] = useState("");
 
   useEffect(() => {
     setBooking(getBookingByCode(normalized));
     setCheckedStorage(true);
   }, [normalized]);
+
+  function handleDownloadIcs() {
+    if (!booking) return;
+    const ics = buildBookingIcs(booking);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `volea-${booking.code.toLowerCase()}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleLookup(e: FormEvent) {
+    e.preventDefault();
+    const cleaned = lookupInput.trim().toUpperCase();
+    if (!cleaned) return;
+    router.push(`/receipt/${encodeURIComponent(cleaned)}`);
+  }
 
   if (!checkedStorage) {
     return (
@@ -50,16 +75,33 @@ export function ReceiptView({ code }: { code: string }) {
             Please verify your booking reference code or initiate a new court or
             wellness reservation.
           </p>
+          <form onSubmit={handleLookup} className="flex flex-wrap items-center gap-2.5">
+            <input
+              type="text"
+              value={lookupInput}
+              onChange={(e) => setLookupInput(e.target.value)}
+              placeholder="Enter code (e.g. VL-8492)"
+              aria-label="Look up booking code"
+              className="flex-1 min-w-[200px] min-h-[44px] px-4 rounded-full border border-light-outline-variant bg-light-background text-brand-navy font-body text-[14px] tabular-nums focus:outline-none focus:border-light-primary"
+            />
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-surface-container border border-light-outline-variant text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high"
+            >
+              <SearchIcon className="w-4 h-4" />
+              <span>Look Up</span>
+            </button>
+          </form>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/pickleball"
-              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               Book a Court
             </Link>
             <Link
               href="/receipt/VL-8492"
-              className="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-surface-container border border-light-outline-variant text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               View Sample Receipt (VL-8492)
             </Link>
@@ -72,6 +114,12 @@ export function ReceiptView({ code }: { code: string }) {
   return (
     <div className="bg-light-background py-12 px-4 sm:px-8 flex items-center justify-center">
       <section className="w-full max-w-2xl bg-light-surface rounded-xl p-6 sm:p-8 shadow-elevated-card flex flex-col gap-6 hero-enter">
+        {/* Demo Note */}
+        <div className="rounded-md bg-court-tint border border-court-border px-3.5 py-2 font-body text-[12px] text-brand-navy">
+          <strong>Concept demo pass</strong> — saved locally in your browser. No
+          real booking or payment was processed.
+        </div>
+
         {/* Status Banner */}
         <div className="flex flex-col gap-2 pb-5 border-b border-light-outline-variant">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -83,8 +131,8 @@ export function ReceiptView({ code }: { code: string }) {
             </span>
           </div>
           <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-            A formal confirmation will be sent to {booking.guestEmail} once our
-            reception team verifies your reservation deposit.
+            A formal confirmation would be sent to {booking.guestEmail} once
+            reception verifies the reservation deposit.
           </p>
         </div>
 
@@ -110,38 +158,11 @@ export function ReceiptView({ code }: { code: string }) {
               role="img"
               aria-label={`Check-in QR Code for ${booking.code}`}
             >
-              <rect
-                x="4"
-                y="4"
-                width="18"
-                height="18"
-                rx="2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
+              <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
               <rect x="9" y="9" width="8" height="8" />
-              <rect
-                x="42"
-                y="4"
-                width="18"
-                height="18"
-                rx="2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
+              <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
               <rect x="47" y="9" width="8" height="8" />
-              <rect
-                x="4"
-                y="42"
-                width="18"
-                height="18"
-                rx="2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
+              <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
               <rect x="9" y="47" width="8" height="8" />
               <rect x="28" y="6" width="6" height="6" />
               <rect x="28" y="16" width="6" height="6" />
@@ -210,31 +231,29 @@ export function ReceiptView({ code }: { code: string }) {
           </div>
         </div>
 
-        {/* Support CTA */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <span className="font-body text-body-sm text-light-on-surface-variant">
-            Questions about your reservation?
-          </span>
-          <a
-            href={CLUB_CONTACT.messengerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 min-h-[44px] px-btn-x py-btn-y rounded-btn bg-court-tint border border-court-border text-brand-navy font-label text-label-md shadow-btn-utility cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+        {/* Actions: Calendar (.ics) + Concierge */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            onClick={handleDownloadIcs}
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
-            <span
-              className="material-symbols-outlined text-title-md"
-              aria-hidden="true"
-            >
-              chat_bubble_outline
-            </span>
-            <span>Contact Concierge</span>
-          </a>
+            <CalendarIcon className="w-4 h-4" />
+            <span>Add to Calendar (.ics)</span>
+          </button>
+
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-court-tint border border-court-border text-brand-navy font-label font-semibold text-[14px] shadow-btn-utility cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+          >
+            <ChatBubbleIcon className="w-4 h-4" />
+            <span>Contact &amp; Policies</span>
+          </Link>
         </div>
 
         <p className="font-body text-[12px] leading-[1.45] text-light-outline pt-4 border-t border-light-outline-variant">
-          Please present this digital pass at the Volea reception desk upon
-          arrival. For rescheduling or special requests, kindly contact our
-          concierge at least 24 hours before your session.
+          Free rescheduling or deposit credit up to 24 hours before your
+          session. Present this pass at reception upon arrival.
         </p>
       </section>
     </div>

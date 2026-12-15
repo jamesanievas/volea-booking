@@ -8,10 +8,12 @@ import {
   useRef,
   useState,
 } from "react";
+import { CloseIcon, LockIcon, UploadIcon } from "@/components/Icons";
 import {
   CLUB_CONTACT,
   createBooking,
   formatPhp,
+  HOLD_DURATION_SECONDS,
   validateCheckoutForm,
   validateProofFile,
 } from "@/data/sample-data";
@@ -29,6 +31,7 @@ export interface CheckoutSelection {
   dateId: string;
   courtId?: string;
   hours?: number[];
+  paddleCount?: number;
   classId?: string;
   spots?: number;
   coachId?: string;
@@ -69,6 +72,17 @@ export function CheckoutDrawer({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [holdSeconds, setHoldSeconds] = useState(HOLD_DURATION_SECONDS);
+
+  useEffect(() => {
+    if (!open) return;
+    setHoldSeconds(HOLD_DURATION_SECONDS);
+    const id = setInterval(() => {
+      setHoldSeconds((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [open]);
 
   useEffect(() => {
     if (open) {
@@ -197,9 +211,9 @@ export function CheckoutDrawer({
     copyTimerRef.current = setTimeout(() => setCopied(false), 1500);
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!selection) return;
+    if (!selection || submitting || holdSeconds === 0) return;
 
     const result = validateCheckoutForm({
       fullName,
@@ -213,26 +227,64 @@ export function CheckoutDrawer({
       return;
     }
 
-    const booking = createBooking({
-      kind: selection.kind,
-      guestName: fullName.trim(),
-      guestEmail: email.trim(),
-      guestMobile: mobile.trim(),
-      gcashRef: gcashRef.trim() || undefined,
-      proofFileName: proofFile?.name || "payment-proof.png",
-      reservationTitle: selection.reservationTitle,
-      scheduleLabel: selection.scheduleLabel,
-      totalPhp: selection.totalPhp,
-      depositPhp: selection.depositPhp,
-      venueBalancePhp: selection.venueBalancePhp,
-      dateId: selection.dateId,
-      courtId: selection.courtId,
-      hours: selection.hours,
-      classId: selection.classId,
-      spots: selection.spots,
-      coachId: selection.coachId,
-      coachSlot: selection.coachSlot,
-    });
+    setSubmitting(true);
+    let apiCode: string | undefined;
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: selection.kind,
+          guestName: fullName.trim(),
+          guestEmail: email.trim(),
+          guestMobile: mobile.trim(),
+          gcashRef: gcashRef.trim() || undefined,
+          proofFileName: proofFile?.name || "payment-proof.png",
+          proofFileType: proofFile?.type || "image/png",
+          proofFileSize: proofFile?.size || 1024,
+          dateId: selection.dateId,
+          courtId: selection.courtId,
+          hours: selection.hours,
+          classId: selection.classId,
+          spots: selection.spots,
+          coachId: selection.coachId,
+          coachSlot: selection.coachSlot,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { code?: string };
+        apiCode = data.code;
+      }
+    } catch {
+      // Fallback to local demo code if offline
+    } finally {
+      setSubmitting(false);
+    }
+
+    const booking = createBooking(
+      {
+        kind: selection.kind,
+        guestName: fullName.trim(),
+        guestEmail: email.trim(),
+        guestMobile: mobile.trim(),
+        gcashRef: gcashRef.trim() || undefined,
+        proofFileName: proofFile?.name || "payment-proof.png",
+        reservationTitle: selection.reservationTitle,
+        scheduleLabel: selection.scheduleLabel,
+        totalPhp: selection.totalPhp,
+        depositPhp: selection.depositPhp,
+        venueBalancePhp: selection.venueBalancePhp,
+        dateId: selection.dateId,
+        courtId: selection.courtId,
+        hours: selection.hours,
+        paddleCount: selection.paddleCount,
+        classId: selection.classId,
+        spots: selection.spots,
+        coachId: selection.coachId,
+        coachSlot: selection.coachSlot,
+      },
+      apiCode,
+    );
 
     onClose();
     router.push(`/receipt/${booking.code}`);
@@ -280,14 +332,9 @@ export function CheckoutDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="w-10 h-10 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
+            className="w-11 h-11 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
           >
-            <span
-              className="material-symbols-outlined text-[20px]"
-              aria-hidden="true"
-            >
-              close
-            </span>
+            <CloseIcon className="w-5 h-5" />
           </button>
         </div>
 
@@ -298,6 +345,18 @@ export function CheckoutDrawer({
           noValidate
           className="flex-1 overflow-y-auto px-6 sm:px-7 py-5 flex flex-col gap-6"
         >
+          {/* Demo Banner + 10-Minute Slot Hold */}
+          <div className="rounded-md bg-court-tint border border-court-border px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12px]">
+            <span className="font-body text-brand-navy">
+              <strong>Concept demo</strong> — no real bookings or payments.
+            </span>
+            <span className="font-label font-semibold text-light-primary tabular-nums shrink-0">
+              {holdSeconds > 0
+                ? `Hold ${String(Math.floor(holdSeconds / 60)).padStart(2, "0")}:${String(holdSeconds % 60).padStart(2, "0")}`
+                : "Hold expired"}
+            </span>
+          </div>
+
           {/* Compact Booking & Split Summary */}
           <div className="rounded-md bg-light-background p-4 flex flex-col gap-3">
             <div className="flex items-baseline justify-between gap-3">
@@ -521,7 +580,7 @@ export function CheckoutDrawer({
                     type="button"
                     onClick={handleCopyNumber}
                     aria-live="polite"
-                    className={`h-[34px] px-3 rounded-btn border font-label text-[12px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap ${
+                    className={`min-h-[44px] px-3.5 rounded-btn border font-label text-[12px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap ${
                       copied
                         ? "bg-brand-navy border-brand-navy text-light-on-primary"
                         : "bg-court-tint border-court-border text-brand-navy"
@@ -567,12 +626,7 @@ export function CheckoutDrawer({
                       className="w-full h-full object-cover proof-reveal"
                     />
                   ) : (
-                    <span
-                      className="material-symbols-outlined text-light-primary text-[20px]"
-                      aria-hidden="true"
-                    >
-                      upload_file
-                    </span>
+                    <UploadIcon className="w-5 h-5 text-light-primary" />
                   )}
                 </div>
                 <div className="flex flex-col gap-0.5 flex-1 min-w-0">
@@ -622,15 +676,17 @@ export function CheckoutDrawer({
           <button
             type="submit"
             form="checkout-form"
-            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[46px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+            disabled={submitting || holdSeconds === 0}
+            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[48px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:border-transparent disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
           >
-            <span
-              className="material-symbols-outlined text-title-md"
-              aria-hidden="true"
-            >
-              lock
+            <LockIcon className="w-4 h-4" />
+            <span>
+              {holdSeconds === 0
+                ? "Hold Expired — Reselect"
+                : submitting
+                  ? "Submitting..."
+                  : "Complete Reservation"}
             </span>
-            <span>Complete Reservation</span>
             <span className="px-2 py-0.5 rounded-sm bg-black/15 text-light-on-primary text-label-sm tabular-nums">
               {formatPhp(selection.depositPhp)}
             </span>

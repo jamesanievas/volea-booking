@@ -70,12 +70,22 @@ test.describe("Phase 0+1 smoke navigation", () => {
       await expect(reveals.first()).toHaveAttribute("data-revealed", "true");
 
       if (route.path === "/pickleball") {
-        await expect(reveals).toHaveCount(4);
+        await expect(reveals).toHaveCount(3);
       }
     }
 
     await page.goto("/receipt/VL-8492");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("VL-8492");
+
+    await page.goto("/admin");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Club Occupancy & Bookings",
+    );
+
+    await page.goto("/does-not-exist-404");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "This page could not be found",
+    );
 
     expect(errors).toEqual([]);
   });

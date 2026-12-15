@@ -1,96 +1,205 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { CheckoutSelection } from "@/components/CheckoutDrawer";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SpaceAmbientVideo } from "@/components/SpaceAmbientVideo";
+import {
+  calculateCourtTotal,
+  CLUB_SPECS,
+  COURT_HOURS,
+  COURTS,
+  type DayAvailabilityResponse,
+  formatHour12,
+  formatHourRange,
+  formatPhp,
+  getBookingDates,
+  getHourRate,
+  getPastCourtHours,
+  getReservedCourtHours,
+  MAX_COURT_HOURS,
+  MAX_PADDLE_RENTALS,
+  PADDLE_RENTAL_PHP,
+  toggleCourtSlot,
+  validateCourtSelection,
+} from "@/data/sample-data";
 
 const CheckoutDrawer = dynamic(
   () => import("@/components/CheckoutDrawer").then((m) => m.CheckoutDrawer),
   { ssr: false },
 );
-import {
-  BOOKING_DATES,
-  calculateCourtTotal,
-  COURTS,
-  formatHourRange,
-  formatPhp,
-  formatSlotLabel,
-  getAvailableCourtSlotCount,
-  getHourRate,
-  getReservedCourtHours,
-  toggleCourtSlot,
-  validateCourtSelection,
-} from "@/data/sample-data";
 
-const COURT_MAP_LAYOUT = [
-  { id: "court-1", label: "Court 1", x: 28, cx: 112 },
-  { id: "court-2", label: "Court 2", x: 218, cx: 302 },
-  { id: "court-3", label: "Court 3", x: 414, cx: 498 },
-  { id: "court-4", label: "Court 4", x: 604, cx: 688 },
-] as const;
+type TimePeriodId = "morning" | "afternoon" | "evening";
 
-const SLOT_GROUPS = [
+const TIME_PERIODS: {
+  id: TimePeriodId;
+  label: string;
+  rangeLabel: string;
+  hours: number[];
+}[] = [
   {
-    title: "Morning (6 AM – 12 PM)",
+    id: "morning",
+    label: "Morning",
+    rangeLabel: "6:00 AM – 12:00 PM",
     hours: [6, 7, 8, 9, 10, 11],
-    colsClass: "grid-cols-2 sm:grid-cols-3 md:grid-cols-6",
-    showEveningPeriod: false,
   },
   {
-    title: "Afternoon (12 PM – 6 PM)",
+    id: "afternoon",
+    label: "Afternoon",
+    rangeLabel: "12:00 PM – 6:00 PM",
     hours: [12, 13, 14, 15, 16, 17],
-    colsClass: "grid-cols-2 sm:grid-cols-3 md:grid-cols-6",
-    showEveningPeriod: false,
   },
   {
-    title: "Evening (6 PM – 10 PM)",
+    id: "evening",
+    label: "Evening",
+    rangeLabel: "6:00 PM – 10:00 PM",
     hours: [18, 19, 20, 21],
-    colsClass: "grid-cols-2 sm:grid-cols-4",
-    showEveningPeriod: true,
   },
-] as const;
+];
 
 export function PickleballBooking() {
-  const [selectedCourtId, setSelectedCourtId] = useState<string>("court-1");
+  const bookingDates = useMemo(() => getBookingDates(14), []);
+
   const [selectedDateId, setSelectedDateId] = useState<string>(
-    BOOKING_DATES[0].id,
+    bookingDates[0].id,
   );
+  const [selectedPeriod, setSelectedPeriod] = useState<TimePeriodId>("morning");
+  const [selectedCourtId, setSelectedCourtId] = useState<string>(COURTS[0].id);
   const [selectedHours, setSelectedHours] = useState<number[]>([]);
+  const [paddleCount, setPaddleCount] = useState<number>(0);
+  const [availability, setAvailability] =
+    useState<DayAvailabilityResponse | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
   const [storageVersion, setStorageVersion] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerLoaded, setDrawerLoaded] = useState(false);
+  const gridRef = useRef<HTMLDivElement | null>(null);
 
-  // Hydrate localStorage overlay after mount so newly submitted bookings show Reserved
+  const loadAvailability = useCallback(async (dateId: string) => {
+    setLoading(true);
+    setFetchError(null);
+    try {
+      const res = await fetch(
+        `/api/availability?date=${encodeURIComponent(dateId)}`,
+      );
+      if (!res.ok) throw new Error(`Status ${res.status}`);
+      const data = (await res.json()) as DayAvailabilityResponse;
+      setAvailability(data);
+    } catch {
+      setFetchError(
+        "Could not load live court availability. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     setStorageVersion((v) => v + 1);
   }, []);
 
-  const reservedHours = useMemo(() => {
-    void storageVersion;
-    return getReservedCourtHours(selectedCourtId, selectedDateId);
-  }, [selectedCourtId, selectedDateId, storageVersion]);
+  useEffect(() => {
+    void loadAvailability(selectedDateId);
+  }, [selectedDateId, loadAvailability]);
 
-  // Drop any pre-selected hours that became reserved in localStorage
+  // Merge API availability with localStorage bookings so demo reservations persist across refresh
+  const courtRows = useMemo(() => {
+    void storageVersion;
+    const pastSet = new Set(
+      availability?.dateId === selectedDateId
+        ? availability.courts[0]?.pastHours ?? []
+        : getPastCourtHours(selectedDateId),
+    );
+
+    return COURTS.map((court) => {
+      const apiCourt =
+        availability?.dateId === selectedDateId
+          ? availability.courts.find((c) => c.courtId === court.id)
+          : undefined;
+      const localReserved = getReservedCourtHours(court.id, selectedDateId);
+      const reservedSet = new Set<number>([
+        ...(apiCourt?.reservedHours ?? []),
+        ...localReserved,
+      ]);
+      const availableCount = COURT_HOURS.filter(
+        (h) => !reservedSet.has(h) && !pastSet.has(h),
+      ).length;
+      return {
+        court,
+        reservedSet,
+        pastSet,
+        availableCount,
+      };
+    });
+  }, [availability, selectedDateId, storageVersion]);
+
+  // If the current period has zero open slots today (e.g. afternoon/evening), auto-focus the first open period
+  useEffect(() => {
+    if (loading) return;
+    const periodOpen = (hours: number[]) =>
+      courtRows.some((r) =>
+        hours.some((h) => !r.reservedSet.has(h) && !r.pastSet.has(h)),
+      );
+    const activePeriod = TIME_PERIODS.find((p) => p.id === selectedPeriod);
+    if (activePeriod && !periodOpen(activePeriod.hours)) {
+      const firstWithOpen = TIME_PERIODS.find((p) => periodOpen(p.hours));
+      if (firstWithOpen) setSelectedPeriod(firstWithOpen.id);
+    }
+  }, [loading, courtRows, selectedPeriod]);
+
+  const activePeriod =
+    TIME_PERIODS.find((p) => p.id === selectedPeriod) ?? TIME_PERIODS[0];
+
+  const activeRow =
+    courtRows.find((r) => r.court.id === selectedCourtId) ?? courtRows[0];
+  const selectedCourt = activeRow.court;
+  const selectedDate =
+    bookingDates.find((d) => d.id === selectedDateId) ?? bookingDates[0];
+
+  const reservedForSelectedCourt = useMemo(
+    () => Array.from(activeRow.reservedSet),
+    [activeRow],
+  );
+
+  const totalOpenToday = useMemo(
+    () => courtRows.reduce((sum, r) => sum + r.availableCount, 0),
+    [courtRows],
+  );
+
+  // Drop selected hours that became reserved or past
   useEffect(() => {
     setSelectedHours((prev) =>
-      prev.filter((hour) => !reservedHours.includes(hour)),
+      prev.filter(
+        (h) => !activeRow.reservedSet.has(h) && !activeRow.pastSet.has(h),
+      ),
     );
-  }, [reservedHours]);
-
-  const selectedCourt =
-    COURTS.find((c) => c.id === selectedCourtId) ?? COURTS[0];
-  const selectedDate =
-    BOOKING_DATES.find((d) => d.id === selectedDateId) ?? BOOKING_DATES[0];
+  }, [activeRow]);
 
   const pricing = useMemo(
-    () => calculateCourtTotal(selectedHours),
+    () => calculateCourtTotal(selectedHours, paddleCount),
+    [selectedHours, paddleCount],
+  );
+  const courtSubtotal = useMemo(
+    () => selectedHours.reduce((sum, h) => sum + getHourRate(h), 0),
     [selectedHours],
   );
+  const paddleSubtotal = paddleCount * PADDLE_RENTAL_PHP;
   const selectionCheck = useMemo(
-    () => validateCourtSelection(selectedHours, reservedHours),
-    [selectedHours, reservedHours],
+    () =>
+      validateCourtSelection(selectedHours, reservedForSelectedCourt, {
+        dateId: selectedDateId,
+      }),
+    [selectedHours, reservedForSelectedCourt, selectedDateId],
   );
 
   const rateSummaryLabel = useMemo(() => {
@@ -104,32 +213,61 @@ export function PickleballBooking() {
     return `${selectedHours.length} ${hrLabel} (off-peak + prime)`;
   }, [selectedHours]);
 
-  function handleSelectCourt(courtId: string) {
-    setSelectedCourtId(courtId);
-    const nextReserved = getReservedCourtHours(courtId, selectedDateId);
-    setSelectedHours((prev) => {
-      const kept = prev.filter((h) => !nextReserved.includes(h));
-      return kept;
-    });
-  }
-
   function handleSelectDate(dateId: string) {
     setSelectedDateId(dateId);
-    const nextReserved = getReservedCourtHours(selectedCourtId, dateId);
-    setSelectedHours((prev) => prev.filter((h) => !nextReserved.includes(h)));
+    setSelectedHours([]);
   }
 
-  function handleToggleHour(hour: number) {
-    setSelectedHours((prev) => toggleCourtSlot(prev, hour, reservedHours));
+  function handleCellClick(courtId: string, hour: number) {
+    const row = courtRows.find((r) => r.court.id === courtId);
+    if (!row || row.reservedSet.has(hour) || row.pastSet.has(hour)) return;
+
+    if (courtId !== selectedCourtId) {
+      setSelectedCourtId(courtId);
+      setSelectedHours([hour]);
+      return;
+    }
+
+    setSelectedHours((prev) =>
+      toggleCourtSlot(prev, hour, Array.from(row.reservedSet)),
+    );
+  }
+
+  function handleGridKeyDown(
+    e: KeyboardEvent<HTMLButtonElement>,
+    rowIdx: number,
+    colIdx: number,
+  ) {
+    const maxCol = activePeriod.hours.length - 1;
+    let nextRow = rowIdx;
+    let nextCol = colIdx;
+    if (e.key === "ArrowRight") nextCol = Math.min(maxCol, colIdx + 1);
+    else if (e.key === "ArrowLeft") nextCol = Math.max(0, colIdx - 1);
+    else if (e.key === "ArrowDown")
+      nextRow = Math.min(COURTS.length - 1, rowIdx + 1);
+    else if (e.key === "ArrowUp") nextRow = Math.max(0, rowIdx - 1);
+    else return;
+
+    e.preventDefault();
+    const target = gridRef.current?.querySelector<HTMLButtonElement>(
+      `button[data-grid-row="${nextRow}"][data-grid-col="${nextCol}"]`,
+    );
+    target?.focus();
   }
 
   const checkoutSelection: CheckoutSelection | null = selectionCheck.valid
     ? {
         kind: "court",
-        summaryTitle: `${selectedCourt.name} · ${selectedCourt.subtitle}`,
+        summaryTitle:
+          paddleCount > 0
+            ? `${selectedCourt.name} · Indoor + ${paddleCount} ${paddleCount === 1 ? "Paddle" : "Paddles"}`
+            : `${selectedCourt.name} · Indoor`,
         summarySchedule: `${selectedDate.label} · ${formatHourRange(selectedHours)}`,
         totalLabel: `Total (${rateSummaryLabel})`,
-        reservationTitle: `${selectedCourt.name} · ${selectedCourt.subtitle} (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"})`,
+        reservationTitle:
+          paddleCount > 0
+            ? `${selectedCourt.name} · Indoor (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"}, ${paddleCount} ${paddleCount === 1 ? "Paddle" : "Paddles"})`
+            : `${selectedCourt.name} · Indoor (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"})`,
         scheduleLabel: `${selectedDate.label} · ${formatHourRange(selectedHours)} (Asia/Manila)`,
         totalPhp: pricing.total,
         depositPhp: pricing.deposit,
@@ -137,11 +275,17 @@ export function PickleballBooking() {
         dateId: selectedDate.id,
         courtId: selectedCourt.id,
         hours: [...selectedHours].sort((a, b) => a - b),
+        paddleCount,
       }
     : null;
 
+  const gridColsClass =
+    activePeriod.hours.length === 4
+      ? "grid-cols-[96px_repeat(4,minmax(0,1fr))]"
+      : "grid-cols-[96px_repeat(6,minmax(0,1fr))]";
+
   return (
-    <div className="bg-light-background relative">
+    <div className="bg-light-background relative pb-24 lg:pb-0">
       {/* Compact Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-8">
         <div className="flex flex-col gap-2.5 hero-enter">
@@ -151,10 +295,9 @@ export function PickleballBooking() {
           <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy">
             Reserve a Court
           </h1>
-          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[64ch] tabular-nums">
-            Four air-conditioned indoor hardcourts built for comfortable play in
-            any weather. Off-peak (6:00 AM to 4:00 PM): ₱650/hr · Prime (4:00 PM
-            to 10:00 PM): ₱850/hr.
+          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[66ch] tabular-nums">
+            {CLUB_SPECS.surface}. Off-peak (6:00 AM – 4:00 PM): ₱650/hr · Prime
+            (4:00 PM – 10:00 PM): ₱850/hr. Paddle rental: ₱150/session.
           </p>
         </div>
       </section>
@@ -162,409 +305,507 @@ export function PickleballBooking() {
       {/* Two-Column Workspace */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-8 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* LEFT (8 cols) */}
-        <div className="lg:col-span-8 flex flex-col gap-8">
-          {/* Indoor Hall SVG Court Map */}
+        <div className="lg:col-span-8 flex flex-col gap-6">
+          {/* 14-Day Live Manila Date Strip */}
           <ScrollReveal>
-            <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <h2 className="font-title font-semibold text-[18px] text-brand-navy">
-                  Indoor Hall Court Map
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-title font-semibold text-[16px] text-brand-navy">
+                  1. Choose a Date
                 </h2>
-                <span className="font-body text-[13px] text-light-on-surface-variant">
-                  Select a court
+                <span className="font-body text-[12px] text-light-on-surface-variant">
+                  Next 14 days · Asia/Manila time
                 </span>
               </div>
+
               <div
-                className="flex items-center gap-3.5 text-light-on-surface-variant"
-                aria-label="Court map legend"
-              >
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full bg-light-primary"
-                    aria-hidden="true"
-                  />
-                  <span className="font-label text-[12px] text-brand-navy">
-                    Selected
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full bg-court-tint border border-brand-navy/35"
-                    aria-hidden="true"
-                  />
-                  <span className="font-label text-[12px]">
-                    Available
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-light-background rounded-md p-4">
-              <svg
-                viewBox="0 0 800 204"
-                className="w-full h-auto"
+                className="flex gap-2.5 overflow-x-auto pb-2 -mx-1 px-1"
                 role="group"
-                aria-label="Top-down indoor hall map of Volea Courts 1 through 4"
+                aria-label="Available booking dates"
               >
-                <rect
-                  x="12"
-                  y="10"
-                  width="776"
-                  height="184"
-                  rx="16"
-                  fill="#FFFFFF"
-                  stroke="#1C1917"
-                  strokeOpacity="0.12"
-                  strokeWidth="1.5"
-                />
-
-                {COURT_MAP_LAYOUT.map((court) => {
-                  const isSelected = selectedCourtId === court.id;
+                {bookingDates.map((date) => {
+                  const isSelected = selectedDateId === date.id;
                   return (
-                    <g
-                      key={court.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Select ${court.label}`}
+                    <button
+                      key={date.id}
+                      type="button"
+                      onClick={() => handleSelectDate(date.id)}
                       aria-pressed={isSelected}
-                      onClick={() => handleSelectCourt(court.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          handleSelectCourt(court.id);
-                        }
-                      }}
-                      className="court-map-tile cursor-pointer focus:outline-none"
+                      data-date-id={date.id}
+                      className={
+                        isSelected
+                          ? "min-w-[78px] min-h-[68px] px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-btn-primary-cta flex flex-col items-center justify-center gap-0.5 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                          : "min-w-[78px] min-h-[68px] px-3 py-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary/60 hover:bg-court-tint/50 text-brand-navy flex flex-col items-center justify-center gap-0.5 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                      }
                     >
-                      <rect
-                        x={court.x}
-                        y="26"
-                        width="168"
-                        height="152"
-                        rx="10"
-                        fill={isSelected ? "#C2410C" : "#FFF1EB"}
-                        stroke={isSelected ? "#9A3412" : "#1C1917"}
-                        strokeOpacity={isSelected ? 1 : 0.28}
-                        strokeWidth={isSelected ? 2 : 1.5}
-                        className="transition-colors duration-state-change ease-state-change"
-                      />
-                      <rect
-                        x={court.x + 14}
-                        y="36"
-                        width="140"
-                        height="132"
-                        fill="none"
-                        stroke={isSelected ? "#FFFFFF" : "#1C1917"}
-                        strokeWidth={isSelected ? 1.4 : 1.3}
-                        opacity={isSelected ? 0.9 : 0.6}
-                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
-                      />
-                      <line
-                        x1={court.x + 10}
-                        y1="102"
-                        x2={court.x + 158}
-                        y2="102"
-                        stroke={isSelected ? "#FFFFFF" : "#1C1917"}
-                        strokeWidth={isSelected ? 2.4 : 2}
-                        className="transition-colors duration-state-change ease-state-change"
-                      />
-                      <line
-                        x1={court.x + 14}
-                        y1="82"
-                        x2={court.x + 154}
-                        y2="82"
-                        stroke={isSelected ? "#FFFFFF" : "#1C1917"}
-                        strokeWidth={isSelected ? 1.2 : 1.1}
-                        opacity={isSelected ? 0.85 : 0.5}
-                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
-                      />
-                      <line
-                        x1={court.x + 14}
-                        y1="122"
-                        x2={court.x + 154}
-                        y2="122"
-                        stroke={isSelected ? "#FFFFFF" : "#1C1917"}
-                        strokeWidth={isSelected ? 1.2 : 1.1}
-                        opacity={isSelected ? 0.85 : 0.5}
-                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
-                      />
-                      <line
-                        x1={court.cx}
-                        y1="36"
-                        x2={court.cx}
-                        y2="82"
-                        stroke={isSelected ? "#FFFFFF" : "#1C1917"}
-                        strokeWidth={isSelected ? 1.2 : 1.1}
-                        opacity={isSelected ? 0.85 : 0.5}
-                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
-                      />
-                      <line
-                        x1={court.cx}
-                        y1="122"
-                        x2={court.cx}
-                        y2="168"
-                        stroke={isSelected ? "#FFFFFF" : "#1C1917"}
-                        strokeWidth={isSelected ? 1.2 : 1.1}
-                        opacity={isSelected ? 0.85 : 0.5}
-                        className="transition-[stroke,opacity] duration-state-change ease-state-change"
-                      />
-                      <rect
-                        x={court.cx - 54}
-                        y="90"
-                        width="108"
-                        height="24"
-                        rx="999"
-                        fill={isSelected ? "#1C1917" : "#FFFFFF"}
-                        stroke={isSelected ? "none" : "#1C1917"}
-                        strokeOpacity={isSelected ? 0 : 0.2}
-                        strokeWidth="1"
-                        className="transition-colors duration-state-change ease-state-change"
-                      />
-                      <text
-                        x={court.cx}
-                        y="106"
-                        textAnchor="middle"
-                        fill={isSelected ? "#FFFFFF" : "#1C1917"}
-                        fontSize="11"
-                        fontWeight="600"
-                        className="transition-colors duration-state-change ease-state-change"
+                      <span
+                        className={`font-label text-[11px] ${
+                          isSelected
+                            ? "text-white/90"
+                            : "text-light-on-surface-variant"
+                        }`}
                       >
-                        {isSelected ? `✓ ${court.label}` : court.label}
-                      </text>
-                    </g>
+                        {date.isToday ? "TODAY" : date.dayShort}
+                      </span>
+                      <span
+                        className={`font-title font-semibold text-[18px] leading-tight ${
+                          isSelected ? "text-white" : "text-brand-navy"
+                        }`}
+                      >
+                        {date.dayNum}
+                      </span>
+                      <span
+                        className={`font-body text-[11px] ${
+                          isSelected
+                            ? "text-white/85"
+                            : "text-light-on-surface-variant"
+                        }`}
+                      >
+                        {date.monthShort}
+                      </span>
+                    </button>
                   );
                 })}
-              </svg>
+              </div>
             </div>
-          </div>
           </ScrollReveal>
 
-          {/* 6-Day Date Tiles */}
+          {/* Calm Time-of-Day Court Availability Card */}
           <ScrollReveal delayMs={60}>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-            {BOOKING_DATES.map((date) => {
-              const isSelected = selectedDateId === date.id;
-              void storageVersion;
-              const openCount = getAvailableCourtSlotCount(
-                selectedCourtId,
-                date.id,
-              );
-              return (
-                <button
-                  key={date.id}
-                  type="button"
-                  onClick={() => handleSelectDate(date.id)}
-                  aria-pressed={isSelected}
-                  className={
-                    isSelected
-                      ? "px-3 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-center gap-0.5 tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                      : "px-3 py-3 rounded-md bg-light-surface shadow-compact-card hover:bg-light-surface-container text-brand-navy flex flex-col items-center gap-0.5 tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                  }
+            <div className="bg-light-surface rounded-xl p-5 sm:p-6 shadow-elevated-card flex flex-col gap-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <h2 className="font-title font-semibold text-[18px] text-brand-navy">
+                    2. Pick a Court &amp; Time
+                  </h2>
+                  <span className="font-body text-[13px] text-light-on-surface-variant">
+                    {selectedDate.label} · Tap up to {MAX_COURT_HOURS} open
+                    hours on any court (non-consecutive times allowed)
+                  </span>
+                </div>
+
+                {/* Morning / Afternoon / Evening Filter */}
+                <div
+                  role="tablist"
+                  aria-label="Time of day"
+                  className="inline-flex items-center p-1 rounded-full bg-light-background border border-light-outline-variant self-start sm:self-auto"
                 >
-                  <span
-                    className={`font-label text-[11px] ${
-                      isSelected
-                        ? "text-white/75"
-                        : "text-light-on-surface-variant"
-                    }`}
-                  >
-                    {date.dayShort}
-                  </span>
-                  <span
-                    className={`font-title font-semibold text-[18px] ${
-                      isSelected ? "text-white" : "text-brand-navy"
-                    }`}
-                  >
-                    {date.dayNum}
-                  </span>
-                  <span
-                    className={`font-body text-[11px] ${
-                      isSelected
-                        ? "text-white/75"
-                        : "text-light-on-surface-variant"
-                    }`}
-                  >
-                    {openCount} slots left
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          </ScrollReveal>
-
-          {/* Hourly Time Slot Grid */}
-          <ScrollReveal delayMs={120}>
-            <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-7">
-            {SLOT_GROUPS.map((group) => (
-              <div key={group.title} className="flex flex-col gap-3">
-                <span className="font-title font-semibold text-[15px] text-brand-navy">
-                  {group.title}
-                </span>
-                <div className={`grid ${group.colsClass} gap-2.5`}>
-                  {group.hours.map((hour) => {
-                    const isReserved = reservedHours.includes(hour);
-                    const isSelected = selectedHours.includes(hour);
-                    const rate = getHourRate(hour);
-                    const label = formatSlotLabel(hour, group.showEveningPeriod);
-
-                    if (isReserved) {
-                      return (
-                        <button
-                          key={hour}
-                          type="button"
-                          disabled
-                          data-slot-hour={hour}
-                          data-slot-state="reserved"
-                          className="min-h-[54px] px-2.5 py-2 rounded text-light-outline tabular-nums cursor-not-allowed flex flex-col items-center justify-center gap-0.5"
-                        >
-                          <span className="font-body text-[12px] line-through">
-                            {label}
-                          </span>
-                          <span className="font-label text-[11px]">
-                            Reserved
-                          </span>
-                        </button>
-                      );
-                    }
-
+                  {TIME_PERIODS.map((period) => {
+                    const isActive = period.id === activePeriod.id;
                     return (
                       <button
-                        key={hour}
+                        key={period.id}
                         type="button"
-                        onClick={() => handleToggleHour(hour)}
-                        aria-pressed={isSelected}
-                        data-slot-hour={hour}
-                        data-slot-state={isSelected ? "selected" : "open"}
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setSelectedPeriod(period.id)}
                         className={
-                          isSelected
-                            ? "min-h-[54px] px-2.5 py-2 rounded bg-light-primary text-light-on-primary tabular-nums flex flex-col items-center justify-center gap-0.5 active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                            : "min-h-[54px] px-2.5 py-2 rounded bg-light-background hover:bg-light-surface-container-high text-brand-navy tabular-nums flex flex-col items-center justify-center gap-0.5 active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                          isActive
+                            ? "min-h-[38px] px-3.5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                            : "min-h-[38px] px-3.5 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                         }
                       >
-                        <span className="font-label font-medium text-[12px] flex items-center gap-1">
-                          {isSelected && (
-                            <span
-                              aria-hidden="true"
-                              className="slot-check-enter"
-                            >
-                              ✓
-                            </span>
-                          )}
-                          <span>{label}</span>
-                        </span>
-                        <span
-                          className={`font-body text-[11px] ${
-                            isSelected
-                              ? "text-white"
-                              : "text-light-on-surface-variant"
-                          }`}
-                        >
-                          {formatPhp(rate)}
-                        </span>
+                        {period.label}
                       </button>
                     );
                   })}
                 </div>
               </div>
-            ))}
-          </div>
+
+              {loading ? (
+                <div
+                  className="flex flex-col gap-3 py-4"
+                  role="status"
+                  aria-label="Loading court availability"
+                >
+                  {COURTS.map((c) => (
+                    <div
+                      key={c.id}
+                      className="h-14 rounded-md bg-light-surface-container animate-pulse"
+                    />
+                  ))}
+                </div>
+              ) : fetchError ? (
+                <div
+                  role="alert"
+                  className="rounded-md bg-light-error-container text-light-on-error-container p-4 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <span className="font-body text-[14px]">{fetchError}</span>
+                  <button
+                    type="button"
+                    onClick={() => void loadAvailability(selectedDateId)}
+                    className="min-h-[44px] px-4 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[13px] border border-light-outline-variant"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : totalOpenToday === 0 ? (
+                <div className="rounded-md bg-light-background border border-light-outline-variant p-6 text-center flex flex-col items-center gap-2">
+                  <span className="font-title font-semibold text-[16px] text-brand-navy">
+                    No open slots remaining for {selectedDate.label}
+                  </span>
+                  <p className="font-body text-[13px] text-light-on-surface-variant">
+                    All sessions for today have passed or are booked. Select
+                    tomorrow to view open courts.
+                  </p>
+                  {bookingDates[1] && (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectDate(bookingDates[1].id)}
+                      className="mt-1 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px]"
+                    >
+                      View {bookingDates[1].label} →
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div
+                  ref={gridRef}
+                  className="overflow-x-auto -mx-1 px-1"
+                  role="grid"
+                  aria-label={`${activePeriod.label} court availability for ${selectedDate.label}`}
+                >
+                  <div className="min-w-[540px] flex flex-col gap-2.5">
+                    {/* Clear Full-Time Column Header */}
+                    <div
+                      role="row"
+                      className={`grid ${gridColsClass} gap-2 items-center pb-1.5 border-b border-light-outline-variant`}
+                    >
+                      <span
+                        role="columnheader"
+                        className="font-label font-semibold text-[12px] text-light-on-surface-variant"
+                      >
+                        {activePeriod.label}
+                      </span>
+                      {activePeriod.hours.map((hour) => (
+                        <div
+                          key={hour}
+                          role="columnheader"
+                          className="flex flex-col items-center text-center tabular-nums"
+                        >
+                          <span className="font-label font-semibold text-[12px] text-brand-navy">
+                            {formatHour12(hour)}
+                          </span>
+                          <span
+                            className={`font-body text-[11px] ${
+                              hour >= 16
+                                ? "text-light-primary font-medium"
+                                : "text-light-on-surface-variant"
+                            }`}
+                          >
+                            {formatPhp(getHourRate(hour))}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* 4 Court Rows */}
+                    {courtRows.map((row, rowIdx) => {
+                      const periodOpenCount = activePeriod.hours.filter(
+                        (h) => !row.reservedSet.has(h) && !row.pastSet.has(h),
+                      ).length;
+
+                      return (
+                        <div
+                          key={row.court.id}
+                          role="row"
+                          className={`grid ${gridColsClass} gap-2 items-center`}
+                        >
+                          <div role="rowheader" className="flex flex-col pr-1">
+                            <span className="font-title font-semibold text-[14px] text-brand-navy">
+                              {row.court.name}
+                            </span>
+                            <span className="font-body text-[11px] text-light-on-surface-variant tabular-nums">
+                              {periodOpenCount > 0
+                                ? `${periodOpenCount} open`
+                                : "Full"}
+                            </span>
+                          </div>
+
+                          {activePeriod.hours.map((hour, colIdx) => {
+                            const isPast = row.pastSet.has(hour);
+                            const isReserved = row.reservedSet.has(hour);
+                            const isUnavailable = isPast || isReserved;
+                            const isSelected =
+                              selectedCourtId === row.court.id &&
+                              selectedHours.includes(hour);
+                            const rate = getHourRate(hour);
+
+                            return (
+                              <button
+                                key={hour}
+                                type="button"
+                                role="gridcell"
+                                disabled={isUnavailable}
+                                aria-pressed={isSelected}
+                                aria-label={`${row.court.name}, ${formatHour12(hour)} to ${formatHour12(hour + 1)}, ${isPast ? "closed" : isReserved ? "booked" : `${formatPhp(rate)} open`}`}
+                                data-grid-row={rowIdx}
+                                data-grid-col={colIdx}
+                                data-court-id={row.court.id}
+                                data-slot-hour={hour}
+                                data-slot-state={
+                                  isPast
+                                    ? "past"
+                                    : isReserved
+                                      ? "reserved"
+                                      : isSelected
+                                        ? "selected"
+                                        : "open"
+                                }
+                                onClick={() =>
+                                  handleCellClick(row.court.id, hour)
+                                }
+                                onKeyDown={(e) =>
+                                  handleGridKeyDown(e, rowIdx, colIdx)
+                                }
+                                className={
+                                  isUnavailable
+                                    ? "min-h-[48px] px-2 rounded bg-light-surface-container text-light-outline text-[12px] font-label cursor-not-allowed flex items-center justify-center"
+                                    : isSelected
+                                      ? "min-h-[48px] px-2 rounded bg-light-primary border border-light-primary-container text-light-on-primary text-[12px] font-label font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-[transform,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1"
+                                      : "min-h-[48px] px-2 rounded bg-light-background border border-light-outline-variant hover:border-light-primary hover:bg-court-tint text-brand-navy text-[12px] font-label font-medium flex items-center justify-center active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1"
+                                }
+                              >
+                                {isPast ? (
+                                  <span>Closed</span>
+                                ) : isReserved ? (
+                                  <span>Booked</span>
+                                ) : isSelected ? (
+                                  <span className="slot-check-enter">
+                                    ✓ Picked
+                                  </span>
+                                ) : (
+                                  <span>Open</span>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-light-outline-variant text-[12px] font-body text-light-on-surface-variant">
+                <span>
+                  Off-peak (6:00 AM – 4:00 PM):{" "}
+                  <strong className="text-brand-navy">₱650/hr</strong> · Prime
+                  (4:00 PM – 10:00 PM):{" "}
+                  <strong className="text-light-primary">₱850/hr</strong>
+                </span>
+                <Link
+                  href="/contact#faq"
+                  className="font-label font-medium text-light-primary hover:underline"
+                >
+                  Beginner clinics &amp; paddle rentals →
+                </Link>
+              </div>
+            </div>
           </ScrollReveal>
         </div>
 
-        {/* RIGHT (4 cols, sticky): Your Booking Guest Ticket */}
+        {/* RIGHT (4 cols, sticky): Booking Summary */}
         <aside
           aria-label="Your Booking Summary"
           className="lg:col-span-4 lg:sticky lg:top-24"
         >
           <ScrollReveal delayMs={60}>
             <div className="rounded-xl bg-light-surface shadow-elevated-card p-5 flex flex-col gap-4">
-          <div className="w-full aspect-video rounded-media overflow-hidden bg-court-tint">
-            <SpaceAmbientVideo
-              src="/videos/volea-courts.mp4"
-              poster={selectedCourt.image}
-              ariaLabel={`Volea's Indoor ${selectedCourt.name} inside the modern pickleball hall`}
-              className="w-full h-full object-cover"
-            />
-          </div>
+              <div className="w-full aspect-video rounded-media overflow-hidden bg-court-tint">
+                <SpaceAmbientVideo
+                  src="/videos/volea-courts.mp4"
+                  poster={selectedCourt.image}
+                  ariaLabel={`Volea's Indoor ${selectedCourt.name} inside the modern pickleball hall`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-          <div className="flex items-center justify-between pt-1 pb-2.5 border-b border-brand-navy/[0.06]">
-            <h2 className="font-title font-semibold text-[18px] text-brand-navy">
-              Your Booking
-            </h2>
-            <span className="font-label text-[12px] text-light-on-surface-variant">
-              Guest Ticket
-            </span>
-          </div>
+              <div className="flex items-center justify-between pt-1 pb-2.5 border-b border-brand-navy/[0.06]">
+                <h2 className="font-title font-semibold text-[18px] text-brand-navy">
+                  Your Booking
+                </h2>
+                <span className="font-label text-[12px] text-light-on-surface-variant">
+                  Booking summary
+                </span>
+              </div>
 
-          <div className="flex flex-col gap-0.5">
-            <span className="font-title font-semibold text-[15px] text-brand-navy">
-              {selectedCourt.name} · {selectedCourt.subtitle}
-            </span>
-            <span className="font-body text-[13px] text-light-on-surface-variant tabular-nums">
-              {selectedHours.length > 0
-                ? `${selectedDate.label} · ${formatHourRange(selectedHours)}`
-                : `${selectedDate.label} · Pick at least 1 hour`}
-            </span>
-          </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="font-title font-semibold text-[15px] text-brand-navy">
+                  {selectedCourt.name} · Indoor
+                </span>
+                <span className="font-body text-[13px] text-light-on-surface-variant tabular-nums">
+                  {selectedHours.length > 0
+                    ? `${selectedDate.label} · ${formatHourRange(selectedHours)}`
+                    : `${selectedDate.label} · Pick at least 1 hour`}
+                </span>
+              </div>
 
-          <div className="flex items-center justify-between font-body text-[14px] text-light-on-surface-variant tabular-nums pt-2 border-t border-brand-navy/[0.06]">
-            <span>{rateSummaryLabel}</span>
-            <span className="font-title font-semibold text-[15px] text-brand-navy">
-              {formatPhp(pricing.total)}
-            </span>
-          </div>
+              {/* Equipment Rentals & Included Balls */}
+              <div className="rounded-md bg-light-background border border-light-outline-variant p-3.5 flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-col">
+                    <span className="font-label font-semibold text-[13px] text-brand-navy">
+                      Paddle Rental
+                    </span>
+                    <span className="font-body text-[12px] text-light-on-surface-variant tabular-nums">
+                      Carbon-face · {formatPhp(PADDLE_RENTAL_PHP)} / paddle
+                    </span>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      aria-label="Decrease paddle rentals"
+                      disabled={paddleCount <= 0}
+                      onClick={() => setPaddleCount((c) => Math.max(0, c - 1))}
+                      className="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[15px] hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center"
+                    >
+                      −
+                    </button>
+                    <span
+                      data-testid="paddle-count"
+                      className="w-6 text-center font-title font-semibold text-[14px] text-brand-navy tabular-nums"
+                    >
+                      {paddleCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Increase paddle rentals"
+                      disabled={paddleCount >= MAX_PADDLE_RENTALS}
+                      onClick={() =>
+                        setPaddleCount((c) => Math.min(MAX_PADDLE_RENTALS, c + 1))
+                      }
+                      className="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[15px] hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
 
-          <div className="border-t-2 border-dashed border-brand-navy/10" />
+                <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-brand-navy/[0.06]">
+                  <div className="flex flex-col">
+                    <span className="font-label font-semibold text-[13px] text-brand-navy">
+                      Indoor Balls (Franklin X-26)
+                    </span>
+                    <span className="font-body text-[12px] text-light-on-surface-variant">
+                      Provided at reception for every court
+                    </span>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-court-tint text-light-primary font-label font-semibold text-[11px] shrink-0">
+                    Included Free
+                  </span>
+                </div>
+              </div>
 
-          <div className="flex flex-col gap-2 tabular-nums">
-            <div className="flex items-center justify-between">
-              <span className="font-label font-medium text-[14px] text-light-primary">
-                Reservation deposit (40%)
-              </span>
-              <span className="font-title font-semibold text-[17px] text-light-primary">
-                {formatPhp(pricing.deposit)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="font-body text-[13px] text-light-on-surface-variant">
-                Balance upon arrival (60%)
-              </span>
-              <span className="font-title font-medium text-[14px] text-brand-navy">
-                {formatPhp(pricing.venueBalance)}
-              </span>
-            </div>
-          </div>
+              <div className="flex flex-col gap-1.5 font-body text-[14px] text-light-on-surface-variant tabular-nums pt-2 border-t border-brand-navy/[0.06]">
+                <div className="flex items-center justify-between">
+                  <span>{rateSummaryLabel}</span>
+                  <span className="font-title font-medium text-[14px] text-brand-navy">
+                    {formatPhp(courtSubtotal)}
+                  </span>
+                </div>
+                {paddleCount > 0 && (
+                  <div className="flex items-center justify-between">
+                    <span>
+                      Paddle rental ({paddleCount} × {formatPhp(PADDLE_RENTAL_PHP)})
+                    </span>
+                    <span className="font-title font-medium text-[14px] text-brand-navy">
+                      {formatPhp(paddleSubtotal)}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between pt-1">
+                  <span className="font-label font-semibold text-brand-navy">
+                    Total
+                  </span>
+                  <span className="font-title font-semibold text-[15px] text-brand-navy">
+                    {formatPhp(pricing.total)}
+                  </span>
+                </div>
+              </div>
 
-          <div className="flex flex-col gap-2.5 pt-1">
-            <button
-              type="button"
-              disabled={!selectionCheck.valid}
-              onClick={() => {
-                setDrawerLoaded(true);
-                setDrawerOpen(true);
-              }}
-              className="w-full inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
-            >
-              <span>
-                {selectionCheck.valid
-                  ? `Proceed to Reservation (${formatPhp(pricing.deposit)}) →`
-                  : "Select at least 1 hour"}
-              </span>
-            </button>
-            <span className="text-center font-body text-[12px] text-light-on-surface-variant">
-              GCash &amp; Maya QR accepted · Instant guest booking
-            </span>
-          </div>
+              <div className="border-t-2 border-dashed border-brand-navy/10" />
+
+              <div className="flex flex-col gap-2 tabular-nums">
+                <div className="flex items-center justify-between">
+                  <span className="font-label font-medium text-[14px] text-light-primary">
+                    Reservation deposit (40%)
+                  </span>
+                  <span className="font-title font-semibold text-[17px] text-light-primary">
+                    {formatPhp(pricing.deposit)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-body text-[13px] text-light-on-surface-variant">
+                    Balance upon arrival (60%)
+                  </span>
+                  <span className="font-title font-medium text-[14px] text-brand-navy">
+                    {formatPhp(pricing.venueBalance)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={!selectionCheck.valid}
+                  onClick={() => {
+                    setDrawerLoaded(true);
+                    setDrawerOpen(true);
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+                >
+                  <span>
+                    {selectionCheck.valid
+                      ? `Reserve Court (${formatPhp(pricing.deposit)} deposit) →`
+                      : "Select at least 1 hour"}
+                  </span>
+                </button>
+                <span className="text-center font-body text-[12px] text-light-on-surface-variant">
+                  Concept demo · 10-min slot hold during checkout
+                </span>
+              </div>
             </div>
           </ScrollReveal>
         </aside>
       </section>
 
+      {/* Sticky Mobile Bottom Bar */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface/95 backdrop-blur-md border-t border-light-outline-variant px-4 py-3 shadow-elevated-card">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          <div className="flex flex-col tabular-nums min-w-0">
+            <span className="font-label text-[11px] text-light-on-surface-variant truncate">
+              {selectedHours.length > 0
+                ? `${selectedCourt.name} · ${formatHourRange(selectedHours)}`
+                : "Select open slot(s)"}
+            </span>
+            <span className="font-title font-semibold text-[16px] text-brand-navy">
+              {selectedHours.length > 0
+                ? `${formatPhp(pricing.total)} (${formatPhp(pricing.deposit)} deposit)`
+                : "₱0"}
+            </span>
+          </div>
+          <button
+            type="button"
+            disabled={!selectionCheck.valid}
+            onClick={() => {
+              setDrawerLoaded(true);
+              setDrawerOpen(true);
+            }}
+            className="min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed shrink-0 whitespace-nowrap"
+          >
+            Reserve →
+          </button>
+        </div>
+      </div>
+
       {drawerLoaded ? (
         <CheckoutDrawer
           open={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
+          onClose={() => {
+            setDrawerOpen(false);
+            setStorageVersion((v) => v + 1);
+          }}
           selection={checkoutSelection}
         />
       ) : null}

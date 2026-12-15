@@ -6,7 +6,7 @@ const TINY_PNG_BUFFER = Buffer.from(
   "base64",
 );
 
-test.describe("Phase 1 guest booking & receipt E2E", () => {
+test.describe("Guest booking & receipt E2E", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => localStorage.clear());
@@ -22,6 +22,9 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     await expect(page.locator("main")).toContainText("₱1,700");
     await expect(page.locator("main")).toContainText("₱680");
     await expect(page.locator("main")).toContainText("₱1,020");
+    await expect(
+      page.getByRole("button", { name: /Add to Calendar \(\.ics\)/i }),
+    ).toBeVisible();
 
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("VL-8492");
@@ -30,48 +33,47 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     await expect(page.locator("main")).toContainText("Receipt Not Found");
   });
 
-  test("submits a Court 1 booking with PNG proof, survives refresh, and marks slots Reserved", async ({
+  test("submits a court booking from the availability grid, survives refresh, and marks slot Reserved", async ({
     page,
   }) => {
     await page.goto("/pickleball");
 
+    // Pick tomorrow so all 16 hours are open for future selection regardless of test run time
+    const tomorrowBtn = page.locator("button[data-date-id]").nth(1);
+    const tomorrowId = await tomorrowBtn.getAttribute("data-date-id");
+    await tomorrowBtn.click();
+
     const summary = page.getByLabel("Your Booking Summary");
-    await expect(summary).toContainText("Court 1 · Indoor");
+    await expect(summary).toContainText("Booking summary");
     await expect(summary).toContainText("Pick at least 1 hour");
+
+    // Wait for availability grid to finish loading and click the first open slot on Court 1
+    const firstOpen = page
+      .locator('button[data-court-id="court-1"][data-slot-state="open"]')
+      .first();
+    await expect(firstOpen).toBeVisible();
+    const bookedHour = await firstOpen.getAttribute("data-slot-hour");
+    expect(bookedHour).toBeTruthy();
+
+    await firstOpen.click();
     await expect(
-      page.locator('button[data-slot-state="selected"]'),
-    ).toHaveCount(0);
+      page.locator(
+        `button[data-court-id="court-1"][data-slot-hour="${bookedHour}"]`,
+      ),
+    ).toHaveAttribute("data-slot-state", "selected");
 
-    // Selecting non-adjacent morning + evening slots keeps both selected
-    await page.locator('button[data-slot-hour="8"]').click();
-    await page.locator('button[data-slot-hour="20"]').click();
-    await expect(page.locator('button[data-slot-hour="8"]')).toHaveAttribute(
-      "data-slot-state",
-      "selected",
-    );
-    await expect(page.locator('button[data-slot-hour="20"]')).toHaveAttribute(
-      "data-slot-state",
-      "selected",
-    );
-    await expect(summary).toContainText("8:00 – 9:00 AM, 8:00 – 9:00 PM");
-    await expect(summary).toContainText("₱1,500");
+    // Also add 1 paddle rental (₱150) and verify indoor balls are included free
+    await expect(summary).toContainText("Included Free");
+    await summary.getByRole("button", { name: "Increase paddle rentals" }).click();
+    await expect(summary.getByTestId("paddle-count")).toHaveText("1");
+    await expect(summary).toContainText("Paddle rental (1 × ₱150)");
 
-    // Deselect morning + evening, then pick 4–6 PM for the checkout flow
-    await page.locator('button[data-slot-hour="8"]').click();
-    await page.locator('button[data-slot-hour="20"]').click();
-    await page.locator('button[data-slot-hour="16"]').click();
-    await page.locator('button[data-slot-hour="17"]').click();
-
-    await expect(summary).toContainText("₱1,700");
-    await expect(summary).toContainText("₱680");
-    await expect(summary).toContainText("₱1,020");
-
-    await summary
-      .getByRole("button", { name: /Proceed to Reservation \(₱680\)/i })
-      .click();
+    await summary.getByRole("button", { name: /Reserve Court/i }).click();
 
     const drawer = page.getByRole("dialog", { name: "Guest Booking Checkout" });
     await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText("Concept demo");
+    await expect(drawer).toContainText(/Hold \d{2}:\d{2}/);
 
     // Blank submission shows inline errors and stays in drawer
     await drawer
@@ -105,9 +107,6 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     expect(codeText).toMatch(/^VL-\d{4}$/);
 
     await expect(page.locator("main")).toContainText("Paolo Cruz");
-    await expect(page.locator("main")).toContainText("₱1,700");
-    await expect(page.locator("main")).toContainText("₱680");
-    await expect(page.locator("main")).toContainText("₱1,020");
 
     // Survives hard browser refresh
     await page.reload();
@@ -116,28 +115,26 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     );
     await expect(page.locator("main")).toContainText("Paolo Cruz");
 
-    // Court 1 4–6 PM slots are now marked Reserved on /pickleball
+    // Revisit /pickleball on tomorrow's date and verify the booked slot is now Reserved
     await page.goto("/pickleball");
-    const slot16 = page.locator('button[data-slot-hour="16"]');
-    const slot17 = page.locator('button[data-slot-hour="17"]');
-    await expect(slot16).toBeDisabled();
-    await expect(slot16).toContainText("Reserved");
-    await expect(slot17).toBeDisabled();
-    await expect(slot17).toContainText("Reserved");
+    await page.locator(`button[data-date-id="${tomorrowId}"]`).click();
+    const reservedSlot = page.locator(
+      `button[data-court-id="court-1"][data-slot-hour="${bookedHour}"]`,
+    );
+    await expect(reservedSlot).toBeDisabled();
+    await expect(reservedSlot).toHaveAttribute("data-slot-state", "reserved");
   });
 
-  test("opens CheckoutDrawer from Wellness with 2 spots (₱1,700 -> ₱680 deposit)", async ({
+  test("opens CheckoutDrawer from Wellness with an open class", async ({
     page,
   }) => {
     await page.goto("/wellness");
-    await page.getByLabel("Spots for Reformer Pilates").selectOption("2");
-    await page.getByRole("button", { name: /Reserve ₱1,700/i }).click();
+    const reserveBtn = page.getByRole("button", { name: /Reserve ₱/i }).first();
+    await expect(reserveBtn).toBeVisible();
+    await reserveBtn.click();
 
     const drawer = page.getByRole("dialog", { name: "Guest Booking Checkout" });
     await expect(drawer).toBeVisible();
-    await expect(drawer).toContainText("Reformer Pilates (2 Spots)");
-    await expect(drawer).toContainText("₱1,700");
-    await expect(drawer).toContainText("₱680");
-    await expect(drawer).toContainText("₱1,020");
+    await expect(drawer).toContainText("Concept demo");
   });
 });

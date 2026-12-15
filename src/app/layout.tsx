@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { CLUB_CONTACT } from "@/data/sample-data";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -19,16 +20,53 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://voleaph.vercel.app"),
   title: {
     default: "Volea | Indoor Pickleball, Wellness & Cafe",
     template: "%s | Volea",
   },
   description:
-    "Volea Sports & Wellness Club in Tanay, Rizal, featuring four indoor pickleball courts, a Reformer Pilates studio, and a courtside cafe.",
+    "Portfolio concept for Volea Sports & Wellness Club in Tanay, Rizal — four indoor pickleball courts, a Reformer Pilates studio, and a courtside cafe.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+  openGraph: {
+    title: "Volea | Indoor Pickleball, Wellness & Cafe (Concept Demo)",
+    description:
+      "Interactive booking concept for an indoor pickleball hall, Reformer Pilates studio, and courtside cafe.",
+    type: "website",
+    images: [
+      {
+        url: "/images/volea_indoor_pickleball_courts.webp",
+        width: 1200,
+        height: 750,
+        alt: "Volea Indoor Pickleball Courts",
+      },
+    ],
+  },
   icons: {
     icon: [{ url: "/images/volea-favicon.png", type: "image/png" }],
     apple: "/images/volea-favicon.png",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  name: "Volea Sports & Wellness Club (Concept Demo)",
+  description:
+    "Portfolio concept project — no real bookings or payments. Four indoor pickleball courts, Reformer Pilates studio, and courtside cafe.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "18 Clubhouse Drive, Barangay Plaza Aldea",
+    addressLocality: "Tanay",
+    addressRegion: "Rizal",
+    postalCode: "1980",
+    addressCountry: "PH",
+  },
+  openingHours: "Mo-Su 06:00-22:00",
+  email: CLUB_CONTACT.email,
 };
 
 export default function RootLayout({
@@ -42,9 +80,9 @@ export default function RootLayout({
       className={`${bricolageGrotesque.variable} ${dmSans.variable}`}
     >
       <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,400,0&icon_names=auto_awesome,chat_bubble_outline,close,lock,open_in_full,pause,play_arrow,replay,schedule,upload_file,volume_off,volume_up&display=swap"
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="bg-light-background text-light-on-surface font-body min-h-screen flex flex-col antialiased">
