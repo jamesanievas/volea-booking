@@ -1,0 +1,324 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 1000px;
+      overflow: hidden;
+      background: #1c1917;
+      font-family: "DM Sans", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .beat {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 1000px;
+      overflow: hidden;
+    }
+    .title-card {
+      background: var(--darkGroundColor, #1c1917);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 120px 180px;
+    }
+    .eyebrow {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fdba74;
+    }
+    .accent-rule {
+      width: 96px;
+      height: 3px;
+      border-radius: 9999px;
+      background: var(--accentColor, #c2410c);
+      transform-origin: center center;
+    }
+    .word-mask {
+      overflow: hidden;
+      display: inline-flex;
+      align-items: baseline;
+      padding: 6px 12px;
+    }
+    .hero-word {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 196px;
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #f7f5f0;
+      display: inline-block;
+    }
+    .hero-word-recover {
+      font-size: 180px;
+    }
+    .accent-dot {
+      color: var(--accentColor, #c2410c);
+      display: inline-block;
+      transform-origin: bottom center;
+    }
+    .photo-cam {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+    }
+    #b1-detail-cam {
+      transform-origin: 50% 88%;
+    }
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dip-veil {
+      position: absolute;
+      inset: 0;
+      background: #1c1917;
+      pointer-events: none;
+    }
+    .end-card {
+      background: var(--groundColor, #f7f5f0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 120px 180px;
+    }
+    .brand-mask {
+      overflow: hidden;
+      padding: 4px 8px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .brand-logo {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+    .brand-name {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: #1c1917;
+    }
+    .tagline-row {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 18px;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1c1917;
+    }
+    .tag-word {
+      display: inline-block;
+    }
+    .brand-meta {
+      font-size: 24px;
+      font-weight: 500;
+      color: #57534e;
+      letter-spacing: 0.02em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="reel" data-width="1600" data-height="1000">
+    <div id="hero-clip" class="clip stage" data-start="0" data-duration="18" data-layout-allow-overlap>
+      <!-- ACT 1: PLAY. -->
+      <div id="b1-title" class="beat title-card" style="z-index: 1">
+        <span id="b1-eye" class="eyebrow">01 · INDOOR COURTS</span>
+        <div id="b1-rule" class="accent-rule"></div>
+        <div class="word-mask">
+          <span id="b1-word" class="hero-word">PLAY</span><span id="b1-dot" class="hero-word accent-dot">.</span>
+        </div>
+      </div>
+      <div id="b1-wide" class="beat" style="z-index: 2" data-layout-allow-overflow>
+        <div id="b1-wide-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/courts-wide.webp" alt="Volea indoor pickleball hall" />
+        </div>
+      </div>
+      <div id="b1-detail" class="beat" style="z-index: 3" data-layout-allow-overflow>
+        <div id="b1-detail-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/courts-detail.jpg" alt="Pickleball paddle and ball on baseline" />
+        </div>
+      </div>
+
+      <!-- ACT 2: RECOVER. -->
+      <div id="b2-title" class="beat title-card" style="z-index: 4">
+        <span id="b2-eye" class="eyebrow">02 · WELLNESS STUDIO</span>
+        <div id="b2-rule" class="accent-rule"></div>
+        <div class="word-mask">
+          <span id="b2-word" class="hero-word hero-word-recover">RECOVER</span><span id="b2-dot" class="hero-word hero-word-recover accent-dot">.</span>
+        </div>
+      </div>
+      <div id="b2-wide" class="beat" style="z-index: 5" data-layout-allow-overflow>
+        <div id="b2-wide-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/wellness-wide.webp" alt="Volea sunlit wellness studio" />
+        </div>
+      </div>
+      <div id="b2-detail" class="beat" style="z-index: 6" data-layout-allow-overflow>
+        <div id="b2-detail-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/wellness-detail.jpg" alt="Oak reformer and linen curtains" />
+        </div>
+      </div>
+
+      <!-- ACT 3: REFILL. -->
+      <div id="b3-title" class="beat title-card" style="z-index: 7">
+        <span id="b3-eye" class="eyebrow">03 · CLUB CAFE</span>
+        <div id="b3-rule" class="accent-rule"></div>
+        <div class="word-mask">
+          <span id="b3-word" class="hero-word">REFILL</span><span id="b3-dot" class="hero-word accent-dot">.</span>
+        </div>
+      </div>
+      <div id="b3-wide" class="beat" style="z-index: 8" data-layout-allow-overflow>
+        <div id="b3-wide-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/cafe-wide.webp" alt="Volea club cafe counter" />
+        </div>
+      </div>
+      <div id="b3-detail" class="beat" style="z-index: 9" data-layout-allow-overflow>
+        <div id="b3-detail-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/cafe-espresso.jpg" alt="Espresso extraction on La Marzocco" />
+        </div>
+      </div>
+
+      <div id="dip-veil" class="dip-veil" style="z-index: 10"></div>
+
+      <!-- END CARD -->
+      <div id="b4-end" class="beat end-card" style="z-index: 11">
+        <div class="brand-mask">
+          <div id="end-row" class="brand-row">
+            <img class="brand-logo" src="assets/images/volea-logo.png" alt="Volea logo" />
+            <span class="brand-name">Volea</span>
+          </div>
+        </div>
+        <div id="end-rule" class="accent-rule"></div>
+        <div class="tagline-row">
+          <span id="tw-1" class="tag-word">Play<span class="accent-dot">.</span></span>
+          <span id="tw-2" class="tag-word">Recover<span class="accent-dot">.</span></span>
+          <span id="tw-3" class="tag-word">Refill<span class="accent-dot">.</span></span>
+        </div>
+        <span id="end-meta" class="brand-meta">Tanay, Rizal · Open Daily 6:00 AM – 10:00 PM</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial states
+    gsap.set("#b1-eye, #b2-eye, #b3-eye", { autoAlpha: 0, y: 12 });
+    gsap.set("#b1-rule, #b2-rule, #b3-rule, #end-rule", { scaleX: 0 });
+    gsap.set("#b1-word, #b2-word, #b3-word", { yPercent: 105 });
+    gsap.set("#b1-dot, #b2-dot, #b3-dot", { scale: 0, autoAlpha: 0 });
+
+    gsap.set("#b1-wide, #b2-wide, #b3-wide", { clipPath: "inset(100% 0% 0% 0%)" });
+    gsap.set("#b1-wide-cam, #b2-wide-cam, #b3-wide-cam", { scale: 1.03 });
+    gsap.set("#b1-detail, #b2-detail, #b3-detail", { autoAlpha: 0 });
+    gsap.set("#b1-detail-cam", { scale: 1.66 });
+    gsap.set("#b2-detail-cam, #b3-detail-cam", { scale: 1.025 });
+
+    gsap.set("#b2-title, #b3-title", { clipPath: "inset(0% 0% 100% 0%)" });
+    gsap.set("#dip-veil", { autoAlpha: 0 });
+
+    gsap.set("#b4-end", { clipPath: "inset(0% 0% 100% 0%)" });
+    gsap.set("#end-row", { yPercent: 100 });
+    gsap.set("#tw-1, #tw-2, #tw-3", { autoAlpha: 0, y: 12 });
+    gsap.set("#end-meta", { autoAlpha: 0, y: 10 });
+
+    // ACT 1 (0.0 -> 5.2): PLAY.
+    tl.to("#b1-eye", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.06);
+    tl.to("#b1-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 0.12);
+    tl.to("#b1-word", { yPercent: 0, duration: 0.45, ease: "expo.out" }, 0.14);
+    tl.to("#b1-dot", { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(1.7)" }, 0.38);
+
+    tl.to("#b1-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, 1.35);
+    tl.to("#b1-wide-cam", { scale: 1.0, duration: 0.62, ease: "expo.out" }, 1.35);
+
+    tl.to("#dip-veil", { autoAlpha: 0.4, duration: 0.12, ease: "power2.in" }, 3.28);
+    tl.set("#b1-detail", { autoAlpha: 1 }, 3.4);
+    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 3.4);
+    tl.to("#b1-detail-cam", { scale: 1.58, duration: 0.52, ease: "expo.out" }, 3.4);
+
+    // ACT 2 (5.2 -> 10.4): RECOVER.
+    tl.to("#b2-title", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "expo.out" }, 5.15);
+    tl.to("#b2-eye", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 5.38);
+    tl.to("#b2-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 5.44);
+    tl.to("#b2-word", { yPercent: 0, duration: 0.45, ease: "expo.out" }, 5.46);
+    tl.to("#b2-dot", { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(1.7)" }, 5.7);
+
+    tl.to("#b2-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, 6.6);
+    tl.to("#b2-wide-cam", { scale: 1.0, duration: 0.62, ease: "expo.out" }, 6.6);
+
+    tl.to("#dip-veil", { autoAlpha: 0.4, duration: 0.12, ease: "power2.in" }, 8.48);
+    tl.set("#b2-detail", { autoAlpha: 1 }, 8.6);
+    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 8.6);
+    tl.to("#b2-detail-cam", { scale: 1.0, duration: 0.52, ease: "expo.out" }, 8.6);
+
+    // ACT 3 (10.4 -> 15.2): REFILL.
+    tl.to("#b3-title", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "expo.out" }, 10.3);
+    tl.to("#b3-eye", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 10.52);
+    tl.to("#b3-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 10.58);
+    tl.to("#b3-word", { yPercent: 0, duration: 0.45, ease: "expo.out" }, 10.6);
+    tl.to("#b3-dot", { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(1.7)" }, 10.84);
+
+    tl.to("#b3-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, 11.75);
+    tl.to("#b3-wide-cam", { scale: 1.0, duration: 0.62, ease: "expo.out" }, 11.75);
+
+    tl.to("#dip-veil", { autoAlpha: 0.4, duration: 0.12, ease: "power2.in" }, 13.48);
+    tl.set("#b3-detail", { autoAlpha: 1 }, 13.6);
+    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 13.6);
+    tl.to("#b3-detail-cam", { scale: 1.0, duration: 0.52, ease: "expo.out" }, 13.6);
+
+    // END CARD (15.1 -> 18.0)
+    tl.to("#b4-end", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.52, ease: "expo.out" }, 15.1);
+    tl.to("#end-row", { yPercent: 0, duration: 0.42, ease: "expo.out" }, 15.32);
+    tl.to("#end-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 15.48);
+    tl.to("#tw-1", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 15.6);
+    tl.to("#tw-2", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 15.78);
+    tl.to("#tw-3", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 15.96);
+    tl.to("#end-meta", { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 16.16);
+
+    window.__timelines["reel"] = tl;
+    tl.seek(0);
+  </script>
+</template>

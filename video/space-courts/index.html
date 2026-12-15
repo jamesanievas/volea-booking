@@ -1,0 +1,60 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"groundColor","type":"color","label":"Alabaster Ground","default":"#F7F5F0"},
+    {"id":"darkGroundColor","type":"color","label":"Espresso Ground","default":"#1C1917"},
+    {"id":"accentColor","type":"color","label":"Terracotta Accent","default":"#C2410C"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1600, height=1000" />
+    <title>Volea — Indoor Pickleball Courts Spot</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      #root {
+        position: relative;
+        width: 1600px;
+        height: 1000px;
+        overflow: hidden;
+        background: #1c1917;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="9"
+      data-width="1600"
+      data-height="1000"
+    >
+      <div
+        id="reel"
+        data-composition-id="reel"
+        data-composition-src="compositions/reel.html"
+        data-start="0"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1600"
+        data-height="1000"
+        style="z-index: 1"
+      ></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

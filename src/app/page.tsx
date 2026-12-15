@@ -3,6 +3,11 @@ import Link from "next/link";
 import { HeroPhotoReel } from "@/components/HeroPhotoReel";
 import { HeroShowcaseVideo } from "@/components/HeroShowcaseVideo";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import {
+  CafeSpotIllustration,
+  CourtsSpotIllustration,
+  WellnessSpotIllustration,
+} from "@/components/SpaceCardIllustrations";
 import { CLUB_CONTACT } from "@/data/sample-data";
 
 export const metadata: Metadata = {
@@ -136,13 +141,7 @@ export default function HomePage() {
           <ScrollReveal delayMs={0} className="h-full">
             <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
               <div className="flex flex-col">
-                <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
-                  <img
-                    src="/images/volea_indoor_pickleball_courts.jpeg"
-                    alt="Volea's indoor 4-court pickleball hall with terracotta-and-slate hardcourts"
-                    className="w-full h-full object-cover card-media-zoom"
-                  />
-                </div>
+                <CourtsSpotIllustration />
                 <div className="px-6 pt-5 flex flex-col gap-2">
                   <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
                     Pickleball Courts
@@ -171,13 +170,7 @@ export default function HomePage() {
           <ScrollReveal delayMs={60} className="h-full">
             <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
               <div className="flex flex-col">
-                <div className="w-full aspect-[16/10] overflow-hidden bg-pool-tint">
-                  <img
-                    src="/images/volea_wellness_studio.jpeg"
-                    alt="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors and linen curtains"
-                    className="w-full h-full object-cover card-media-zoom"
-                  />
-                </div>
+                <WellnessSpotIllustration />
                 <div className="px-6 pt-5 flex flex-col gap-2">
                   <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
                     Wellness Studio
@@ -207,13 +200,7 @@ export default function HomePage() {
           <ScrollReveal delayMs={120} className="h-full">
             <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
               <div className="flex flex-col">
-                <div className="w-full aspect-[16/10] overflow-hidden bg-court-tint">
-                  <img
-                    src="/images/volea_club_cafe.jpeg"
-                    alt="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and oak shelving"
-                    className="w-full h-full object-cover card-media-zoom"
-                  />
-                </div>
+                <CafeSpotIllustration />
                 <div className="px-6 pt-5 flex flex-col gap-2">
                   <h3 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
                     Club Cafe

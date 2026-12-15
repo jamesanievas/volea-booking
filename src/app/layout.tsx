@@ -44,7 +44,7 @@ export default function RootLayout({
       <head>
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,400,0&icon_names=auto_awesome,chat_bubble_outline,close,lock,open_in_full,pause,play_arrow,replay,schedule,upload_file,volume_off,volume_up&display=swap"
         />
       </head>
       <body className="bg-light-background text-light-on-surface font-body min-h-screen flex flex-col antialiased">

@@ -1,11 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import {
-  CheckoutDrawer,
-  type CheckoutSelection,
-} from "@/components/CheckoutDrawer";
+import type { CheckoutSelection } from "@/components/CheckoutDrawer";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SpaceAmbientVideo } from "@/components/SpaceAmbientVideo";
+
+const CheckoutDrawer = dynamic(
+  () => import("@/components/CheckoutDrawer").then((m) => m.CheckoutDrawer),
+  { ssr: false },
+);
 import {
   calculateClassTotal,
   calculateCoachTotal,
@@ -172,9 +176,11 @@ export function WellnessBooking() {
           style={{ animationDelay: "60ms" }}
         >
           <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-pool-tint">
-            <img
-              src="/images/volea_wellness_studio.jpeg"
-              alt="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors, linen curtains, and reformer machines"
+            <SpaceAmbientVideo
+              src="/videos/volea-wellness.mp4"
+              poster="/images/volea_wellness_studio.webp"
+              ariaLabel="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors, linen curtains, and reformer machines"
+              priority
               className="w-full h-full object-cover"
             />
           </div>
@@ -419,11 +425,13 @@ export function WellnessBooking() {
         </div>
       </section>
 
-      <CheckoutDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        selection={checkoutSelection}
-      />
+      {drawerOpen || checkoutSelection ? (
+        <CheckoutDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          selection={checkoutSelection}
+        />
+      ) : null}
     </div>
   );
 }

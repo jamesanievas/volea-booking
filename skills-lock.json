@@ -7,13 +7,6 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
-    "animate-expo": {
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "computedHash": "f221c9cfe03d9255ac3e2383bfb8b1481036142fe2fe9567403eb071d21092bb",
-      "skillPath": "skills/animate-expo/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
     "animation-performance": {
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "computedHash": "1ff92f577fc2b7781ed622fd4eb5e514c252cf5cb95c3661743cd127ee01290a",
@@ -39,13 +32,6 @@
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "computedHash": "e7a92fe034a4151a27fbe2fad8813ffd18a9c98d6db8689930a1fdb3a7d536f5",
       "skillPath": "skills/ask-emil/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "ask-sonner": {
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "computedHash": "9e82788679f5f71c9e0686b66200565c3f4e47037a06b9d1e94567ed42361bbc",
-      "skillPath": "skills/ask-sonner/SKILL.md",
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
@@ -82,6 +68,13 @@
       "computedHash": "f17aa90d244bed37d09a608f9b8f58cd7a8dd6b9ff1a06fe2217f6f242c624f7",
       "skillPath": "skills/gestures/SKILL.md",
       "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "hyperframes": {
+      "commit": "3b13ee8c26e23c803dec9952694b0cca7886d187",
+      "computedHash": "e90be79d6626621139c1fc428299c93ef2c0a5165f73b9f506b9162c75363ee0",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
     "improve-animations": {
@@ -130,13 +123,6 @@
       "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
       "computedHash": "8215466a2b0eda64c03974209488d6e084623e7e867d59180f63cc4f0f794338",
       "skillPath": "skills/review-animations/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "write-swift": {
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "computedHash": "8e4baab8638930f60e44545f9cc2ec61b0ee18b1b9b18aafe29ebc0bdd6972b8",
-      "skillPath": "skills/write-swift/SKILL.md",
       "source": "emilkowalski/skills",
       "sourceType": "github"
     }

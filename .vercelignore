@@ -1,0 +1,7 @@
+# Non-runtime authoring, mockup, and test files excluded from Vercel deployments
+video/
+design-mock/
+tests/
+docs/
+.agents/
+.claude/

@@ -107,25 +107,25 @@ export const COURTS: CourtInfo[] = [
     id: "court-1",
     name: "Court 1",
     subtitle: "Indoor",
-    image: "/images/volea_indoor_pickleball_courts.jpeg",
+    image: "/images/volea_indoor_pickleball_courts.webp",
   },
   {
     id: "court-2",
     name: "Court 2",
     subtitle: "Indoor",
-    image: "/images/volea_indoor_pickleball_courts.jpeg",
+    image: "/images/volea_indoor_pickleball_courts.webp",
   },
   {
     id: "court-3",
     name: "Court 3",
     subtitle: "Indoor",
-    image: "/images/volea_indoor_pickleball_courts.jpeg",
+    image: "/images/volea_indoor_pickleball_courts.webp",
   },
   {
     id: "court-4",
     name: "Court 4",
     subtitle: "Indoor",
-    image: "/images/volea_indoor_pickleball_courts.jpeg",
+    image: "/images/volea_indoor_pickleball_courts.webp",
   },
 ];
 
@@ -234,7 +234,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     name: "Ceremonial Iced Matcha",
     pricePhp: 220,
     description: "First-harvest Uji ceremonial matcha layered over chilled oat milk.",
-    image: "/images/volea_ceremonial_iced_matcha.jpeg",
+    image: "/images/volea_ceremonial_iced_matcha.webp",
     alt: "Ceremonial Iced Matcha in a tall clear glass with creamy oat-milk swirl on pale travertine stone",
     bgTone: "tint",
   },
@@ -243,7 +243,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     name: "Calamansi Cold Brew Tonic",
     pricePhp: 210,
     description: "18-hour single-origin cold brew finished with bright Philippine calamansi.",
-    image: "/images/volea_calamansi_cold_brew_tonic.jpeg",
+    image: "/images/volea_calamansi_cold_brew_tonic.webp",
     alt: "Calamansi Cold Brew Tonic in a clear glass with fresh citrus wheel garnish on pale travertine stone",
     bgTone: "sand",
   },
@@ -252,7 +252,7 @@ export const CAFE_SIGNATURES: CafeSignature[] = [
     name: "Miso Salmon Rice Bowl",
     pricePhp: 380,
     description: "Miso-glazed seared salmon with edamame, avocado, and a soft-boiled egg.",
-    image: "/images/volea_miso_salmon_rice_bowl.jpeg",
+    image: "/images/volea_miso_salmon_rice_bowl.webp",
     alt: "Miso Salmon Rice Bowl in a ceramic bowl with edamame, avocado, and soft-boiled egg",
     bgTone: "tint",
   },
@@ -371,17 +371,33 @@ export function formatHour12(hour: number, includePeriod = true): string {
   return includePeriod ? `${normalized}:00 ${period}` : `${normalized}:00`;
 }
 
+function formatConsecutiveRange(start: number, endExclusive: number): string {
+  const startPeriod = start >= 12 ? "PM" : "AM";
+  const endPeriod = endExclusive >= 12 ? "PM" : "AM";
+  if (startPeriod === endPeriod) {
+    return `${formatHour12(start, false)} – ${formatHour12(endExclusive, true)}`;
+  }
+  return `${formatHour12(start, true)} – ${formatHour12(endExclusive, true)}`;
+}
+
 export function formatHourRange(hours: number[]): string {
   if (hours.length === 0) return "";
   const sorted = [...hours].sort((a, b) => a - b);
-  const start = sorted[0];
-  const end = sorted[sorted.length - 1] + 1;
-  const startPeriod = start >= 12 ? "PM" : "AM";
-  const endPeriod = end >= 12 ? "PM" : "AM";
-  if (startPeriod === endPeriod) {
-    return `${formatHour12(start, false)} – ${formatHour12(end, true)}`;
+  const ranges: string[] = [];
+  let start = sorted[0];
+  let prev = sorted[0];
+
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i] === prev + 1) {
+      prev = sorted[i];
+    } else {
+      ranges.push(formatConsecutiveRange(start, prev + 1));
+      start = sorted[i];
+      prev = sorted[i];
+    }
   }
-  return `${formatHour12(start, true)} – ${formatHour12(end, true)}`;
+  ranges.push(formatConsecutiveRange(start, prev + 1));
+  return ranges.join(", ");
 }
 
 export function formatSlotLabel(hour: number, showEveningPeriod = false): string {
@@ -418,27 +434,10 @@ export function toggleCourtSlot(
   if (reservedHours.includes(clickedHour)) {
     return currentHours;
   }
-
-  const sorted = [...currentHours].sort((a, b) => a - b);
-
-  if (sorted.length === 0) {
-    return [clickedHour];
+  if (currentHours.includes(clickedHour)) {
+    return currentHours.filter((h) => h !== clickedHour).sort((a, b) => a - b);
   }
-
-  if (sorted.includes(clickedHour)) {
-    if (sorted.length === 1) return [];
-    if (clickedHour === sorted[0]) return sorted.slice(1);
-    if (clickedHour === sorted[sorted.length - 1]) return sorted.slice(0, -1);
-    return [clickedHour];
-  }
-
-  const min = sorted[0];
-  const max = sorted[sorted.length - 1];
-  if (clickedHour === min - 1 || clickedHour === max + 1) {
-    return [...sorted, clickedHour].sort((a, b) => a - b);
-  }
-
-  return [clickedHour];
+  return [...currentHours, clickedHour].sort((a, b) => a - b);
 }
 
 export function validateCourtSelection(
@@ -448,14 +447,8 @@ export function validateCourtSelection(
   if (hours.length < 1) {
     return { valid: false, error: "Select at least 1 hour to continue." };
   }
-  const sorted = [...hours].sort((a, b) => a - b);
-  for (let i = 0; i < sorted.length; i++) {
-    if (reservedHours.includes(sorted[i])) {
-      return { valid: false, error: "Selected range includes a reserved slot." };
-    }
-    if (i > 0 && sorted[i] !== sorted[i - 1] + 1) {
-      return { valid: false, error: "Selected hours must be consecutive." };
-    }
+  if (hours.some((h) => reservedHours.includes(h))) {
+    return { valid: false, error: "Selected range includes a reserved slot." };
   }
   return { valid: true };
 }

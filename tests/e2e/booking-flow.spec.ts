@@ -37,6 +37,31 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
 
     const summary = page.getByLabel("Your Booking Summary");
     await expect(summary).toContainText("Court 1 · Indoor");
+    await expect(summary).toContainText("Pick at least 1 hour");
+    await expect(
+      page.locator('button[data-slot-state="selected"]'),
+    ).toHaveCount(0);
+
+    // Selecting non-adjacent morning + evening slots keeps both selected
+    await page.locator('button[data-slot-hour="8"]').click();
+    await page.locator('button[data-slot-hour="20"]').click();
+    await expect(page.locator('button[data-slot-hour="8"]')).toHaveAttribute(
+      "data-slot-state",
+      "selected",
+    );
+    await expect(page.locator('button[data-slot-hour="20"]')).toHaveAttribute(
+      "data-slot-state",
+      "selected",
+    );
+    await expect(summary).toContainText("8:00 – 9:00 AM, 8:00 – 9:00 PM");
+    await expect(summary).toContainText("₱1,500");
+
+    // Deselect morning + evening, then pick 4–6 PM for the checkout flow
+    await page.locator('button[data-slot-hour="8"]').click();
+    await page.locator('button[data-slot-hour="20"]').click();
+    await page.locator('button[data-slot-hour="16"]').click();
+    await page.locator('button[data-slot-hour="17"]').click();
+
     await expect(summary).toContainText("₱1,700");
     await expect(summary).toContainText("₱680");
     await expect(summary).toContainText("₱1,020");

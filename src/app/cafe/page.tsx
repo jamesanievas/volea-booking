@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SpaceAmbientVideo } from "@/components/SpaceAmbientVideo";
 import {
   CAFE_MENU_SECTIONS,
   CAFE_SIGNATURES,
@@ -38,9 +39,11 @@ export default function CafePage() {
           style={{ animationDelay: "60ms" }}
         >
           <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
-            <img
-              src="/images/volea_club_cafe.jpeg"
-              alt="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and warm oak shelving"
+            <SpaceAmbientVideo
+              src="/videos/volea-cafe.mp4"
+              poster="/images/volea_club_cafe.webp"
+              ariaLabel="Volea's minimalist indoor specialty coffee and matcha bar with limestone counter and warm oak shelving"
+              priority
               className="w-full h-full object-cover"
             />
           </div>
@@ -65,6 +68,8 @@ export default function CafePage() {
                   <img
                     src={sig.image}
                     alt={sig.alt}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover card-media-zoom"
                   />
                 </div>

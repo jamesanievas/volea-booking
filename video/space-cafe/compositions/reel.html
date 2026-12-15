@@ -1,0 +1,224 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 1000px;
+      overflow: hidden;
+      background: #1c1917;
+      font-family: "DM Sans", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .beat {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 1000px;
+      overflow: hidden;
+    }
+    .title-card {
+      background: var(--darkGroundColor, #1c1917);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 120px 180px;
+    }
+    .eyebrow {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fdba74;
+    }
+    .accent-rule {
+      width: 96px;
+      height: 3px;
+      border-radius: 9999px;
+      background: var(--accentColor, #c2410c);
+      transform-origin: center center;
+    }
+    .word-mask {
+      overflow: hidden;
+      display: inline-flex;
+      align-items: baseline;
+      padding: 6px 12px;
+    }
+    .hero-word {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 200px;
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #f7f5f0;
+      display: inline-block;
+    }
+    .accent-dot {
+      color: var(--accentColor, #c2410c);
+      display: inline-block;
+      transform-origin: bottom center;
+    }
+    .photo-cam {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+    }
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dip-veil {
+      position: absolute;
+      inset: 0;
+      background: #1c1917;
+      pointer-events: none;
+    }
+    .end-card {
+      background: var(--groundColor, #f7f5f0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 120px 180px;
+    }
+    .brand-mask {
+      overflow: hidden;
+      padding: 4px 8px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+    .brand-name {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 88px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #1c1917;
+    }
+    .brand-sub {
+      font-size: 28px;
+      font-weight: 500;
+      color: #57534e;
+      letter-spacing: -0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="reel" data-width="1600" data-height="1000">
+    <div id="cafe-clip" class="clip stage" data-start="0" data-duration="9" data-layout-allow-overlap>
+      <div id="beat-title" class="beat title-card" style="z-index: 1">
+        <span id="title-eyebrow" class="eyebrow">03 · CLUB CAFE</span>
+        <div id="title-rule" class="accent-rule"></div>
+        <div class="word-mask">
+          <span id="title-word" class="hero-word">REFILL</span><span id="title-dot" class="hero-word accent-dot">.</span>
+        </div>
+      </div>
+
+      <div id="beat-wide" class="beat" style="z-index: 2" data-layout-allow-overflow>
+        <div id="wide-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/cafe-wide.webp" alt="Volea club cafe counter" />
+        </div>
+      </div>
+
+      <div id="beat-detail" class="beat" style="z-index: 3" data-layout-allow-overflow>
+        <div id="detail-cam" class="photo-cam">
+          <img class="photo-img" src="assets/images/cafe-espresso.jpg" alt="Espresso extraction on La Marzocco" />
+        </div>
+      </div>
+
+      <div id="dip-veil" class="dip-veil" style="z-index: 4"></div>
+
+      <div id="beat-end" class="beat end-card" style="z-index: 5">
+        <div class="brand-mask">
+          <div id="end-row" class="brand-row">
+            <img class="brand-logo" src="assets/images/volea-logo.png" alt="Volea logo" />
+            <span class="brand-name">Volea</span>
+          </div>
+        </div>
+        <div id="end-rule" class="accent-rule"></div>
+        <span id="end-sub" class="brand-sub">Club Cafe · Open Daily 6:30 AM</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#title-eyebrow", { autoAlpha: 0, y: 12 });
+    gsap.set("#title-rule", { scaleX: 0 });
+    gsap.set("#title-word", { yPercent: 105 });
+    gsap.set("#title-dot", { scale: 0, autoAlpha: 0 });
+
+    gsap.set("#beat-wide", { clipPath: "inset(100% 0% 0% 0%)" });
+    gsap.set("#wide-cam", { scale: 1.03 });
+
+    gsap.set("#beat-detail", { autoAlpha: 0 });
+    gsap.set("#detail-cam", { scale: 1.025 });
+    gsap.set("#dip-veil", { autoAlpha: 0 });
+
+    gsap.set("#beat-end", { clipPath: "inset(0% 0% 100% 0%)" });
+    gsap.set("#end-row", { yPercent: 100 });
+    gsap.set("#end-rule", { scaleX: 0 });
+    gsap.set("#end-sub", { autoAlpha: 0, y: 10 });
+
+    tl.to("#title-eyebrow", { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.08);
+    tl.to("#title-rule", { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.14);
+    tl.to("#title-word", { yPercent: 0, duration: 0.48, ease: "expo.out" }, 0.16);
+    tl.to("#title-dot", { scale: 1, autoAlpha: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.42);
+
+    tl.to("#beat-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.58, ease: "expo.out" }, 1.65);
+    tl.to("#wide-cam", { scale: 1.0, duration: 0.65, ease: "expo.out" }, 1.65);
+
+    tl.to("#dip-veil", { autoAlpha: 0.42, duration: 0.12, ease: "power2.in" }, 4.78);
+    tl.set("#beat-detail", { autoAlpha: 1 }, 4.9);
+    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.18, ease: "power2.out" }, 4.9);
+    tl.to("#detail-cam", { scale: 1.0, duration: 0.55, ease: "expo.out" }, 4.9);
+
+    tl.to("#beat-end", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.out" }, 7.3);
+    tl.to("#end-row", { yPercent: 0, duration: 0.42, ease: "expo.out" }, 7.48);
+    tl.to("#end-rule", { scaleX: 1, duration: 0.35, ease: "expo.out" }, 7.62);
+    tl.to("#end-sub", { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.72);
+
+    window.__timelines["reel"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -189,45 +189,6 @@ body {
   animation: hero-fade-up 380ms var(--ease-surface-enter) both;
 }
 
-@keyframes hero-reel-ken-burns {
-  from {
-    transform: scale(1.02) translate3d(-0.7%, 0, 0);
-  }
-  to {
-    transform: scale(1.07) translate3d(0.7%, 0, 0);
-  }
-}
-
-@keyframes hero-reel-ken-burns-alt {
-  from {
-    transform: scale(1.02) translate3d(0.7%, 0.3%, 0);
-  }
-  to {
-    transform: scale(1.07) translate3d(-0.7%, -0.3%, 0);
-  }
-}
-
-@keyframes hero-reel-pill-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.hero-reel-drift {
-  animation: hero-reel-ken-burns 6000ms linear forwards;
-}
-
-.hero-reel-drift-alt {
-  animation: hero-reel-ken-burns-alt 6000ms linear forwards;
-}
-
-.hero-reel-pill-active {
-  animation: hero-reel-pill-fill 5000ms linear forwards;
-}
-
 .court-map-tile {
   transform-box: fill-box;
   transform-origin: center;
@@ -283,6 +244,187 @@ body {
 .scroll-reveal[data-revealed="true"] {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+/* Home Three Spaces looping editorial spot illustrations */
+@keyframes spot-blob-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.02);
+  }
+}
+
+@keyframes spot-paddle-tap {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  22% {
+    transform: rotate(9deg);
+  }
+  55% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes spot-ball-rally {
+  0%,
+  100% {
+    transform: translate3d(-28px, 6px, 0) scale(0.96);
+  }
+  32% {
+    transform: translate3d(10px, -22px, 0) scale(1.04);
+  }
+  64% {
+    transform: translate3d(42px, 14px, 0) scale(0.95);
+  }
+  82% {
+    transform: translate3d(10px, -12px, 0) scale(1.02);
+  }
+}
+
+@keyframes spot-shadow-pulse {
+  0%,
+  100% {
+    transform: translateX(-28px) scaleX(0.95);
+    opacity: 0.14;
+  }
+  32% {
+    transform: translateX(8px) scaleX(0.65);
+    opacity: 0.08;
+  }
+  64% {
+    transform: translateX(38px) scaleX(1.05);
+    opacity: 0.16;
+  }
+  82% {
+    transform: translateX(8px) scaleX(0.75);
+    opacity: 0.09;
+  }
+}
+
+@keyframes spot-carriage-glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-22px, 0, 0);
+  }
+}
+
+@keyframes spot-spring-flex {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes spot-sun-glow {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes spot-steam-rise {
+  0% {
+    transform: translate3d(0, 8px, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(2px, -16px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes spot-cup-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+.spot-blob-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spot-blob-drift 5.5s ease-in-out infinite;
+}
+
+.spot-blob-float-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spot-blob-drift 6.5s ease-in-out infinite;
+}
+
+.spot-paddle-swing {
+  transform-box: fill-box;
+  transform-origin: 70% 88%;
+  animation: spot-paddle-tap 2.6s cubic-bezier(0.37, 0, 0.25, 1) infinite;
+}
+
+.spot-ball-arc {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spot-ball-rally 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.spot-ball-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spot-shadow-pulse 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.spot-reformer-carriage {
+  animation: spot-carriage-glide 3.8s ease-in-out infinite;
+}
+
+.spot-reformer-spring {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: spot-spring-flex 3.8s ease-in-out infinite;
+}
+
+.spot-sun-breathe {
+  animation: spot-sun-glow 4.2s ease-in-out infinite;
+}
+
+.spot-steam {
+  animation: spot-steam-rise 2.8s ease-in-out infinite;
+}
+
+.spot-steam-1 {
+  animation-delay: 0s;
+}
+
+.spot-steam-2 {
+  animation-delay: 0.9s;
+}
+
+.spot-steam-3 {
+  animation-delay: 1.8s;
+}
+
+.spot-cup-float {
+  animation: spot-cup-bob 3.6s ease-in-out infinite;
 }
 
 .video-volume-slider {

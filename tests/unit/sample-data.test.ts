@@ -4,6 +4,7 @@ import {
   calculateCoachTotal,
   calculateCourtTotal,
   createBooking,
+  formatHourRange,
   formatPhp,
   getBookingByCode,
   getRemainingClassSpots,
@@ -88,22 +89,29 @@ describe("PHP pricing & 40%/60% deposit splits (manually pre-computed)", () => {
   });
 });
 
-describe("Court slot adjacency & edge cases", () => {
-  it("extends contiguous selection when clicking an adjacent open hour", () => {
-    expect(toggleCourtSlot([16], 17, [6, 7, 15, 18, 19])).toEqual([16, 17]);
-    expect(toggleCourtSlot([16, 17], 16, [6, 7, 15, 18, 19])).toEqual([17]);
+describe("Court slot selection & edge cases", () => {
+  it("toggles any open hour including non-adjacent morning and evening slots", () => {
+    expect(toggleCourtSlot([], 8, [6, 7, 15, 18, 19])).toEqual([8]);
+    expect(toggleCourtSlot([8], 20, [6, 7, 15, 18, 19])).toEqual([8, 20]);
+    expect(toggleCourtSlot([8, 16, 20], 16, [6, 7, 15, 18, 19])).toEqual([8, 20]);
+    expect(toggleCourtSlot([16], 16, [6, 7, 15, 18, 19])).toEqual([]);
   });
 
-  it("ignores clicks on already-reserved hours and restarts selection on non-adjacent hours", () => {
-    expect(toggleCourtSlot([16], 15, [6, 7, 15, 18, 19])).toEqual([16]);
-    expect(toggleCourtSlot([16, 17], 20, [6, 7, 15, 18, 19])).toEqual([20]);
+  it("ignores clicks on already-reserved hours", () => {
+    expect(toggleCourtSlot([8], 15, [6, 7, 15, 18, 19])).toEqual([8]);
   });
 
-  it("rejects 0 selected hours or selections containing/spanning a reserved hour", () => {
+  it("validates non-consecutive open hours and rejects empty or reserved selections", () => {
     expect(validateCourtSelection([], [15]).valid).toBe(false);
-    expect(validateCourtSelection([14, 16], [15]).valid).toBe(false);
     expect(validateCourtSelection([15, 16], [15]).valid).toBe(false);
+    expect(validateCourtSelection([8, 20], [15]).valid).toBe(true);
     expect(validateCourtSelection([16, 17], [15]).valid).toBe(true);
+  });
+
+  it("formats contiguous and non-contiguous hour ranges cleanly", () => {
+    expect(formatHourRange([16, 17])).toBe("4:00 – 6:00 PM");
+    expect(formatHourRange([8, 20])).toBe("8:00 – 9:00 AM, 8:00 – 9:00 PM");
+    expect(formatHourRange([8, 9, 20, 21])).toBe("8:00 – 10:00 AM, 8:00 – 10:00 PM");
   });
 });
 

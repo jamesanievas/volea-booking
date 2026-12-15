@@ -1,11 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import {
-  CheckoutDrawer,
-  type CheckoutSelection,
-} from "@/components/CheckoutDrawer";
+import type { CheckoutSelection } from "@/components/CheckoutDrawer";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SpaceAmbientVideo } from "@/components/SpaceAmbientVideo";
+
+const CheckoutDrawer = dynamic(
+  () => import("@/components/CheckoutDrawer").then((m) => m.CheckoutDrawer),
+  { ssr: false },
+);
 import {
   BOOKING_DATES,
   calculateCourtTotal,
@@ -53,9 +57,10 @@ export function PickleballBooking() {
   const [selectedDateId, setSelectedDateId] = useState<string>(
     BOOKING_DATES[0].id,
   );
-  const [selectedHours, setSelectedHours] = useState<number[]>([16, 17]);
+  const [selectedHours, setSelectedHours] = useState<number[]>([]);
   const [storageVersion, setStorageVersion] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerLoaded, setDrawerLoaded] = useState(false);
 
   // Hydrate localStorage overlay after mount so newly submitted bookings show Reserved
   useEffect(() => {
@@ -474,11 +479,12 @@ export function PickleballBooking() {
         >
           <ScrollReveal delayMs={60}>
             <div className="rounded-xl bg-light-surface shadow-elevated-card p-5 flex flex-col gap-4">
-          <div className="group w-full aspect-video rounded-media overflow-hidden bg-court-tint">
-            <img
-              src={selectedCourt.image}
-              alt={`Volea's Indoor ${selectedCourt.name} inside the modern pickleball hall`}
-              className="w-full h-full object-cover card-media-zoom"
+          <div className="w-full aspect-video rounded-media overflow-hidden bg-court-tint">
+            <SpaceAmbientVideo
+              src="/videos/volea-courts.mp4"
+              poster={selectedCourt.image}
+              ariaLabel={`Volea's Indoor ${selectedCourt.name} inside the modern pickleball hall`}
+              className="w-full h-full object-cover"
             />
           </div>
 
@@ -534,7 +540,10 @@ export function PickleballBooking() {
             <button
               type="button"
               disabled={!selectionCheck.valid}
-              onClick={() => setDrawerOpen(true)}
+              onClick={() => {
+                setDrawerLoaded(true);
+                setDrawerOpen(true);
+              }}
               className="w-full inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
             >
               <span>
@@ -552,11 +561,13 @@ export function PickleballBooking() {
         </aside>
       </section>
 
-      <CheckoutDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        selection={checkoutSelection}
-      />
+      {drawerLoaded ? (
+        <CheckoutDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          selection={checkoutSelection}
+        />
+      ) : null}
     </div>
   );
 }
