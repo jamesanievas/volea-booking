@@ -60,14 +60,17 @@ test.describe("Phase 0+1 smoke navigation", () => {
         route.heading,
       );
       await expect(page.locator("footer")).toContainText(
-        "Volea · Tanay, Rizal, Philippines (PHP ₱)",
+        "© 2026 Volea Sports & Wellness Club · Tanay, Rizal, Philippines",
       );
 
+      await expect(page.locator("main .hero-enter").first()).toBeVisible();
+      const reveals = page.locator("main .scroll-reveal");
+      expect(await reveals.count()).toBeGreaterThan(0);
+      await reveals.first().scrollIntoViewIfNeeded();
+      await expect(reveals.first()).toHaveAttribute("data-revealed", "true");
+
       if (route.path === "/pickleball") {
-        await expect(page.locator("main .hero-enter")).toHaveCount(1);
-        const reveals = page.locator("main .scroll-reveal");
         await expect(reveals).toHaveCount(4);
-        await expect(reveals.first()).toHaveAttribute("data-revealed", "true");
       }
     }
 

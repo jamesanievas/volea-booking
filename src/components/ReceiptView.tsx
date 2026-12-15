@@ -47,8 +47,8 @@ export function ReceiptView({ code }: { code: string }) {
             Booking {normalized} was not found
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Double-check your booking code or start a new court or wellness
-            reservation. Demo bookings are stored in this browser.
+            Please verify your booking reference code or initiate a new court or
+            wellness reservation.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
@@ -71,7 +71,7 @@ export function ReceiptView({ code }: { code: string }) {
 
   return (
     <div className="bg-light-background py-12 px-4 sm:px-8 flex items-center justify-center">
-      <section className="w-full max-w-2xl bg-light-surface rounded-xl p-6 sm:p-8 shadow-elevated-card flex flex-col gap-6">
+      <section className="w-full max-w-2xl bg-light-surface rounded-xl p-6 sm:p-8 shadow-elevated-card flex flex-col gap-6 hero-enter">
         {/* Status Banner */}
         <div className="flex flex-col gap-2 pb-5 border-b border-light-outline-variant">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -79,12 +79,12 @@ export function ReceiptView({ code }: { code: string }) {
               {booking.status}
             </span>
             <span className="font-body text-[14px] text-light-on-surface-variant">
-              Guest Online Receipt
+              Digital Guest Pass
             </span>
           </div>
           <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-            Confirmation is emailed to {booking.guestEmail} once your 40%
-            payment screenshot is verified.
+            A formal confirmation will be sent to {booking.guestEmail} once our
+            reception team verifies your reservation deposit.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export function ReceiptView({ code }: { code: string }) {
               {booking.code}
             </h1>
             <span className="font-body text-[15px] text-light-on-surface-variant">
-              Show at Volea check-in desk
+              Present at the Volea reception desk upon arrival
             </span>
           </div>
 
@@ -197,13 +197,13 @@ export function ReceiptView({ code }: { code: string }) {
             </span>
           </div>
           <div className="flex items-center justify-between font-body text-body-md text-light-primary tabular-nums">
-            <span>40% Paid via QR</span>
+            <span>Reservation Deposit (40%)</span>
             <span className="font-title text-title-md">
               {formatPhp(booking.depositPhp)}
             </span>
           </div>
           <div className="flex items-center justify-between font-body text-body-md text-brand-navy tabular-nums pt-2 border-t border-light-outline-variant">
-            <span>60% Due at Front Desk</span>
+            <span>Balance Upon Arrival (60%)</span>
             <span className="font-title text-title-lg">
               {formatPhp(booking.venueBalancePhp)}
             </span>
@@ -227,14 +227,14 @@ export function ReceiptView({ code }: { code: string }) {
             >
               chat_bubble_outline
             </span>
-            <span>Message on Messenger</span>
+            <span>Contact Concierge</span>
           </a>
         </div>
 
         <p className="font-body text-[12px] leading-[1.45] text-light-outline pt-4 border-t border-light-outline-variant">
-          Portfolio concept demo for a fictional venue in Tanay, Rizal. This
-          receipt is stored locally in your browser, and no real reservation or
-          payment was processed.
+          Please present this digital pass at the Volea reception desk upon
+          arrival. For rescheduling or special requests, kindly contact our
+          concierge at least 24 hours before your session.
         </p>
       </section>
     </div>

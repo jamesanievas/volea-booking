@@ -5,7 +5,7 @@ import { CLUB_CONTACT } from "@/data/sample-data";
 export const metadata: Metadata = {
   title: "Contact & Location",
   description:
-    "Visit Volea in Tanay, Rizal, Philippines (portfolio concept demo) or message our front desk.",
+    "Visit Volea Sports & Wellness Club in Tanay, Rizal, view our operating hours and location, or reach our concierge team.",
 };
 
 export default function ContactPage() {
@@ -14,7 +14,7 @@ export default function ContactPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column (5 cols) */}
         <div className="lg:col-span-5 flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 hero-enter">
             <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
               Contact &amp; Location · Tanay, Rizal
             </span>
@@ -24,13 +24,17 @@ export default function ContactPage() {
           </div>
 
           {/* Messenger Support Card */}
-          <div className="bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-4">
+          <div
+            className="bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col gap-4 hero-enter"
+            style={{ animationDelay: "60ms" }}
+          >
             <h2 className="font-title font-semibold text-[20px] tracking-[-0.01em] text-brand-navy">
-              Fastest reply on Facebook Messenger
+              Concierge &amp; Guest Inquiries
             </h2>
             <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[55ch]">
-              Message our front desk team directly for live court availability,
-              paddle rentals, or private group events.
+              Reach our reception team directly for court availability,
+              equipment rentals, private coaching arrangements, or corporate and
+              group events.
             </p>
             <div>
               <a
@@ -45,7 +49,7 @@ export default function ContactPage() {
                 >
                   chat_bubble_outline
                 </span>
-                <span>Chat on Messenger</span>
+                <span>Message Concierge</span>
               </a>
             </div>
           </div>
@@ -111,7 +115,7 @@ export default function ContactPage() {
               viewBox="0 0 700 480"
               className="w-full h-full"
               role="img"
-              aria-label="Conceptual neighborhood map for Volea in Tanay, Rizal"
+              aria-label="Neighborhood location map for Volea Sports & Wellness Club in Tanay, Rizal"
             >
               <rect width="700" height="480" fill="#F7F5F0" />
               <rect x="24" y="24" width="164" height="110" rx="12" fill="#EFECE6" />
@@ -215,20 +219,21 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-light-background rounded-md p-4 flex flex-col gap-1">
               <span className="font-title font-semibold text-[15px] text-brand-navy">
-                Basement Parking
+                Covered Guest Parking
               </span>
               <p className="font-body text-[13px] text-light-on-surface-variant">
-                Dedicated guest parking via the main entrance ramp with direct
-                access to the indoor courts.
+                Complimentary basement parking accessible via the Clubhouse
+                Drive entrance, with direct elevator access to the courts and
+                studio.
               </p>
             </div>
             <div className="bg-light-background rounded-md p-4 flex flex-col gap-1">
               <span className="font-title font-semibold text-[15px] text-brand-navy">
-                Drop-Off Bay
+                Main Lobby Drop-Off
               </span>
               <p className="font-body text-[13px] text-light-on-surface-variant">
-                Covered main lobby drop-off bay, steps away from the front
-                check-in desk.
+                Sheltered arrival bay positioned directly outside the reception
+                lobby for smooth, all-weather check-in.
               </p>
             </div>
           </div>

@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --motion-state-change: 150ms;
-  --motion-surface-enter: 250ms;
-  --motion-surface-exit: 150ms;
-  --ease-state-change: ease-out;
-  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
-  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-state-change: 180ms;
+  --motion-surface-enter: 320ms;
+  --motion-surface-exit: 220ms;
+  --ease-state-change: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-exit: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html,
@@ -43,13 +43,13 @@ body {
 }
 
 .card-media-zoom {
-  transition: transform 260ms var(--ease-state-change);
+  transition: transform 380ms var(--ease-surface-enter);
 }
 
 @keyframes hero-fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -58,7 +58,7 @@ body {
 }
 
 .hero-enter {
-  animation: hero-fade-up 240ms var(--ease-state-change) both;
+  animation: hero-fade-up 380ms var(--ease-surface-enter) both;
 }
 
 @keyframes hero-reel-ken-burns {
@@ -123,7 +123,7 @@ body {
 
 .slot-check-enter {
   display: inline-block;
-  animation: slot-check-in var(--motion-state-change) var(--ease-state-change) both;
+  animation: slot-check-in 200ms var(--ease-state-change) both;
 }
 
 @keyframes proof-reveal-in {
@@ -138,18 +138,18 @@ body {
 }
 
 .proof-reveal {
-  animation: proof-reveal-in 180ms var(--ease-state-change) both;
+  animation: proof-reveal-in 260ms var(--ease-surface-enter) both;
 }
 
 .scroll-reveal {
   transition:
-    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 440ms var(--ease-surface-enter),
+    transform 440ms var(--ease-surface-enter);
 }
 
 .scroll-reveal[data-revealed="false"] {
   opacity: 0;
-  transform: translateY(14px) scale(0.97);
+  transform: translateY(12px) scale(0.985);
 }
 
 .scroll-reveal[data-revealed="true"] {

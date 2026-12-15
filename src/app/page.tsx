@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "Volea | Indoor Pickleball, Wellness & Cafe",
   },
   description:
-    "Book an indoor pickleball court, join a studio wellness class, or unwind at Volea's courtside cafe in Tanay, Rizal.",
+    "Experience Volea Sports & Wellness Club in Tanay, Rizal—championship indoor pickleball courts, a sunlit wellness studio, and a courtside specialty cafe.",
 };
 
 export default function HomePage() {
@@ -24,9 +24,10 @@ export default function HomePage() {
           </h1>
 
           <p className="font-body text-[17px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[46ch] text-pretty">
-            Book an indoor court, join a studio class, or unwind over iced
-            matcha after your set. Lock your slot as a guest with a 40% GCash or
-            Maya QR deposit.
+            An architectural sanctuary for movement and community in Tanay,
+            Rizal. Play on climate-controlled indoor hardcourts, restore in our
+            sunlit Reformer Pilates studio, and gather over specialty espresso
+            and ceremonial matcha.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -48,27 +49,27 @@ export default function HomePage() {
 
           <div className="grid grid-cols-3 gap-5 pt-6 border-t border-brand-navy/[0.08]">
             <div className="flex flex-col gap-1">
-              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
-                ₱650–₱850 / hr
+              <span className="font-title font-semibold text-[15px] text-brand-navy">
+                4 Indoor Courts
               </span>
               <span className="font-body text-[13px] text-light-on-surface-variant">
-                4 Indoor Hardcourts
+                Climate-Controlled Hall
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
-                ₱850 / class
+              <span className="font-title font-semibold text-[15px] text-brand-navy">
+                Wellness Studio
               </span>
               <span className="font-body text-[13px] text-light-on-surface-variant">
-                Wellness &amp; Coaches
+                Pilates &amp; Private Coaching
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
-                40% QR
+              <span className="font-title font-semibold text-[15px] text-brand-navy">
+                Club Cafe
               </span>
               <span className="font-body text-[13px] text-light-on-surface-variant">
-                60% at Venue
+                Specialty Coffee &amp; Matcha
               </span>
             </div>
           </div>
@@ -90,7 +91,7 @@ export default function HomePage() {
 
         <div
           className="lg:col-span-7 hero-enter"
-          style={{ animationDelay: "40ms" }}
+          style={{ animationDelay: "60ms" }}
         >
           <HeroPhotoReel />
         </div>
@@ -102,15 +103,15 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
             <div className="flex flex-col items-center text-center gap-3 max-w-2xl mx-auto">
               <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-                Quick Walkthrough
+                Inside Volea
               </span>
               <h2 className="font-display font-bold text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-brand-navy text-balance">
-                From slot pick to courtside in 29 seconds
+                A closer look at our spaces and guest experience
               </h2>
               <p className="font-body text-[16px] sm:text-[17px] font-normal leading-[1.55] text-light-on-surface-variant text-pretty">
-                See how guests reserve an indoor court with a 40% GCash or Maya
-                QR deposit, receive an instant check-in receipt, and explore the
-                wellness studio and cafe.
+                Step inside our terracotta-and-slate pickleball hall, sunlit
+                Reformer Pilates studio, and travertine courtside cafe—designed
+                for effortless arrival and unhurried time on and off the court.
               </p>
             </div>
 
@@ -125,10 +126,10 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-20 flex flex-col gap-10">
         <div className="flex flex-col items-center text-center gap-2">
           <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-            Three Spaces
+            Our Spaces
           </span>
           <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
-            Everything under one indoor roof
+            Thoughtfully crafted under one indoor roof
           </h2>
         </div>
 
@@ -148,20 +149,21 @@ export default function HomePage() {
                     Pickleball Courts
                   </h3>
                   <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                    4 indoor hardcourts reserved by the hour (1-hour minimum) with
-                    live Manila availability.
+                    Four tournament-grade indoor hardcourts finished in warm
+                    terracotta and slate, paired with glare-free acoustic
+                    lighting for all-weather play.
                   </p>
                 </div>
               </div>
               <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
-                <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
-                  ₱650–₱850/hr
+                <span className="font-title font-semibold text-[15px] text-brand-navy">
+                  Climate-Controlled Hall
                 </span>
                 <Link
                   href="/pickleball"
                   className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
-                  <span>Check Court Slots</span>
+                  <span>Reserve a Court</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -183,20 +185,21 @@ export default function HomePage() {
                     Wellness Studio
                   </h3>
                   <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                    Studio classes &amp; 1-on-1 coaching for mobility, pilates,
-                    and footwork.
+                    A calm, daylight-filled sanctuary of pale oak and natural
+                    linen offering Reformer Pilates, athletic recovery, and
+                    bespoke private coaching.
                   </p>
                 </div>
               </div>
               <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
-                <span className="font-title font-semibold text-[15px] text-brand-navy tabular-nums">
-                  ₱850 class · ₱1,400 1-on-1
+                <span className="font-title font-semibold text-[15px] text-brand-navy">
+                  Small-Group &amp; Private Sessions
                 </span>
                 <Link
                   href="/wellness"
                   className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
-                  <span>Browse Classes</span>
+                  <span>Explore the Studio</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -218,14 +221,15 @@ export default function HomePage() {
                     Club Cafe
                   </h3>
                   <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant">
-                    Espresso, matcha &amp; recovery bowls served fresh at our
+                    Single-origin espresso, first-harvest ceremonial matcha, and
+                    wholesome recovery bowls crafted fresh at our travertine
                     courtside counter.
                   </p>
                 </div>
               </div>
               <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5">
                 <span className="font-title font-semibold text-[15px] text-brand-navy">
-                  Walk-in
+                  Open Daily · Walk-In Welcome
                 </span>
                 <Link
                   href="/cafe"
@@ -247,38 +251,39 @@ export default function HomePage() {
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
               <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-inverse-primary">
-                How It Works
+                Guest Experience
               </span>
               <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-light-on-primary">
-                Guest checkout in 3 simple steps
+                Effortless reservations in three steps
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch flex-1">
               <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
                 <span className="font-title font-semibold text-[16px] text-brand-navy">
-                  1. Pick Slot
+                  1. Select Your Experience
                 </span>
                 <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
-                  Court, class, or 1-on-1 coach.
+                  Choose an indoor court, studio class, or private coaching
+                  session.
                 </p>
               </div>
 
               <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
                 <span className="font-title font-semibold text-[16px] text-brand-navy">
-                  2. 40% QR Deposit
+                  2. Confirm Your Booking
                 </span>
                 <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
-                  Upload GCash or Maya screenshot.
+                  Complete guest registration and secure your time online.
                 </p>
               </div>
 
               <div className="bg-light-surface text-brand-navy rounded-xl p-6 shadow-elevated-card flex flex-col justify-center gap-2 h-full">
                 <span className="font-title font-semibold text-[16px] text-brand-navy">
-                  3. 60% at Venue
+                  3. Arrive &amp; Enjoy
                 </span>
                 <p className="font-body text-[14px] leading-[1.5] text-light-on-surface-variant">
-                  Show receipt QR at check-in.
+                  Present your digital pass at reception upon arrival.
                 </p>
               </div>
             </div>
@@ -287,11 +292,12 @@ export default function HomePage() {
           <div className="lg:col-span-5 bg-light-surface text-brand-navy rounded-xl p-7 shadow-elevated-card flex flex-col justify-between gap-5 h-full">
             <div className="flex flex-col gap-2">
               <h3 className="font-title text-title-lg text-brand-navy">
-                Questions before you book?
+                Personal Concierge &amp; Inquiries
               </h3>
               <p className="font-body text-body-md text-light-on-surface-variant max-w-[55ch]">
-                Message the Volea front desk on Facebook Messenger for court
-                conditions, group bookings, or private coaching.
+                Connect with our reception team for private group bookings,
+                corporate gatherings, equipment rentals, or tailored coaching
+                requests.
               </p>
             </div>
             <a
@@ -306,7 +312,7 @@ export default function HomePage() {
               >
                 chat_bubble_outline
               </span>
-              <span>Chat on Messenger</span>
+              <span>Contact Concierge</span>
             </a>
           </div>
           </div>

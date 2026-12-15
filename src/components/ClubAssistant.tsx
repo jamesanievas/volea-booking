@@ -4,9 +4,9 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { AssistantTurn } from "@/lib/assistant";
 
 const STARTER_PROMPTS = [
-  "What are the court rates & hours?",
-  "Any open Sunday evening slots?",
-  "What's good at the Club Cafe?",
+  "Tell me about the facilities & operating hours",
+  "Which Sunday evening court slots are open?",
+  "What do you recommend at the Club Cafe?",
 ] as const;
 
 interface ChatMessage extends AssistantTurn {
@@ -24,16 +24,18 @@ export function ClubAssistant() {
     {
       id: "welcome",
       role: "model",
-      text: "Hi! I'm Volea's AI assistant. Ask me about indoor court rates, open slots, wellness classes, 1-on-1 coaches, or our walk-in cafe menu.",
+      text: "Welcome to Volea. I am your virtual concierge—how may I assist you with our indoor pickleball courts, wellness studio, private coaching, or courtside cafe?",
     },
   ]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     if (open) {
+      wasOpenRef.current = true;
       setMounted(true);
       let raf2 = 0;
       const raf1 = requestAnimationFrame(() => {
@@ -47,11 +49,13 @@ export function ClubAssistant() {
         cancelAnimationFrame(raf2);
       };
     }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
     setVisible(false);
     const timer = setTimeout(() => {
       setMounted(false);
       triggerRef.current?.focus();
-    }, 150);
+    }, 220);
     return () => clearTimeout(timer);
   }, [open]);
 
@@ -175,7 +179,7 @@ export function ClubAssistant() {
             onClick={() => setOpen(false)}
             className={`fixed inset-0 bg-brand-navy/20 backdrop-blur-[2px] transition-opacity ${
               visible
-                ? "opacity-100 duration-[200ms] ease-state-change"
+                ? "opacity-100 duration-[260ms] ease-surface-enter"
                 : "opacity-0 duration-surface-exit ease-surface-exit"
             }`}
           />
@@ -204,7 +208,7 @@ export function ClubAssistant() {
                     Ask Volea
                   </h2>
                   <span className="font-body text-[12px] text-light-on-surface-variant">
-                    Powered by Gemini · Club Q&amp;A
+                    Virtual Concierge · Club Information
                   </span>
                 </div>
               </div>

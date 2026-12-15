@@ -107,9 +107,9 @@ export function WellnessBooking() {
     <div className="bg-light-background">
       {/* Split Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-5 relative flex flex-col gap-5">
+        <div className="lg:col-span-5 relative flex flex-col gap-5 hero-enter">
           <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-            Wellness Studio · Asia/Manila
+            Wellness Studio · Tanay, Rizal
           </span>
 
           <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
@@ -117,8 +117,9 @@ export function WellnessBooking() {
           </h1>
 
           <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[46ch]">
-            Reserve a spot in our small-group studio classes or book an
-            exclusive 1-on-1 coach with a 40% QR deposit.
+            A tranquil, daylight-filled sanctuary of pale oak and natural linen.
+            Join intimate small-group classes or train privately with our
+            certified Reformer Pilates and court-conditioning specialists.
           </p>
 
           <div className="pt-1">
@@ -130,7 +131,7 @@ export function WellnessBooking() {
               <span
                 aria-hidden="true"
                 data-active-tab={mode}
-                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-navy shadow-selected-charcoal transition-transform duration-[200ms] ease-surface-enter"
+                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-navy shadow-selected-charcoal transition-transform duration-[260ms] ease-surface-enter"
                 style={{
                   transform:
                     mode === "coaches" ? "translateX(100%)" : "translateX(0%)",
@@ -166,7 +167,10 @@ export function WellnessBooking() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div
+          className="lg:col-span-7 hero-enter"
+          style={{ animationDelay: "60ms" }}
+        >
           <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-pool-tint">
             <img
               src="/images/volea_wellness_studio.jpeg"
@@ -323,7 +327,7 @@ export function WellnessBooking() {
             1-on-1 Private Coaches
           </h2>
           <span className="font-body text-[13px] text-light-on-surface-variant">
-            1-hour minimum · Exclusive session
+            1-hour private session · Tailored instruction
           </span>
         </div>
 

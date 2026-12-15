@@ -87,7 +87,7 @@ export function CheckoutDrawer({
     const timer = setTimeout(() => {
       setMounted(false);
       triggerRef.current?.focus();
-    }, 150);
+    }, 220);
     return () => clearTimeout(timer);
   }, [open]);
 
@@ -252,7 +252,7 @@ export function CheckoutDrawer({
         onClick={onClose}
         className={`fixed inset-0 bg-brand-navy/20 backdrop-blur-[2px] transition-opacity ${
           visible
-            ? "opacity-100 duration-[200ms] ease-state-change"
+            ? "opacity-100 duration-[260ms] ease-surface-enter"
             : "opacity-0 duration-surface-exit ease-surface-exit"
         }`}
       />
@@ -270,10 +270,10 @@ export function CheckoutDrawer({
         <div className="px-6 sm:px-7 pt-6 pb-4 flex items-center justify-between gap-4 border-b border-light-outline-variant shrink-0">
           <div className="flex flex-col gap-0.5">
             <span className="font-label text-[12px] text-light-on-surface-variant">
-              Guest Checkout · No account needed
+              Guest Reservation · No account required
             </span>
             <h2 className="font-display text-headline-sm text-brand-navy">
-              Confirm Booking
+              Confirm Reservation
             </h2>
           </div>
           <button
@@ -320,7 +320,7 @@ export function CheckoutDrawer({
               </div>
               <div className="flex flex-col rounded-sm bg-court-tint px-2.5 py-1 -my-1">
                 <span className="font-label text-[11px] text-light-primary">
-                  Due now (40%)
+                  Deposit (40%)
                 </span>
                 <span className="font-title font-semibold text-[15px] text-light-primary">
                   {formatPhp(selection.depositPhp)}
@@ -328,7 +328,7 @@ export function CheckoutDrawer({
               </div>
               <div className="flex flex-col text-right">
                 <span className="font-body text-[11px] text-light-on-surface-variant">
-                  At venue (60%)
+                  At reception (60%)
                 </span>
                 <span className="font-title font-medium text-[14px] text-brand-navy">
                   {formatPhp(selection.venueBalancePhp)}
@@ -448,7 +448,7 @@ export function CheckoutDrawer({
           {/* Step 2: 40% QR Deposit & Proof */}
           <fieldset className="flex flex-col gap-3.5 pt-1 border-t border-light-outline-variant">
             <legend className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-on-surface-variant pt-4 mb-2">
-              2. Pay 40% Deposit &amp; Upload Proof
+              2. Reservation Deposit &amp; Confirmation
             </legend>
 
             {/* Compact Static QR Row */}
@@ -530,8 +530,8 @@ export function CheckoutDrawer({
                     {copied ? "Copied ✓" : "Copy Number"}
                   </button>
                 </div>
-                <span className="font-body text-[11px] text-light-primary">
-                  Demo QR only. Do not send real funds.
+                <span className="font-body text-[11px] text-light-on-surface-variant">
+                  Scan via GCash or Maya to submit your 40% deposit.
                 </span>
               </div>
             </div>
@@ -630,15 +630,16 @@ export function CheckoutDrawer({
             >
               lock
             </span>
-            <span>Submit Proof &amp; Lock Slot</span>
+            <span>Complete Reservation</span>
             <span className="px-2 py-0.5 rounded-sm bg-black/15 text-light-on-primary text-label-sm tabular-nums">
               {formatPhp(selection.depositPhp)}
             </span>
           </button>
 
           <p className="font-body text-[11px] leading-[1.4] text-light-outline text-center">
-            Portfolio concept demo in Tanay, Rizal. Placeholder QR only; no real
-            charges or bookings are processed.
+            Reservations are held upon deposit verification. Cancellations or
+            rescheduling requests are accepted at least 24 hours prior to your
+            scheduled session.
           </p>
         </div>
       </aside>

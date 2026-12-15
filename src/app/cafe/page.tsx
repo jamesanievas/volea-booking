@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "Club Cafe",
   description:
-    "Courtside espresso, ceremonial matcha, cold brew tonics, and recovery bowls served fresh daily at Volea Tanay, Rizal.",
+    "Artisanal espresso, ceremonial Uji matcha, cold brew tonics, and restorative grain bowls served daily at Volea's courtside cafe in Tanay, Rizal.",
 };
 
 export default function CafePage() {
@@ -17,22 +17,27 @@ export default function CafePage() {
     <div className="bg-light-background">
       {/* Split Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-5 relative flex flex-col gap-5">
+        <div className="lg:col-span-5 relative flex flex-col gap-5 hero-enter">
           <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-            Open Daily 6:30 AM – 9:30 PM · Walk-In Counter
+            Club Cafe · Open Daily 6:30 AM – 9:30 PM
           </span>
 
           <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
             Courtside Espresso, Matcha &amp; Bowls
           </h1>
 
-          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[42ch]">
-            Prepared fresh at our indoor counter for players, studio guests, and
-            neighborhood regulars. Preview our full menu before your visit.
+          <p className="font-body text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[44ch]">
+            Set around a sunlit travertine counter and warm oak lounge, our cafe
+            serves single-origin espresso, ceremonial Uji matcha, and nourishing
+            recovery bowls—welcoming players, studio guests, and walk-in
+            visitors daily.
           </p>
         </div>
 
-        <div className="lg:col-span-7">
+        <div
+          className="lg:col-span-7 hero-enter"
+          style={{ animationDelay: "60ms" }}
+        >
           <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
             <img
               src="/images/volea_club_cafe.jpeg"
