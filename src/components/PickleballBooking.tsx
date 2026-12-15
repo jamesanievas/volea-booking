@@ -120,10 +120,10 @@ export function PickleballBooking() {
   const checkoutSelection: CheckoutSelection | null = selectionCheck.valid
     ? {
         kind: "court",
-        summaryTitle: `${selectedCourt.name} — ${selectedCourt.subtitle}`,
+        summaryTitle: `${selectedCourt.name} · ${selectedCourt.subtitle}`,
         summarySchedule: `${selectedDate.label} · ${formatHourRange(selectedHours)}`,
         totalLabel: `Total (${rateSummaryLabel})`,
-        reservationTitle: `${selectedCourt.name} — ${selectedCourt.subtitle} (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"})`,
+        reservationTitle: `${selectedCourt.name} · ${selectedCourt.subtitle} (${selectedHours.length} ${selectedHours.length === 1 ? "Hour" : "Hours"})`,
         scheduleLabel: `${selectedDate.label} · ${formatHourRange(selectedHours)} (Asia/Manila)`,
         totalPhp: pricing.total,
         depositPhp: pricing.deposit,
@@ -160,7 +160,7 @@ export function PickleballBooking() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <h2 className="font-title font-semibold text-[18px] text-brand-navy">
-                  Court Map — Indoor Hall
+                  Indoor Hall Court Map
                 </h2>
                 <span className="font-body text-[13px] text-light-on-surface-variant">
                   Select a court
@@ -460,7 +460,7 @@ export function PickleballBooking() {
 
           <div className="flex flex-col gap-0.5">
             <span className="font-title font-semibold text-[15px] text-brand-navy">
-              {selectedCourt.name} — {selectedCourt.subtitle}
+              {selectedCourt.name} · {selectedCourt.subtitle}
             </span>
             <span className="font-body text-[13px] text-light-on-surface-variant tabular-nums">
               {selectedHours.length > 0

@@ -18,7 +18,7 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     await page.goto("/receipt/VL-8492");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("VL-8492");
     await expect(page.locator("main")).toContainText("Camille Santos");
-    await expect(page.locator("main")).toContainText("Court 1 — Indoor (2 Hours)");
+    await expect(page.locator("main")).toContainText("Court 1 · Indoor (2 Hours)");
     await expect(page.locator("main")).toContainText("₱1,700");
     await expect(page.locator("main")).toContainText("₱680");
     await expect(page.locator("main")).toContainText("₱1,020");
@@ -36,7 +36,7 @@ test.describe("Phase 1 guest booking & receipt E2E", () => {
     await page.goto("/pickleball");
 
     const summary = page.getByLabel("Your Booking Summary");
-    await expect(summary).toContainText("Court 1 — Indoor");
+    await expect(summary).toContainText("Court 1 · Indoor");
     await expect(summary).toContainText("₱1,700");
     await expect(summary).toContainText("₱680");
     await expect(summary).toContainText("₱1,020");

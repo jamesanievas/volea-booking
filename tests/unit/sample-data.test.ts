@@ -180,7 +180,7 @@ describe("Seeded receipt & localStorage booking persistence", () => {
       guestEmail: "paolo@example.com",
       guestMobile: "+63 900 123 4567",
       proofFileName: "proof.png",
-      reservationTitle: "Court 1 — Indoor (2 Hours)",
+      reservationTitle: "Court 1 · Indoor (2 Hours)",
       scheduleLabel: "Sun, Dec 6 · 4:00 PM – 6:00 PM (Asia/Manila)",
       totalPhp: 1700,
       depositPhp: 680,

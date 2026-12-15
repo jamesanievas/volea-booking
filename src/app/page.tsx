@@ -76,21 +76,12 @@ export default function HomePage() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
+          <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-court-tint">
             <img
               src="/images/volea_indoor_pickleball_courts.jpeg"
               alt="Volea's modern indoor pickleball hall with terracotta-and-slate hardcourts and linear overhead lighting"
               className="w-full h-full object-cover"
             />
-            <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface/90 backdrop-blur-md border border-white/60 shadow-glass-chip">
-              <span
-                className="w-2 h-2 rounded-full bg-light-primary"
-                aria-hidden="true"
-              />
-              <span className="font-label font-medium text-[13px] text-brand-navy tabular-nums">
-                Court 1 Open · Today 4:00 PM
-              </span>
-            </div>
           </div>
         </div>
       </section>

@@ -336,7 +336,7 @@ export function CheckoutDrawer({
           </div>
           <div className="flex flex-col gap-1.5 flex-1">
             <span className="font-label text-label-sm text-light-primary">
-              Demo QR — Do not send real funds
+              Demo QR only. Do not send real funds.
             </span>
             <span className="font-title text-title-md text-brand-navy">
               {CLUB_CONTACT.qrAccountName}
@@ -550,8 +550,9 @@ export function CheckoutDrawer({
           </button>
 
           <p className="font-body text-[12px] leading-[1.45] text-light-outline text-center">
-            Portfolio concept demo — fictional venue in Tanay, Rizal. Placeholder
-            QR only; no real bookings, charges, or personal data are transmitted.
+            Portfolio concept demo for a fictional venue in Tanay, Rizal.
+            Placeholder QR only. No real bookings, charges, or personal data are
+            transmitted.
           </p>
         </form>
       </aside>

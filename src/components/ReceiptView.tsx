@@ -232,9 +232,9 @@ export function ReceiptView({ code }: { code: string }) {
         </div>
 
         <p className="font-body text-[12px] leading-[1.45] text-light-outline pt-4 border-t border-light-outline-variant">
-          Portfolio concept demo — fictional venue in Tanay, Rizal. This receipt
-          is stored locally in your browser; no real reservation or payment was
-          processed.
+          Portfolio concept demo for a fictional venue in Tanay, Rizal. This
+          receipt is stored locally in your browser, and no real reservation or
+          payment was processed.
         </p>
       </section>
     </div>

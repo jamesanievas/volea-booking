@@ -90,7 +90,7 @@ export function WellnessBooking() {
       summaryTitle: `${coach.name} (1-on-1)`,
       summarySchedule: `${selectedDate.label} · ${chosenSlot}`,
       totalLabel: `Total (1 hr × ${formatPhp(coach.pricePhp)})`,
-      reservationTitle: `${coach.name} — 1-on-1 Session (1 Hour)`,
+      reservationTitle: `${coach.name} · 1-on-1 Session (1 Hour)`,
       scheduleLabel: `${selectedDate.label} · ${chosenSlot} (Asia/Manila)`,
       totalPhp: split.total,
       depositPhp: split.deposit,

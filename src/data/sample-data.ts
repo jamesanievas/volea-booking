@@ -344,7 +344,7 @@ export const SEEDED_RECEIPTS: Record<string, BookingRecord> = {
     guestMobile: "+63 900 000 0000",
     gcashRef: "904182736",
     proofFileName: "gcash-receipt-680.png",
-    reservationTitle: "Court 1 — Indoor (2 Hours)",
+    reservationTitle: "Court 1 · Indoor (2 Hours)",
     scheduleLabel: "Sun, Dec 6 · 4:00 PM – 6:00 PM (Asia/Manila)",
     totalPhp: 1700,
     depositPhp: 680,
