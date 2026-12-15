@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { AssistantTurn } from "@/lib/assistant";
 
 const STARTER_PROMPTS = [
@@ -143,31 +144,32 @@ export function ClubAssistant() {
 
   return (
     <>
-      {/* Floating Bottom-Right Trigger */}
+      {/* Navbar AI Trigger */}
       <button
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open Volea AI Assistant"
         aria-expanded={open}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 h-[50px] pl-2.5 pr-4 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[14px] ring-2 ring-light-surface/90 shadow-hero-media cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+        className="justify-self-end inline-flex items-center gap-2 h-[38px] pl-1.5 pr-3.5 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-sm hover:bg-brand-navy/90 cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
       >
-        <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+        <span className="w-[26px] h-[26px] rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
           <span
-            className="material-symbols-outlined text-[18px]"
+            className="material-symbols-outlined text-[15px]"
             aria-hidden="true"
           >
             auto_awesome
           </span>
         </span>
         <span className="whitespace-nowrap">Ask Volea</span>
-        <span className="px-1.5 py-0.5 rounded-sm bg-white/10 text-light-inverse-primary font-label font-semibold text-[11px] uppercase tracking-[0.04em]">
+        <span className="px-1.5 py-0.5 rounded-sm bg-white/10 text-light-inverse-primary font-label font-semibold text-[10px] leading-none uppercase tracking-[0.04em]">
           AI
         </span>
       </button>
 
       {/* Slide-Over Assistant Drawer */}
-      {mounted && (
+      {mounted &&
+        createPortal(
         <div
           className="fixed inset-0 z-50 flex justify-end"
           role="dialog"
@@ -303,7 +305,8 @@ export function ClubAssistant() {
               </button>
             </form>
           </aside>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

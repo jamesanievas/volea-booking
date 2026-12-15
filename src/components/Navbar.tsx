@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ClubAssistant } from "./ClubAssistant";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -69,12 +70,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <Link
-          href="/pickleball"
-          className="justify-self-end inline-flex items-center justify-center h-[36px] px-4 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-sm hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
-        >
-          Book a Court
-        </Link>
+        <ClubAssistant />
       </div>
     </header>
   );
