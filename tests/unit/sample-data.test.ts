@@ -5,6 +5,7 @@ import {
   calculateClassTotal,
   calculateCoachTotal,
   calculateCourtTotal,
+  COACHES,
   createBooking,
   formatHourRange,
   formatPhp,
@@ -13,6 +14,7 @@ import {
   getRemainingClassSpots,
   getReservedCourtHours,
   getSeededReservedCourtHours,
+  getTotalRemainingCoachSlots,
   isOnClassWaitlist,
   isPastManilaSlot,
   joinClassWaitlist,
@@ -307,5 +309,30 @@ describe("Seeded receipt & localStorage booking persistence", () => {
     expect(isOnClassWaitlist("reformer-pilates", targetDate)).toBe(false);
     joinClassWaitlist("reformer-pilates", targetDate, "guest@example.com");
     expect(isOnClassWaitlist("reformer-pilates", targetDate)).toBe(true);
+  });
+
+  it("counts remaining 1-on-1 coach slots and deducts after booking", () => {
+    const targetDate = "2026-12-20";
+    const totalSlots = COACHES.reduce((sum, c) => sum + c.slots.length, 0);
+    expect(getTotalRemainingCoachSlots(targetDate)).toBe(totalSlots);
+
+    const coach = COACHES[0];
+    createBooking({
+      kind: "coach",
+      guestName: "Bea Lim",
+      guestEmail: "bea@example.com",
+      guestMobile: "09001234567",
+      proofFileName: "proof.png",
+      reservationTitle: `${coach.name} · 1-on-1 Session (1 Hour)`,
+      scheduleLabel: `Sun, Dec 20 · ${coach.slots[0]} (Asia/Manila)`,
+      totalPhp: coach.pricePhp,
+      depositPhp: Math.round(coach.pricePhp * 0.4),
+      venueBalancePhp: coach.pricePhp - Math.round(coach.pricePhp * 0.4),
+      dateId: targetDate,
+      coachId: coach.id,
+      coachSlot: coach.slots[0],
+    });
+
+    expect(getTotalRemainingCoachSlots(targetDate)).toBe(totalSlots - 1);
   });
 });

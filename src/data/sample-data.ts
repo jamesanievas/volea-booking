@@ -879,6 +879,13 @@ export function getBookedCoachSlots(coachId: string, dateId: string): string[] {
     .filter((slot): slot is string => Boolean(slot));
 }
 
+export function getTotalRemainingCoachSlots(dateId: string): number {
+  return COACHES.reduce((sum, coach) => {
+    const booked = getBookedCoachSlots(coach.id, dateId);
+    return sum + coach.slots.filter((slot) => !booked.includes(slot)).length;
+  }, 0);
+}
+
 export function getAvailability(
   dateId: string,
   now: Date = new Date(),

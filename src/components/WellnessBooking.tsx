@@ -12,6 +12,7 @@ import {
   formatPhp,
   getBookedCoachSlots,
   getRemainingClassSpots,
+  getTotalRemainingCoachSlots,
   getTotalRemainingWellnessSpots,
   getWellnessDates,
   isOnClassWaitlist,
@@ -146,8 +147,10 @@ export function WellnessBooking() {
               />
               <button
                 type="button"
+                id="wellness-tab-classes"
                 role="tab"
                 aria-selected={mode === "classes"}
+                aria-controls="wellness-panel-classes"
                 onClick={() => setMode("classes")}
                 className={`relative z-10 min-h-[44px] px-4 rounded-full font-label font-medium text-[13px] whitespace-nowrap transition-[color,transform] duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
                   mode === "classes"
@@ -159,8 +162,10 @@ export function WellnessBooking() {
               </button>
               <button
                 type="button"
+                id="wellness-tab-coaches"
                 role="tab"
                 aria-selected={mode === "coaches"}
+                aria-controls="wellness-panel-coaches"
                 onClick={() => setMode("coaches")}
                 className={`relative z-10 min-h-[44px] px-4 rounded-full font-label font-medium text-[13px] whitespace-nowrap transition-[color,transform] duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
                   mode === "coaches"
@@ -195,7 +200,10 @@ export function WellnessBooking() {
         {wellnessDates.map((date) => {
           const isSelected = selectedDateId === date.id;
           void storageVersion;
-          const spotsLeft = getTotalRemainingWellnessSpots(date.id);
+          const availabilityCount =
+            mode === "classes"
+              ? getTotalRemainingWellnessSpots(date.id)
+              : getTotalRemainingCoachSlots(date.id);
           return (
             <button
               key={date.id}
@@ -231,7 +239,9 @@ export function WellnessBooking() {
                   isSelected ? "text-white/85" : "text-light-on-surface-variant"
                 }`}
               >
-                {spotsLeft} spots left
+                {mode === "classes"
+                  ? `${availabilityCount} spots left`
+                  : `${availabilityCount} slots left`}
               </span>
             </button>
           );
@@ -240,7 +250,12 @@ export function WellnessBooking() {
 
       {/* Group Studio Classes */}
       {mode === "classes" && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-14 flex flex-col gap-5">
+        <section
+          id="wellness-panel-classes"
+          role="tabpanel"
+          aria-labelledby="wellness-tab-classes"
+          className="max-w-7xl mx-auto px-4 sm:px-8 pb-14 flex flex-col gap-5"
+        >
           <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
             {selectedDate.isToday
               ? "Today's Group Studio Classes"
@@ -386,7 +401,13 @@ export function WellnessBooking() {
       )}
 
       {/* 1-on-1 Private Coaches */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 flex flex-col gap-5">
+      {mode === "coaches" && (
+        <section
+          id="wellness-panel-coaches"
+          role="tabpanel"
+          aria-labelledby="wellness-tab-coaches"
+          className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 flex flex-col gap-5"
+        >
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
             1-on-1 Private Coaches
@@ -498,7 +519,8 @@ export function WellnessBooking() {
             );
           })}
         </div>
-      </section>
+        </section>
+      )}
 
       {drawerOpen || checkoutSelection ? (
         <CheckoutDrawer

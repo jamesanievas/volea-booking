@@ -149,4 +149,32 @@ test.describe("Guest booking & receipt E2E", () => {
     await expect(drawer).toBeVisible();
     await expect(drawer).toContainText("Concept demo");
   });
+
+  test("switches exclusively between Group Studio Classes and 1-on-1 Coaches tabs on Wellness", async ({
+    page,
+  }) => {
+    await page.goto("/wellness");
+
+    const classesTab = page.getByRole("tab", { name: "Group Studio Classes" });
+    const coachesTab = page.getByRole("tab", { name: "1-on-1 Coaches" });
+
+    await expect(classesTab).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.getByRole("heading", { name: /Group Studio Classes/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "1-on-1 Private Coaches" }),
+    ).toHaveCount(0);
+    await expect(page.locator("main")).toContainText("spots left");
+
+    await coachesTab.click();
+    await expect(coachesTab).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.getByRole("heading", { name: "1-on-1 Private Coaches" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Group Studio Classes/i }),
+    ).toHaveCount(0);
+    await expect(page.locator("main")).toContainText("slots left");
+  });
 });
