@@ -3,12 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --motion-press-in: 90ms;
-  --motion-state-change: 180ms;
-  --motion-surface-enter: 560ms;
-  --motion-surface-exit: 420ms;
-  --motion-reveal: 1100ms;
-  --motion-media: 820ms;
+  --motion-press-in: 115ms;
+  --motion-state-change: 250ms;
+  --motion-surface-enter: 740ms;
+  --motion-surface-exit: 550ms;
+  --motion-reveal: 1425ms;
+  --motion-media: 1090ms;
+  --motion-blur: 4.5px;
+  --motion-blur-subtle: 3px;
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-sheet-exit: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -211,10 +213,12 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     from {
       opacity: 0;
       transform: translate3d(0, 28px, 0);
+      filter: blur(var(--motion-blur));
     }
     to {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+      filter: blur(0px);
     }
   }
 
@@ -226,36 +230,42 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     from {
       opacity: 0;
       transform: scale(0.92);
+      filter: blur(2px);
     }
     to {
       opacity: 1;
       transform: scale(1);
+      filter: blur(0px);
     }
   }
 
   .slot-check-enter {
-    animation: fluid-slot-check 400ms var(--ease-fluid) both;
-  }
-
-  .scroll-reveal {
-    transition:
-      opacity var(--motion-reveal) var(--ease-fluid),
-      transform var(--motion-reveal) var(--ease-fluid);
+    animation: fluid-slot-check 550ms var(--ease-fluid) both;
   }
 
   .scroll-reveal[data-revealed="false"] {
+    transition: none;
     opacity: 0;
-    transform: translate3d(0, 32px, 0);
+    transform: translate3d(0, 28px, 0);
+    filter: blur(var(--motion-blur));
+  }
+
+  .scroll-reveal[data-exit="top"][data-revealed="false"] {
+    transform: translate3d(0, -28px, 0);
   }
 
   .scroll-reveal[data-direction="left"][data-revealed="false"] {
-    opacity: 0;
     transform: translate3d(28px, 0, 0);
   }
 
   .scroll-reveal[data-revealed="true"] {
+    transition:
+      opacity var(--motion-reveal) var(--ease-fluid),
+      transform var(--motion-reveal) var(--ease-fluid),
+      filter var(--motion-reveal) var(--ease-fluid);
     opacity: 1;
     transform: translate3d(0, 0, 0);
+    filter: blur(0px);
   }
 }
 
@@ -513,23 +523,27 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
       0 8px 24px rgba(28, 25, 23, 0.06);
     opacity: 0;
     transform: translateY(-4px);
+    filter: blur(var(--motion-blur-subtle));
     transition:
       display var(--motion-state-change) var(--ease-fluid),
       overlay var(--motion-state-change) var(--ease-fluid),
       opacity var(--motion-state-change) var(--ease-fluid),
-      transform var(--motion-state-change) var(--ease-fluid);
+      transform var(--motion-state-change) var(--ease-fluid),
+      filter var(--motion-state-change) var(--ease-fluid);
     transition-behavior: allow-discrete;
   }
 
   select:not([multiple]):open::picker(select) {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0px);
   }
 
   @starting-style {
     select:not([multiple]):open::picker(select) {
       opacity: 0;
       transform: translateY(-4px);
+      filter: blur(var(--motion-blur-subtle));
     }
   }
 
@@ -598,6 +612,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     select:not([multiple]) option {
       transition: none !important;
       transform: none !important;
+      filter: none !important;
     }
   }
 }

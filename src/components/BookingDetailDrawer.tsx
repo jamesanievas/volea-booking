@@ -62,7 +62,7 @@ export function BookingDetailDrawer({
     const timer = setTimeout(() => {
       setMounted(false);
       setActiveBooking(null);
-    }, 420);
+    }, 550);
     return () => clearTimeout(timer);
   }, [booking]);
 
@@ -116,15 +116,15 @@ export function BookingDetailDrawer({
         onClick={onClose}
         className={`fixed inset-0 bg-brand-navy/30 backdrop-blur-[2px] transition-opacity ${
           visible
-            ? "opacity-100 duration-[520ms] ease-surface-enter"
+            ? "opacity-100 duration-surface-enter ease-surface-enter"
             : "opacity-0 duration-surface-exit ease-surface-exit"
         }`}
       />
       <aside
-        className={`relative z-10 w-full max-w-[500px] h-full bg-light-surface border-l border-light-outline-variant shadow-hero-media flex flex-col overflow-hidden transition-transform motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
+        className={`relative z-10 w-full max-w-[500px] h-full bg-light-surface border-l border-light-outline-variant shadow-hero-media flex flex-col overflow-hidden transition-[transform,filter] motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
           visible
-            ? "translate-x-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
-            : "translate-x-full motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
+            ? "translate-x-0 blur-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
+            : "translate-x-full blur-[3px] motion-reduce:blur-none motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
         }`}
       >
         {/* Header */}

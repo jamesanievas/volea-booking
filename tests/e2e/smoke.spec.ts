@@ -167,4 +167,23 @@ test.describe("Phase 0+1 smoke navigation", () => {
     await expect(page.locator("main img")).toHaveCount(6);
     await expect(page.locator("#meals-bowls img")).toHaveCount(1);
   });
+
+  test("re-triggers scroll-reveal animations when scrolling past and back up", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const firstReveal = page.locator("main .scroll-reveal").first();
+    await firstReveal.scrollIntoViewIfNeeded();
+    await expect(firstReveal).toHaveAttribute("data-revealed", "true");
+
+    // Scroll to the bottom so the first reveal exits above the viewport
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(firstReveal).toHaveAttribute("data-revealed", "false");
+    await expect(firstReveal).toHaveAttribute("data-exit", "top");
+
+    // Scroll back up so it re-enters and animates again
+    await firstReveal.scrollIntoViewIfNeeded();
+    await expect(firstReveal).toHaveAttribute("data-revealed", "true");
+  });
 });

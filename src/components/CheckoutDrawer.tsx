@@ -91,7 +91,7 @@ export function CheckoutDrawer({
     const timer = setTimeout(() => {
       setMounted(false);
       triggerRef.current?.focus();
-    }, 420);
+    }, 550);
     return () => clearTimeout(timer);
   }, [open]);
 
@@ -239,7 +239,7 @@ export function CheckoutDrawer({
         onClick={onClose}
         className={`fixed inset-0 bg-brand-navy/20 backdrop-blur-[2px] transition-opacity ${
           visible
-            ? "opacity-100 duration-[520ms] ease-surface-enter"
+            ? "opacity-100 duration-surface-enter ease-surface-enter"
             : "opacity-0 duration-surface-exit ease-surface-exit"
         }`}
       />
@@ -247,10 +247,10 @@ export function CheckoutDrawer({
       {/* 460px Right-Side Slide-Over Drawer */}
       <aside
         ref={panelRef}
-        className={`relative z-10 w-full sm:w-[460px] h-full bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col shadow-2xl transition-transform motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
+        className={`relative z-10 w-full sm:w-[460px] h-full bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col shadow-2xl transition-[transform,filter] motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
           visible
-            ? "translate-x-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
-            : "translate-x-full motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
+            ? "translate-x-0 blur-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
+            : "translate-x-full blur-[3px] motion-reduce:blur-none motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
         }`}
       >
         {/* Fixed Header */}
