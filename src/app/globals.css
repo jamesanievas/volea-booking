@@ -250,10 +250,6 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     filter: blur(var(--motion-blur));
   }
 
-  .scroll-reveal[data-exit="top"][data-revealed="false"] {
-    transform: translate3d(0, -28px, 0);
-  }
-
   .scroll-reveal[data-direction="left"][data-revealed="false"] {
     transform: translate3d(28px, 0, 0);
   }

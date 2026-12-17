@@ -168,7 +168,7 @@ test.describe("Phase 0+1 smoke navigation", () => {
     await expect(page.locator("#meals-bowls img")).toHaveCount(1);
   });
 
-  test("re-triggers scroll-reveal animations when scrolling past and back up", async ({
+  test("keeps scroll-reveal animations revealed when scrolling past and back up", async ({
     page,
   }) => {
     await page.goto("/");
@@ -179,10 +179,9 @@ test.describe("Phase 0+1 smoke navigation", () => {
 
     // Scroll to the bottom so the first reveal exits above the viewport
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(firstReveal).toHaveAttribute("data-revealed", "false");
-    await expect(firstReveal).toHaveAttribute("data-exit", "top");
+    await expect(firstReveal).toHaveAttribute("data-revealed", "true");
 
-    // Scroll back up so it re-enters and animates again
+    // Scroll back up — it should remain revealed without resetting
     await firstReveal.scrollIntoViewIfNeeded();
     await expect(firstReveal).toHaveAttribute("data-revealed", "true");
   });
