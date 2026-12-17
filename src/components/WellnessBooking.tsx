@@ -33,48 +33,6 @@ const CheckoutDrawer = dynamic(
   { ssr: false },
 );
 
-const CLASS_RHYTHM: Record<
-  string,
-  {
-    phase: string;
-    startDisplay: string;
-    period: string;
-    focus: string;
-    panelClass: string;
-    badgeClass: string;
-  }
-> = {
-  "reformer-pilates": {
-    phase: "Morning",
-    startDisplay: "8:00",
-    period: "AM",
-    focus: "Core & Posture",
-    panelClass: "bg-court-tint/70 border-court-border/70",
-    badgeClass: "bg-light-surface text-light-primary border border-court-border",
-  },
-  "mobility-recovery": {
-    phase: "Midday",
-    startDisplay: "10:30",
-    period: "AM",
-    focus: "Joint Recovery",
-    panelClass: "bg-[#E7ECE5]/80 border-[#E7ECE5]",
-    badgeClass: "bg-light-surface text-brand-navy border border-light-outline-variant",
-  },
-  "footwork-conditioning": {
-    phase: "Dusk",
-    startDisplay: "5:30",
-    period: "PM",
-    focus: "Court Agility",
-    panelClass: "bg-light-surface-container border-light-outline-variant/80",
-    badgeClass: "bg-light-surface text-brand-navy border border-light-outline-variant",
-  },
-};
-
-const COACH_FOCUS_TAGS: Record<string, readonly string[]> = {
-  "coach-mara": ["Rotational Core", "Shoulder Longevity", "Full Reformer"],
-  "coach-enzo": ["Third-Shot Drops", "Kitchen Transitions", "Lateral Speed"],
-};
-
 const STUDIO_RITUAL_STEPS = [
   {
     step: "01",
@@ -95,6 +53,11 @@ const STUDIO_RITUAL_STEPS = [
       "Step straight from the studio into our limestone cafe for ceremonial matcha or electrolytes, or carry your warm-up onto Courts 1–4 next door.",
   },
 ] as const;
+
+function getStartTimeLabel(timeLabel: string): string {
+  const [start] = timeLabel.split("–");
+  return (start ?? timeLabel).trim();
+}
 
 export function WellnessBooking() {
   const wellnessDates = useMemo(() => getWellnessDates(7), []);
@@ -219,253 +182,188 @@ export function WellnessBooking() {
 
   return (
     <div className="bg-light-background">
-      {/* Band 1: Architectural Sanctuary Header + Compact Studio Video Ribbon */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-12 pb-6 flex flex-col gap-7">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end hero-enter">
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
-              Classes &amp; 1-on-1 Coaching
-            </h1>
-            <p className="font-body text-[17px] leading-[1.55] text-light-on-surface-variant max-w-[50ch]">
-              A quiet, sun-lit studio built for Reformer Pilates, joint
-              recovery, and court-ready conditioning. Small rooms, unhurried
-              pacing, and private coaching tailored to how you move.
-            </p>
-          </div>
-
-          <dl className="lg:col-span-5 grid grid-cols-3 gap-4 pt-5 lg:pt-0 border-t lg:border-t-0 lg:border-l border-light-outline-variant lg:pl-8">
-            <div className="min-w-0">
-              <dt className="font-label text-[12px] text-light-outline">
-                Rooms
-              </dt>
-              <dd className="font-title font-semibold text-[15px] text-brand-navy mt-1">
-                Studio A &amp; B
-              </dd>
-            </div>
-            <div className="min-w-0">
-              <dt className="font-label text-[12px] text-light-outline">
-                Class Cap
-              </dt>
-              <dd className="font-title font-semibold text-[15px] text-brand-navy tabular-nums mt-1">
-                8–10 guests
-              </dd>
-            </div>
-            <div className="min-w-0">
-              <dt className="font-label text-[12px] text-light-outline">
-                Grip Socks
-              </dt>
-              <dd className="font-title font-semibold text-[15px] text-brand-navy tabular-nums mt-1">
-                ₱250 at desk
-              </dd>
-            </div>
-          </dl>
+      {/* Band 1: Split Editorial Hero (matches Pickleball & Cafe proportions) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="lg:col-span-6 flex flex-col gap-4 hero-enter">
+          <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
+            Classes &amp; 1-on-1 Coaching
+          </h1>
+          <p className="font-body text-[16px] sm:text-[17px] leading-[1.55] text-light-on-surface-variant max-w-[48ch]">
+            A sun-lit studio for Reformer Pilates, joint recovery, and
+            court-ready conditioning. Small rooms and unhurried pacing.
+          </p>
+          <p className="pt-4 border-t border-light-outline-variant font-label text-[13px] text-light-on-surface-variant tabular-nums">
+            Studio A &amp; B · 8–10 guests per class · Grip socks ₱250 at desk
+          </p>
         </div>
 
-        {/* Compact Architectural Studio Video Ribbon */}
         <div
-          className="relative w-full h-[200px] sm:h-[236px] lg:h-[256px] rounded-xl overflow-clip shadow-elevated-card bg-pool-tint hero-enter"
+          className="lg:col-span-6 hero-enter"
           style={{ animationDelay: "140ms" }}
         >
-          <SpaceAmbientVideo
-            src="/videos/volea-wellness.mp4"
-            poster="/images/volea_wellness_studio.webp"
-            ariaLabel="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors, linen curtains, and reformer machines"
-            priority
-            className="w-full h-full object-cover object-center block"
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-navy/65 via-brand-navy/20 to-transparent"
-            aria-hidden="true"
-          />
-          <div className="pointer-events-none absolute inset-x-4 sm:inset-x-6 bottom-3.5 sm:bottom-4 flex items-center justify-start">
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm shadow-glass-chip font-label font-medium text-[12px] text-light-on-primary tabular-nums">
-              {selectedDate.label} ·{" "}
-              {mode === "classes"
-                ? `${selectedDayClassSpots} class spots open`
-                : `${selectedDayCoachSlots} private slots open`}
-            </span>
+          <div className="relative w-full aspect-[16/10] rounded-xl overflow-clip shadow-hero-media bg-pool-tint">
+            <SpaceAmbientVideo
+              src="/videos/volea-wellness.mp4"
+              poster="/images/volea_wellness_studio.webp"
+              ariaLabel="Volea's bright minimalist indoor Reformer Pilates studio with pale oak floors, linen curtains, and reformer machines"
+              priority
+              className="w-full h-full object-cover object-center block"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/50 via-brand-navy/15 to-transparent"
+              aria-hidden="true"
+            />
+            <div className="pointer-events-none absolute left-4 bottom-4 inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm shadow-glass-chip">
+              <span className="font-label font-medium text-[12px] text-light-on-primary tabular-nums">
+                {selectedDate.label} ·{" "}
+                {mode === "classes"
+                  ? `${selectedDayClassSpots} class spots open`
+                  : `${selectedDayCoachSlots} private slots open`}
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Band 2: Unified Studio Booking Desk (Centered Mode Switcher + 7-Day Live Manila Strip) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-10">
-        <div className="bg-light-surface rounded-xl p-5 sm:p-7 shadow-elevated-card flex flex-col gap-6">
-          <div className="flex flex-col items-center text-center gap-3 pb-6 border-b border-light-outline-variant">
-            <span className="font-label font-semibold text-[12px] uppercase tracking-[0.08em] text-light-primary">
-              Choose Your Studio Experience
-            </span>
-
-            <div
-              role="tablist"
-              aria-label="Wellness booking mode"
-              className="relative grid grid-cols-2 items-center w-full max-w-[540px] p-1.5 rounded-full bg-brand-navy shadow-selected-charcoal"
+      {/* Band 2: Lightweight Mode Toggle & 7-Day Date Strip directly on canvas */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-8 flex flex-col gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Wellness booking mode"
+            className="relative inline-grid grid-cols-2 items-center w-full sm:w-auto sm:min-w-[380px] p-1 rounded-full bg-light-surface-container border border-light-outline-variant"
+          >
+            <span
+              aria-hidden="true"
+              data-active-tab={mode}
+              className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-navy shadow-selected-charcoal transition-transform duration-[320ms] ease-surface-enter"
+              style={{
+                transform:
+                  mode === "coaches" ? "translateX(100%)" : "translateX(0%)",
+              }}
+            />
+            <button
+              ref={classesTabRef}
+              type="button"
+              id="wellness-tab-classes"
+              role="tab"
+              tabIndex={mode === "classes" ? 0 : -1}
+              aria-selected={mode === "classes"}
+              onClick={() => setMode("classes")}
+              onKeyDown={handleTabKeyDown}
+              className={`relative z-10 inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 rounded-full font-label font-semibold text-[13px] sm:text-[14px] whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
+                mode === "classes"
+                  ? "text-light-on-primary"
+                  : "text-light-on-surface-variant hover:text-brand-navy"
+              }`}
             >
-              <span
-                aria-hidden="true"
-                data-active-tab={mode}
-                className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-light-primary shadow-btn-primary-cta transition-transform duration-[440ms] ease-surface-enter"
-                style={{
-                  transform:
-                    mode === "coaches" ? "translateX(100%)" : "translateX(0%)",
-                }}
-              />
-              <button
-                ref={classesTabRef}
-                type="button"
-                id="wellness-tab-classes"
-                role="tab"
-                tabIndex={mode === "classes" ? 0 : -1}
-                aria-selected={mode === "classes"}
-                onClick={() => setMode("classes")}
-                onKeyDown={handleTabKeyDown}
-                className={`relative z-10 inline-flex items-center justify-center gap-2 min-h-[48px] sm:min-h-[52px] px-3 sm:px-6 rounded-full font-label font-semibold text-[13px] sm:text-[15px] whitespace-nowrap transition-[color,transform] duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy ${
-                  mode === "classes"
-                    ? "text-light-on-primary"
-                    : "text-white/75 hover:text-white"
-                }`}
-              >
-                <span>Group Studio Classes</span>
-                <span
-                  aria-hidden="true"
-                  className={`hidden sm:inline-flex items-center justify-center min-w-[24px] h-[22px] px-1.5 rounded-full text-[11px] font-semibold tabular-nums ${
-                    mode === "classes"
-                      ? "bg-white/20 text-white"
-                      : "bg-white/10 text-white/75"
-                  }`}
-                >
-                  {selectedDayClassSpots}
-                </span>
-              </button>
-              <button
-                ref={coachesTabRef}
-                type="button"
-                id="wellness-tab-coaches"
-                role="tab"
-                tabIndex={mode === "coaches" ? 0 : -1}
-                aria-selected={mode === "coaches"}
-                onClick={() => setMode("coaches")}
-                onKeyDown={handleTabKeyDown}
-                className={`relative z-10 inline-flex items-center justify-center gap-2 min-h-[48px] sm:min-h-[52px] px-3 sm:px-6 rounded-full font-label font-semibold text-[13px] sm:text-[15px] whitespace-nowrap transition-[color,transform] duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy ${
-                  mode === "coaches"
-                    ? "text-light-on-primary"
-                    : "text-white/75 hover:text-white"
-                }`}
-              >
-                <span>1-on-1 Coaches</span>
-                <span
-                  aria-hidden="true"
-                  className={`hidden sm:inline-flex items-center justify-center min-w-[24px] h-[22px] px-1.5 rounded-full text-[11px] font-semibold tabular-nums ${
-                    mode === "coaches"
-                      ? "bg-white/20 text-white"
-                      : "bg-white/10 text-white/75"
-                  }`}
-                >
-                  {selectedDayCoachSlots}
-                </span>
-              </button>
-            </div>
-
-            <p className="font-body text-[13px] text-light-on-surface-variant">
-              Live Studio Schedule · Asia/Manila — select a day below to check
-              real-time openings.
-            </p>
+              Group Studio Classes
+            </button>
+            <button
+              ref={coachesTabRef}
+              type="button"
+              id="wellness-tab-coaches"
+              role="tab"
+              tabIndex={mode === "coaches" ? 0 : -1}
+              aria-selected={mode === "coaches"}
+              onClick={() => setMode("coaches")}
+              onKeyDown={handleTabKeyDown}
+              className={`relative z-10 inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 rounded-full font-label font-semibold text-[13px] sm:text-[14px] whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${
+                mode === "coaches"
+                  ? "text-light-on-primary"
+                  : "text-light-on-surface-variant hover:text-brand-navy"
+              }`}
+            >
+              1-on-1 Coaches
+            </button>
           </div>
 
-          {/* 7-Day Live Manila Date Strip */}
-          <div className="date-strip-scrollbar flex items-stretch gap-2.5 sm:gap-3 overflow-x-auto pb-1">
-            {wellnessDates.map((date) => {
-              const isSelected = selectedDateId === date.id;
-              const availabilityCount =
-                mode === "classes"
-                  ? getTotalRemainingWellnessSpots(date.id)
-                  : getTotalRemainingCoachSlots(date.id);
+          <span className="font-label text-[13px] text-light-outline tabular-nums">
+            {mode === "classes"
+              ? "40% QRPh deposit · Balance at studio desk"
+              : "1-hour private session · Studio or court bay included"}
+          </span>
+        </div>
 
-              return (
-                <button
-                  key={date.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedDateId(date.id);
-                    setSpotCounts({});
-                    setSelectedCoachSlots({});
-                  }}
-                  aria-pressed={isSelected}
-                  className={
-                    isSelected
-                      ? "flex-1 min-w-[112px] min-h-[84px] px-4 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,color,box-shadow] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                      : "flex-1 min-w-[112px] min-h-[84px] px-4 py-3 rounded-md bg-light-background border border-light-outline-variant hover:border-light-primary/60 text-brand-navy flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                  }
-                >
-                  <div className="w-full flex items-center justify-between gap-2">
-                    <span
-                      className={`font-label font-semibold text-[11px] tracking-[0.04em] ${
-                        isSelected
-                          ? "text-light-inverse-primary"
-                          : "text-light-on-surface-variant"
-                      }`}
-                    >
-                      {date.isToday ? "TODAY" : date.dayShort}
-                    </span>
-                    <span
-                      className={`font-label text-[11px] ${
-                        isSelected ? "text-white/70" : "text-light-outline"
-                      }`}
-                    >
-                      {date.monthShort}
-                    </span>
-                  </div>
+        {/* 7-Day Live Manila Date Strip */}
+        <div className="date-strip-scrollbar flex items-stretch gap-2.5 overflow-x-auto pb-1">
+          {wellnessDates.map((date) => {
+            const isSelected = selectedDateId === date.id;
+            const availabilityCount =
+              mode === "classes"
+                ? getTotalRemainingWellnessSpots(date.id)
+                : getTotalRemainingCoachSlots(date.id);
+
+            return (
+              <button
+                key={date.id}
+                type="button"
+                onClick={() => {
+                  setSelectedDateId(date.id);
+                  setSpotCounts({});
+                  setSelectedCoachSlots({});
+                }}
+                aria-pressed={isSelected}
+                className={
+                  isSelected
+                    ? "flex-1 min-w-[112px] min-h-[82px] px-4 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,color,box-shadow] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                    : "flex-1 min-w-[112px] min-h-[82px] px-4 py-3 rounded-md bg-light-surface border border-light-outline-variant/80 shadow-compact-card hover:border-light-primary/60 text-brand-navy flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                }
+              >
+                <div className="w-full flex items-center justify-between gap-2">
                   <span
-                    className={`font-display font-bold text-[24px] leading-none ${
-                      isSelected ? "text-white" : "text-brand-navy"
-                    }`}
-                  >
-                    {date.dayNum}
-                  </span>
-                  <span
-                    className={`font-body text-[11px] ${
+                    className={`font-label font-semibold text-[11px] tracking-[0.04em] ${
                       isSelected
-                        ? "text-white/80"
+                        ? "text-light-inverse-primary"
                         : "text-light-on-surface-variant"
                     }`}
                   >
-                    {mode === "classes"
-                      ? `${availabilityCount} spots left`
-                      : `${availabilityCount} slots left`}
+                    {date.isToday ? "TODAY" : date.dayShort}
                   </span>
-                </button>
-              );
-            })}
-          </div>
+                  <span
+                    className={`font-label text-[11px] ${
+                      isSelected ? "text-white/70" : "text-light-outline"
+                    }`}
+                  >
+                    {date.monthShort}
+                  </span>
+                </div>
+                <span
+                  className={`font-display font-bold text-[24px] leading-none ${
+                    isSelected ? "text-white" : "text-brand-navy"
+                  }`}
+                >
+                  {date.dayNum}
+                </span>
+                <span
+                  className={`font-label text-[11px] ${
+                    isSelected ? "text-white/80" : "text-light-outline"
+                  }`}
+                >
+                  {availabilityCount}{" "}
+                  {mode === "classes" ? "spots left" : "slots left"}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* Band 3: Active Schedule Panel */}
+      {/* Band 3: Streamlined Group Studio Classes */}
       {mode === "classes" && (
         <section
           id="wellness-panel-classes"
           role="tabpanel"
           aria-labelledby="wellness-tab-classes"
-          className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 flex flex-col gap-6"
+          className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 flex flex-col gap-5"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <h2 className="font-display font-bold text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
-                {selectedDate.isToday
-                  ? "Today's Group Studio Classes"
-                  : `${selectedDate.label} Group Studio Classes`}
-              </h2>
-              <p className="font-body text-[14px] text-light-on-surface-variant">
-                Three daily rhythms from morning alignment to dusk court
-                conditioning.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-light-surface-container font-label font-medium text-[12px] text-brand-navy tabular-nums">
-              40% QRPh deposit · Balance at studio desk
-            </span>
-          </div>
+          <h2 className="font-display font-bold text-[24px] sm:text-[30px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
+            {selectedDate.isToday
+              ? "Today's Group Studio Classes"
+              : `${selectedDate.label} Group Studio Classes`}
+          </h2>
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-4">
             {WELLNESS_CLASSES.map((cls, idx) => {
               const remaining = getRemainingClassSpots(cls.id, selectedDateId);
               const taken = Math.max(0, cls.capacity - remaining);
@@ -476,105 +374,75 @@ export function WellnessBooking() {
                   ? 0
                   : Math.min(spotCounts[cls.id] ?? 0, maxSelectable);
               const totalForButton = cls.pricePhp * currentSpots;
-              const rhythm = CLASS_RHYTHM[cls.id] ?? {
-                phase: "Studio",
-                startDisplay: cls.timeLabel.split(" ")[0],
-                period: "",
-                focus: "Guided Session",
-                panelClass: "bg-light-surface-container border-light-outline-variant",
-                badgeClass:
-                  "bg-light-surface text-brand-navy border border-light-outline-variant",
-              };
 
               return (
-                <ScrollReveal key={cls.id} delayMs={idx * 100}>
+                <ScrollReveal key={cls.id} delayMs={idx * 80}>
                   <article className="bg-light-surface rounded-xl shadow-elevated-card overflow-hidden">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                      {/* Left Architectural Time Column */}
-                      <div
-                        className={`lg:col-span-3 p-6 flex flex-row lg:flex-col justify-between items-center lg:items-start gap-4 border-b lg:border-b-0 lg:border-r ${rhythm.panelClass}`}
-                      >
-                        <div className="flex flex-col gap-1">
-                          <span className="font-label font-semibold text-[12px] text-light-on-surface-variant">
-                            {rhythm.phase} Session
-                          </span>
-                          <div className="flex items-baseline gap-1.5 tabular-nums">
-                            <span className="font-display font-bold text-[32px] leading-none tracking-[-0.02em] text-brand-navy">
-                              {rhythm.startDisplay}
-                            </span>
-                            {rhythm.period && (
-                              <span className="font-label font-semibold text-[13px] text-light-on-surface-variant">
-                                {rhythm.period}
-                              </span>
-                            )}
+                    <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
+                      {/* Left: Time + Class Details + Occupancy Dots */}
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-7 flex-1 min-w-0">
+                        <div className="sm:w-[144px] shrink-0 tabular-nums">
+                          <div className="font-display font-bold text-[22px] leading-tight tracking-[-0.02em] text-brand-navy">
+                            {getStartTimeLabel(cls.timeLabel)}
                           </div>
-                          <span className="font-label text-[12px] text-light-outline tabular-nums">
+                          <div className="font-label text-[12px] text-light-outline mt-0.5">
                             {cls.timeLabel}
-                          </span>
+                          </div>
                         </div>
 
-                        <span
-                          className={`inline-flex items-center px-2.5 py-1 rounded-full font-label font-semibold text-[11px] shrink-0 ${rhythm.badgeClass}`}
-                        >
-                          {rhythm.focus}
-                        </span>
-                      </div>
-
-                      {/* Center Editorial Class Details + Visual Spot Meter */}
-                      <div className="lg:col-span-5 p-6 flex flex-col justify-between gap-4">
-                        <div className="flex flex-col gap-2">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-label font-medium text-[12px] text-light-outline">
+                        <div className="flex flex-col gap-2 min-w-0 flex-1">
+                          <div className="flex flex-col gap-0.5">
+                            <h3 className="font-display font-semibold text-[20px] sm:text-[22px] leading-[1.2] tracking-[-0.02em] text-brand-navy">
+                              {cls.name}
+                            </h3>
+                            <span className="font-label text-[12px] text-light-outline">
                               {cls.meta}
                             </span>
-                            <span
-                              className="w-1 h-1 rounded-full bg-light-outline-variant"
-                              aria-hidden="true"
-                            />
-                            <span className="font-label font-semibold text-[12px] text-light-primary tabular-nums">
-                              {formatPhp(cls.pricePhp)} / class
-                            </span>
                           </div>
 
-                          <h3 className="font-display font-semibold text-[22px] leading-[1.2] tracking-[-0.02em] text-brand-navy">
-                            {cls.name}
-                          </h3>
-
-                          <p className="font-body text-[14px] leading-[1.55] text-light-on-surface-variant max-w-[48ch]">
+                          <p className="font-body text-[14px] leading-[1.55] text-light-on-surface-variant max-w-[54ch]">
                             {cls.description}
                           </p>
-                        </div>
 
-                        {/* Visual Room Occupancy Dots */}
-                        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-light-outline-variant/60">
-                          <div
-                            className="flex items-center gap-1.5"
-                            aria-hidden="true"
-                          >
-                            {Array.from({ length: cls.capacity }, (_, i) => {
-                              const isTaken = i < taken;
-                              return (
-                                <span
-                                  key={i}
-                                  className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                                    isTaken
-                                      ? "bg-light-outline-variant"
-                                      : "bg-light-primary"
-                                  }`}
-                                />
-                              );
-                            })}
+                          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                            <div
+                              className="flex items-center gap-1.5"
+                              aria-hidden="true"
+                            >
+                              {Array.from({ length: cls.capacity }, (_, i) => {
+                                const isTaken = i < taken;
+                                return (
+                                  <span
+                                    key={i}
+                                    className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                                      isTaken
+                                        ? "bg-light-outline-variant"
+                                        : "bg-light-primary"
+                                    }`}
+                                  />
+                                );
+                              })}
+                            </div>
+                            <span className="font-label font-medium text-[12px] text-light-on-surface-variant tabular-nums">
+                              {remaining === 0
+                                ? "Sold out"
+                                : `${remaining} of ${cls.capacity} spots left`}
+                            </span>
                           </div>
-                          <span className="font-label font-medium text-[12px] text-light-on-surface-variant tabular-nums">
-                            {remaining === 0
-                              ? "Sold out"
-                              : `${remaining} of ${cls.capacity} spots left`}
-                          </span>
                         </div>
                       </div>
 
-                      {/* Right Action Dock */}
-                      <div className="lg:col-span-4 p-6 pt-0 lg:pt-6 lg:border-l border-light-outline-variant/60 flex flex-col justify-center gap-3">
+                      {/* Right: Price + Booking Controls */}
+                      <div className="flex flex-col items-stretch lg:items-end gap-2.5 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-light-outline-variant/60 lg:pl-7">
+                        <div className="flex items-baseline lg:justify-end gap-1 tabular-nums">
+                          <span className="font-title font-semibold text-[18px] text-brand-navy">
+                            {formatPhp(cls.pricePhp)}
+                          </span>
+                          <span className="font-label text-[12px] text-light-outline">
+                            / class
+                          </span>
+                        </div>
+
                         {remaining === 0 ? (
                           onWaitlist ? (
                             <span className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-court-tint border border-court-border text-brand-navy font-label font-semibold text-[13px]">
@@ -594,7 +462,7 @@ export function WellnessBooking() {
                             </button>
                           )
                         ) : (
-                          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-stretch xl:items-center gap-2.5">
+                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                             <select
                               aria-label={`Spots for ${cls.name}`}
                               value={currentSpots}
@@ -604,7 +472,7 @@ export function WellnessBooking() {
                                   [cls.id]: Number(e.target.value),
                                 }))
                               }
-                              className="min-w-[126px] min-h-[44px] px-3.5 rounded-full border border-light-outline-variant bg-light-background text-brand-navy font-label font-medium text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                              className="min-w-[128px] min-h-[44px] px-3.5 rounded-full border border-light-outline-variant bg-light-background text-brand-navy font-label font-medium text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                             >
                               <option value={0}>Select spots</option>
                               {Array.from(
@@ -621,7 +489,7 @@ export function WellnessBooking() {
                               type="button"
                               disabled={currentSpots < 1}
                               onClick={() => openClassCheckout(cls.id)}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed whitespace-nowrap tabular-nums"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed whitespace-nowrap tabular-nums"
                             >
                               <span>
                                 {currentSpots > 0
@@ -690,27 +558,17 @@ export function WellnessBooking() {
         </section>
       )}
 
-      {/* 1-on-1 Private Coaches Dossiers */}
+      {/* Band 3 (Alt): Streamlined 1-on-1 Private Coaches */}
       {mode === "coaches" && (
         <section
           id="wellness-panel-coaches"
           role="tabpanel"
           aria-labelledby="wellness-tab-coaches"
-          className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 flex flex-col gap-6"
+          className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 flex flex-col gap-5"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div className="flex flex-col gap-1">
-              <h2 className="font-display font-bold text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
-                1-on-1 Private Coaches
-              </h2>
-              <p className="font-body text-[14px] text-light-on-surface-variant">
-                1-hour private session · Tailored instruction for {selectedDate.label}
-              </p>
-            </div>
-            <span className="inline-flex items-center self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-light-surface-container font-label font-medium text-[12px] text-brand-navy tabular-nums">
-              Private studio or court bay included
-            </span>
-          </div>
+          <h2 className="font-display font-bold text-[24px] sm:text-[30px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
+            1-on-1 Private Coaches
+          </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {COACHES.map((coach, idx) => {
@@ -723,75 +581,59 @@ export function WellnessBooking() {
                 (slot) => !bookedSlots.includes(slot),
               ).length;
               const hasOpenSlot = openCount > 0;
-              const focusTags = COACH_FOCUS_TAGS[coach.id] ?? [];
-              const headerBandClass =
-                coach.avatarVariant === "tint"
-                  ? "bg-court-tint/75 border-court-border/70"
-                  : "bg-light-surface-container border-light-outline-variant/80";
 
               return (
                 <ScrollReveal
                   key={coach.id}
-                  delayMs={idx * 100}
+                  delayMs={idx * 80}
                   className="h-full"
                 >
-                  <article className="h-full bg-light-surface rounded-xl shadow-elevated-card overflow-hidden flex flex-col">
-                    {/* Architectural Coach Header Band */}
-                    <div
-                      className={`p-6 sm:p-7 border-b flex items-start justify-between gap-4 ${headerBandClass}`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-full bg-brand-navy text-light-on-primary font-display font-bold text-[18px] tracking-[-0.02em] flex items-center justify-center shrink-0 shadow-selected-charcoal">
-                          {coach.initials}
+                  <article className="h-full bg-light-surface rounded-xl shadow-elevated-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3.5">
+                          <div className="w-12 h-12 rounded-full bg-brand-navy text-light-on-primary font-display font-bold text-[16px] tracking-[-0.02em] flex items-center justify-center shrink-0">
+                            {coach.initials}
+                          </div>
+                          <div className="flex flex-col gap-0.5">
+                            <h3 className="font-display font-semibold text-[21px] leading-[1.2] tracking-[-0.02em] text-brand-navy">
+                              {coach.name}
+                            </h3>
+                            <span className="font-body text-[14px] text-light-on-surface-variant">
+                              {coach.specialty}
+                            </span>
+                          </div>
                         </div>
-                        <div className="flex flex-col gap-0.5">
-                          <h3 className="font-display font-semibold text-[22px] leading-[1.2] tracking-[-0.02em] text-brand-navy">
-                            {coach.name}
-                          </h3>
-                          <span className="font-body text-[14px] text-light-on-surface-variant">
-                            {coach.specialty}
+
+                        <div className="flex flex-col items-end shrink-0 tabular-nums">
+                          <span className="font-title font-semibold text-[16px] text-brand-navy">
+                            {formatPhp(coach.pricePhp)}
+                            <span className="font-label font-normal text-[12px] text-light-outline">
+                              {" "}
+                              / hr
+                            </span>
+                          </span>
+                          <span className="font-label text-[12px] text-light-outline">
+                            {openCount === 0
+                              ? "Fully booked"
+                              : `${openCount} ${openCount === 1 ? "slot" : "slots"} open`}
                           </span>
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end gap-1 shrink-0">
-                        <span className="px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label font-semibold text-[13px] text-brand-navy tabular-nums">
-                          {formatPhp(coach.pricePhp)} / hr
-                        </span>
-                        <span className="font-label text-[11px] text-light-on-surface-variant tabular-nums">
-                          {openCount === 0
-                            ? "Fully booked"
-                            : `${openCount} ${openCount === 1 ? "slot" : "slots"} open`}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Dossier Body */}
-                    <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
-                      <div className="flex flex-col gap-3">
+                      <div className="flex flex-col gap-2">
                         <span className="font-label font-semibold text-[12px] text-light-primary">
                           {coach.credentials}
                         </span>
                         <p className="font-body text-[14px] leading-[1.55] text-light-on-surface-variant">
                           {coach.bio}
                         </p>
-                        {focusTags.length > 0 && (
-                          <div className="flex flex-wrap gap-2 pt-1">
-                            {focusTags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="px-2.5 py-1 rounded-sm bg-light-background border border-light-outline-variant font-label font-medium text-[11px] text-brand-navy"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
                       </div>
+                    </div>
 
-                      {/* Slot Selection Grid */}
-                      <div className="flex flex-col gap-3 pt-4 border-t border-light-outline-variant/70">
-                        <span className="font-label font-semibold text-[12px] text-light-outline">
+                    <div className="flex flex-col gap-4 pt-4 border-t border-light-outline-variant/60">
+                      <div className="flex flex-col gap-2.5">
+                        <span className="font-label font-medium text-[12px] text-light-outline">
                           Available 1-Hour Windows ({selectedDate.label})
                         </span>
                         <div className="grid grid-cols-3 gap-2.5">
@@ -826,8 +668,7 @@ export function WellnessBooking() {
                         </div>
                       </div>
 
-                      {/* Footer Action Bar */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                         <span className="font-body text-[12px] text-light-on-surface-variant tabular-nums">
                           {hasValidSelection
                             ? `${activeSlot} · ${formatPhp(Math.round(coach.pricePhp * 0.4))} deposit`
