@@ -743,28 +743,34 @@ export function PickleballBooking() {
                           ? "court-switch-notice"
                           : "max-hours-notice"
                       }
-                      className="rounded-r-sm border-l-2 border-light-primary bg-light-background px-4 py-3 flex items-start justify-between gap-3"
+                      className="grid-notice-alert rounded-btn bg-brand-navy text-light-inverse-on-surface px-4 py-3.5 flex items-start justify-between gap-3"
                     >
-                      <div className="flex flex-col gap-0.5">
-                        <span className="font-label font-semibold text-[13px] text-brand-navy">
-                          {gridNotice.title}
-                        </span>
-                        <span className="font-body text-[12px] text-light-on-surface-variant">
-                          {gridNotice.detailPrefix}{" "}
-                          <Link
-                            href="/contact"
-                            className="font-label font-medium text-brand-navy underline hover:text-light-primary"
-                          >
-                            Contact reception
-                          </Link>
-                          .
-                        </span>
+                      <div className="flex items-start gap-3 min-w-0">
+                        <span
+                          aria-hidden="true"
+                          className="grid-notice-beacon mt-1.5"
+                        />
+                        <div className="flex flex-col gap-0.5 min-w-0">
+                          <span className="font-title font-semibold text-[14px] leading-snug text-white">
+                            {gridNotice.title}
+                          </span>
+                          <span className="font-body text-[13px] leading-snug text-light-surface-container-highest">
+                            {gridNotice.detailPrefix}{" "}
+                            <Link
+                              href="/contact"
+                              className="font-label font-semibold text-light-inverse-primary underline hover:text-white"
+                            >
+                              Contact reception
+                            </Link>
+                            .
+                          </span>
+                        </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => setGridNotice(null)}
                         aria-label="Dismiss notice"
-                        className="min-w-[28px] min-h-[28px] -mr-1 -mt-0.5 rounded-sm text-light-outline hover:text-brand-navy hover:bg-light-surface-container flex items-center justify-center font-label text-[14px] leading-none transition-colors shrink-0"
+                        className="min-w-[30px] min-h-[30px] -mr-1 -mt-0.5 rounded-sm text-light-surface-container-highest hover:text-white hover:bg-white/10 flex items-center justify-center font-label text-[16px] leading-none transition-colors shrink-0"
                       >
                         ×
                       </button>

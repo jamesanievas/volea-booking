@@ -164,8 +164,101 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   display: inline-block;
 }
 
+/* Crucial grid alert (4-hour cap / court switch): high-contrast charcoal with continuous border loop */
+.grid-notice-alert {
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 14px rgba(28, 25, 23, 0.16);
+}
+
+.grid-notice-alert::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--pill-orbit),
+    rgba(253, 186, 116, 0.14) 0deg,
+    rgba(253, 186, 116, 0.14) 210deg,
+    rgba(194, 65, 12, 0.55) 265deg,
+    #c2410c 310deg,
+    #fdba74 345deg,
+    rgba(253, 186, 116, 0.14) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.grid-notice-beacon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.grid-notice-beacon::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #fdba74;
+}
+
 /* Spatial motion is opt-in under prefers-reduced-motion: no-preference */
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes grid-notice-enter {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes grid-notice-ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.75;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .grid-notice-alert {
+    animation: grid-notice-enter 320ms var(--ease-fluid) both;
+  }
+
+  .grid-notice-alert::before {
+    animation: pill-orbit-spin 3.6s linear infinite;
+  }
+
+  .grid-notice-beacon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1.5px solid #fdba74;
+    animation: grid-notice-ring 2.2s var(--ease-fluid) infinite;
+    pointer-events: none;
+  }
   html:has(#cafe-menu) {
     scroll-behavior: smooth;
   }
