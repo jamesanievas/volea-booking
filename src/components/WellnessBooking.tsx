@@ -181,9 +181,9 @@ export function WellnessBooking() {
   return (
     <div className="bg-light-background">
       {/* Band 1: Split Editorial Hero (matches Pickleball & Cafe proportions) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-5 sm:pt-6 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div className="lg:col-span-6 flex flex-col gap-4 hero-enter">
-          <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
+          <h1 className="font-display font-bold text-[32px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-brand-navy text-balance">
             Classes &amp; 1-on-1 Coaching
           </h1>
           <p className="font-body text-[16px] sm:text-[17px] leading-[1.55] text-light-on-surface-variant max-w-[48ch]">

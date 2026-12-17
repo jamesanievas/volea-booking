@@ -107,7 +107,7 @@ export function HomeHero() {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <div className="lg:col-span-5 relative flex flex-col gap-6 hero-enter">
         <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
           Indoor pickleball, studio wellness &amp; a courtside cafe.

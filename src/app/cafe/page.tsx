@@ -95,10 +95,10 @@ export default function CafePage() {
   return (
     <div className="bg-light-background">
       {/* Editorial Split Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-12 sm:pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-between gap-8 hero-enter">
           <div className="flex flex-col gap-5">
-            <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
+            <h1 className="font-display font-bold text-[32px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-brand-navy text-balance">
               Courtside Espresso, Matcha &amp; Bowls
             </h1>
 

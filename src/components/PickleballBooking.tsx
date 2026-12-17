@@ -428,10 +428,10 @@ export function PickleballBooking() {
   return (
     <div className="bg-light-background relative">
       {/* Compact Editorial Court-Hall Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         <div className="lg:col-span-7 flex flex-col gap-4 hero-enter">
           <div className="flex flex-col gap-2">
-            <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy">
+            <h1 className="font-display font-bold text-[32px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-brand-navy">
               Reserve a Court
             </h1>
             <p className="font-body text-[15px] sm:text-[16px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[54ch]">

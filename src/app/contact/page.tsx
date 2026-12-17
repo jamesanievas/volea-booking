@@ -13,7 +13,7 @@ export default function ContactPage() {
   return (
     <div className="bg-light-background">
       {/* Band 1: High-Contrast Charcoal Concierge Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-8">
         <div className="visit-volea-hero relative overflow-hidden text-light-on-primary rounded-xl p-7 sm:p-11 lg:p-12 shadow-elevated-card hero-enter border border-white/[0.06]">
           {/* Sculptural looping terracotta gradient shade + film grain */}
           <div
@@ -33,7 +33,7 @@ export default function ContactPage() {
                 <span className="font-label font-semibold text-[13px] uppercase tracking-[0.08em] text-light-inverse-primary">
                   Contact &amp; Location · Concept Demo
                 </span>
-                <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-light-on-primary">
+                <h1 className="font-display font-bold text-[32px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-light-on-primary">
                   Visit Volea
                 </h1>
                 <p className="font-body text-[16px] leading-[1.55] text-white/80 max-w-[48ch]">
