@@ -621,46 +621,39 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 }
 
-/* Navbar kinetic hover effects (brand lockup & primary links; AI button excluded) */
+/* Navbar hover effects (brand lockup & primary links; AI button excluded) */
 .volea-brand-wordmark {
-  transition: color var(--motion-state-change) var(--ease-fluid);
+  transition: color 220ms var(--ease-fluid);
 }
 
 .volea-brand-aura {
   position: absolute;
-  inset: -6px;
+  inset: -5px;
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(255, 241, 235, 0.95) 0%,
-    rgba(254, 215, 170, 0.5) 55%,
+    rgba(255, 241, 235, 0.9) 0%,
+    rgba(254, 215, 170, 0.4) 55%,
     transparent 74%
   );
   opacity: 0;
   pointer-events: none;
+  transition: opacity 220ms var(--ease-fluid);
 }
 
 .volea-nav-pill {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #fff6f1 0%, #fff1eb 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 4px 14px rgba(194, 65, 12, 0.14);
+  background-color: #fff1eb;
+  box-shadow: 0 2px 10px rgba(194, 65, 12, 0.08);
   opacity: 0;
   pointer-events: none;
-  overflow: hidden;
-  transition: opacity var(--motion-state-change) ease-out;
+  transition: opacity 220ms var(--ease-fluid);
 }
 
-.volea-nav-label-wrap {
-  perspective: 240px;
-}
-
-.volea-nav-label-hover {
-  opacity: 0;
-  transform: translateY(115%);
+.volea-nav-label {
+  transition: color 220ms var(--ease-fluid);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -668,100 +661,60 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     color: #c2410c;
   }
 
+  .volea-brand-link:hover .volea-brand-aura {
+    opacity: 1;
+  }
+
   .volea-nav-link:hover .volea-nav-pill {
     opacity: 1;
+  }
+
+  .volea-nav-link:hover .volea-nav-label {
+    color: #c2410c;
   }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  @keyframes volea-aura-spin {
-    from {
-      transform: scale(0.92) rotate(0deg);
-    }
-    to {
-      transform: scale(1.06) rotate(360deg);
-    }
-  }
-
   .volea-brand-logo {
-    transition: transform 340ms ease-out;
-    transition-timing-function: linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1);
-  }
-
-  .volea-brand-wordmark {
-    transition:
-      color var(--motion-state-change) var(--ease-fluid),
-      transform 320ms var(--ease-fluid);
+    transition: transform 240ms var(--ease-fluid);
   }
 
   .volea-brand-aura {
-    transform: scale(0.65);
+    transform: scale(0.85);
     transition:
-      opacity 220ms ease-out,
-      transform 340ms var(--ease-fluid);
+      opacity 220ms var(--ease-fluid),
+      transform 240ms var(--ease-fluid);
   }
 
   .volea-brand-link:hover .volea-brand-logo {
-    transform: translateY(-2px) rotate(-10deg) scale(1.09);
-  }
-
-  .volea-brand-link:hover .volea-brand-wordmark {
-    transform: translateX(2px);
+    transform: rotate(-4deg) scale(1.04);
   }
 
   .volea-brand-link:hover .volea-brand-aura {
-    opacity: 1;
-    animation: volea-aura-spin 5s linear infinite;
+    transform: scale(1);
   }
 
   .volea-nav-link {
-    transition:
-      transform 280ms ease-out,
-      opacity 240ms ease-out;
-    transition-timing-function: linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1);
+    transition: transform 220ms var(--ease-fluid);
   }
 
   .volea-nav-pill {
-    transform: scale(0.84);
+    transform: scale(0.94);
     transition:
-      opacity 200ms ease-out,
-      transform 320ms ease-out;
-    transition-timing-function: linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1);
-  }
-
-  .volea-nav-label-rest,
-  .volea-nav-label-hover {
-    transition:
-      transform 320ms ease-out,
-      opacity 220ms ease-out;
-    transition-timing-function: linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1);
-  }
-
-  .volea-nav:has(.volea-nav-link:hover) .volea-nav-link:not(:hover) {
-    opacity: 0.46;
-    transform: scale(0.96);
+      opacity 220ms var(--ease-fluid),
+      transform 220ms var(--ease-fluid);
   }
 
   .volea-nav-link:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 
   .volea-nav-link:hover .volea-nav-pill {
     transform: scale(1);
   }
 
-  .volea-nav-link:hover .volea-nav-label-rest {
-    opacity: 0;
-    transform: translateY(-115%) rotateX(35deg);
-  }
-
-  .volea-nav-link:hover .volea-nav-label-hover {
-    opacity: 1;
-    transform: translateY(0) rotateX(0deg);
-  }
-
   .volea-nav-link:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
     transition-duration: var(--motion-press-in);
     transition-timing-function: ease-out;
   }

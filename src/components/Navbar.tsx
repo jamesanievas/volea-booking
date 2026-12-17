@@ -68,16 +68,8 @@ export function Navbar() {
                 }
               >
                 <span aria-hidden="true" className="volea-nav-pill" />
-                <span className="volea-nav-label-wrap relative z-10 inline-grid overflow-hidden">
-                  <span className="volea-nav-label-rest col-start-1 row-start-1">
-                    {link.label}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="volea-nav-label-hover col-start-1 row-start-1 font-semibold text-light-primary"
-                  >
-                    {link.label}
-                  </span>
+                <span className="volea-nav-label relative z-10">
+                  {link.label}
                 </span>
               </Link>
             );
