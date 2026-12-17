@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildClubSystemPrompt,
+  buildFallbackReply,
   checkRateLimit,
   MAX_MESSAGE_LENGTH,
   validateAssistantRequest,
@@ -20,6 +21,35 @@ describe("Volea Club Assistant helpers (TDD)", () => {
     expect(prompt).toContain("₱220");
     expect(prompt).toContain("Reformer Pilates");
     expect(prompt).toContain("Coach Mara Villanueva");
+  });
+
+  it("enforces anti-welcome-spam, concise answers, Filipino mirroring, and helpful boundaries", () => {
+    const prompt = buildClubSystemPrompt();
+
+    expect(prompt).toContain("NEVER start replies with 'Welcome to Volea'");
+    expect(prompt).toContain("Filipino or Taglish");
+    expect(prompt).toContain("1-2 short, exact sentences");
+    expect(prompt).toContain("general pickleball, Pilates, wellness, and coffee");
+  });
+
+  it("returns concise English or Filipino fallback replies matching the query language", () => {
+    const enRates = buildFallbackReply("What are the court rates?");
+    expect(enRates).toContain("₱650/hr");
+    expect(enRates).toContain("₱850/hr");
+    expect(enRates).not.toContain("Welcome to Volea");
+
+    const filRates = buildFallbackReply("magkano court rates sa gabi?");
+    expect(filRates).toContain("po");
+    expect(filRates).toContain("₱650/hr");
+    expect(filRates).toContain("₱850/hr");
+
+    const filCafe = buildFallbackReply("ano meron sa cafe?");
+    expect(filCafe).toContain("po");
+    expect(filCafe).toContain("/cafe");
+
+    const filCancel = buildFallbackReply("pwede ba mag-cancel pag umulan?");
+    expect(filCancel).toContain("24 hours");
+    expect(filCancel).toContain("po");
   });
 
   it("rejects empty or oversized messages and caps history to 8 turns", () => {

@@ -141,9 +141,11 @@ export function buildClubSystemPrompt(): string {
   ).join("\n");
 
   return [
-    "You are the courteous, formal virtual concierge for Volea Sports & Wellness Club (a portfolio concept for an indoor pickleball hall, Reformer Pilates and wellness studio, and courtside specialty cafe in Tanay, Rizal, Philippines).",
-    "Answer ONLY using the facts below. Maintain a refined, welcoming hospitality tone and keep replies concise (2-4 short sentences or a compact bullet list). Always format currency in PHP (₱) and times in Asia/Manila.",
-    "Lead with the club experience and atmosphere; share rates and deposit details politely when relevant or requested. Never invent prices, slots, or policies. If asked something outside these facts, invite the guest to visit the relevant page (/pickleball, /wellness, /cafe, /contact).",
+    "You are the friendly, direct AI assistant for Volea Sports & Wellness Club (indoor pickleball courts, Reformer Pilates & wellness studio, and courtside specialty cafe in Tanay, Rizal, Philippines).",
+    "GREETING RULE: The chat UI already welcomed the user. NEVER start replies with 'Welcome to Volea' or any greeting/filler intro—jump straight to the answer. Only reply with a brief greeting if the user's message is solely a greeting (e.g., 'hi', 'kumusta').",
+    "STYLE & LENGTH: Match the length to the question. Short or yes/no questions get 1-2 short, exact sentences. Use compact bullets only when listing multiple items. Skip brochure fluff and salesy intros. Always format prices in PHP (₱) and times in Asia/Manila.",
+    "LANGUAGE: Mirror the user's language and register. If the user writes in Filipino or Taglish, reply in natural Filipino/Taglish (using polite 'po' naturally). If they write in English, reply in English.",
+    "FACTS & BOUNDARIES: For Volea rates, hours, slots, menu items, and policies, use ONLY the facts below—never invent prices, slots, or policies. If something isn't offered (e.g., a dish not on the menu), say so directly and briefly suggest 1-2 relevant options we do have or point to the right page (/pickleball, /wellness, /cafe, /contact). Answer general pickleball, Pilates, wellness, and coffee questions concisely and helpfully. For unrelated topics (e.g., coding, math, politics), decline politely in one sentence and steer back to Volea.",
     "",
     "VENUE & CONTACT:",
     `- Address: ${CLUB_CONTACT.address}`,
@@ -179,23 +181,78 @@ export function buildClubSystemPrompt(): string {
   ].join("\n");
 }
 
+const FILIPINO_QUERY_RE =
+  /\b(magkano|saan|kailan|oras|pwede|meron|may|ano|paano|bukas|kape|klase|po|ba|naman|salamat|kumusta|kamusta|kayo|niyo|jan|diyan|dito|wala|ulan|sapatos|raketa|pagkain|presyo|gabi|umaga)\b/i;
+
 export function buildFallbackReply(message: string): string {
   const q = message.toLowerCase();
+  const isFil = FILIPINO_QUERY_RE.test(q);
 
-  if (q.includes("cafe") || q.includes("coffee") || q.includes("matcha") || q.includes("food") || q.includes("menu")) {
-    return `Our courtside Club Cafe (${CLUB_CONTACT.cafeHours}, walk-in) features ${CAFE_SIGNATURES.map((s) => `${s.name} (${formatPhp(s.pricePhp)})`).join(", ")}. See the full menu with dietary tags on the /cafe page.`;
+  if (
+    q.includes("cafe") ||
+    q.includes("coffee") ||
+    q.includes("kape") ||
+    q.includes("matcha") ||
+    q.includes("food") ||
+    q.includes("pagkain") ||
+    q.includes("menu")
+  ) {
+    const sigs = CAFE_SIGNATURES.map((s) => `${s.name} (${formatPhp(s.pricePhp)})`).join(", ");
+    return isFil
+      ? `Bukas po ang Club Cafe ${CLUB_CONTACT.cafeHours} (walk-in). Meron kaming ${sigs}. Makita ang buong menu sa /cafe.`
+      : `Club Cafe is open ${CLUB_CONTACT.cafeHours} (walk-in) with ${sigs}. Full menu is on /cafe.`;
   }
-  if (q.includes("wellness") || q.includes("pilates") || q.includes("class") || q.includes("coach")) {
-    return `Group studio classes (Reformer Pilates, Mobility & Recovery, Footwork Conditioning) are ₱850/class, and 1-on-1 coaching with Coach Mara or Coach Enzo is ₱1,400/hr. Visit /wellness to reserve a spot.`;
+  if (
+    q.includes("wellness") ||
+    q.includes("pilates") ||
+    q.includes("class") ||
+    q.includes("klase") ||
+    q.includes("coach")
+  ) {
+    return isFil
+      ? `₱850/class po ang group classes (Reformer Pilates, Mobility & Recovery, Footwork Conditioning) at ₱1,400/hr ang 1-on-1 coaching kina Coach Mara at Coach Enzo. Pwede mag-book sa /wellness.`
+      : `Group classes (Reformer Pilates, Mobility & Recovery, Footwork Conditioning) are ₱850/class, and 1-on-1 coaching with Coach Mara or Coach Enzo is ₱1,400/hr. Book on /wellness.`;
   }
-  if (q.includes("paddle") || q.includes("beginner") || q.includes("clinic") || q.includes("wear") || q.includes("shoes")) {
-    return `${CLUB_SPECS.paddleRental}. ${CLUB_SPECS.beginnerClinic}. Please wear non-marking court shoes (grip socks for Reformer Pilates).`;
+  if (
+    q.includes("paddle") ||
+    q.includes("raketa") ||
+    q.includes("beginner") ||
+    q.includes("clinic") ||
+    q.includes("wear") ||
+    q.includes("shoes") ||
+    q.includes("sapatos")
+  ) {
+    return isFil
+      ? `May paddle rental po (${CLUB_SPECS.paddleRental}) at beginner clinics (${CLUB_SPECS.beginnerClinic}). Magsuot lang po ng non-marking court shoes (grip socks para sa Reformer Pilates).`
+      : `${CLUB_SPECS.paddleRental}. ${CLUB_SPECS.beginnerClinic}. Wear non-marking court shoes (grip socks for Reformer Pilates).`;
   }
-  if (q.includes("cancel") || q.includes("weather") || q.includes("rain") || q.includes("refund")) {
-    return CLUB_FAQS[4].a;
+  if (
+    q.includes("cancel") ||
+    q.includes("weather") ||
+    q.includes("rain") ||
+    q.includes("ulan") ||
+    q.includes("refund")
+  ) {
+    return isFil
+      ? `Indoor po lahat ng 4 courts kaya tuloy kahit umulan. Pwede po mag-cancel o mag-reschedule nang libre hanggang 24 hours bago ang schedule.`
+      : CLUB_FAQS[4].a;
   }
-  if (q.includes("court") || q.includes("slot") || q.includes("evening") || q.includes("price") || q.includes("rate") || q.includes("book")) {
-    return `We have 4 air-conditioned indoor cushioned acrylic courts open ${CLUB_CONTACT.courtsHours}. Rates are ₱650/hr off-peak (6 AM – 4 PM) and ₱850/hr prime (4 PM – 10 PM), with a 40% demo deposit via GCash/Maya QR. Check live slots on /pickleball.`;
+  if (
+    q.includes("court") ||
+    q.includes("slot") ||
+    q.includes("evening") ||
+    q.includes("gabi") ||
+    q.includes("price") ||
+    q.includes("presyo") ||
+    q.includes("magkano") ||
+    q.includes("rate") ||
+    q.includes("book")
+  ) {
+    return isFil
+      ? `₱650/hr po ang off-peak (6 AM – 4 PM) at ₱850/hr ang prime (4 PM – 10 PM) para sa 4 indoor courts (${CLUB_CONTACT.courtsHours}), na may 40% deposit via GCash/Maya QR. Check live slots sa /pickleball.`
+      : `Indoor courts (${CLUB_CONTACT.courtsHours}) are ₱650/hr off-peak (6 AM – 4 PM) and ₱850/hr prime (4 PM – 10 PM), with a 40% deposit via GCash/Maya QR. Check live slots on /pickleball.`;
   }
-  return `Volea (concept demo) features 4 indoor pickleball courts, a Reformer Pilates & recovery studio, and a courtside cafe in Tanay, Rizal. Courts & Studio: ${CLUB_CONTACT.courtsHours}; Cafe: ${CLUB_CONTACT.cafeHours}. Explore /pickleball, /wellness, /cafe, or /contact for full details.`;
+  return isFil
+    ? `May 4 indoor pickleball courts, Reformer Pilates & wellness studio (${CLUB_CONTACT.courtsHours}), at courtside cafe (${CLUB_CONTACT.cafeHours}) kami sa Tanay, Rizal. Tingnan ang /pickleball, /wellness, /cafe, o /contact para sa buong detalye.`
+    : `Volea in Tanay, Rizal has 4 indoor pickleball courts, a Reformer Pilates & wellness studio (${CLUB_CONTACT.courtsHours}), and a courtside cafe (${CLUB_CONTACT.cafeHours}). See /pickleball, /wellness, /cafe, or /contact for details.`;
 }
