@@ -89,8 +89,6 @@ export function WellnessBooking() {
     wellnessDates.find((d) => d.id === selectedDateId) ?? wellnessDates[0];
 
   void storageVersion;
-  const selectedDayClassSpots = getTotalRemainingWellnessSpots(selectedDateId);
-  const selectedDayCoachSlots = getTotalRemainingCoachSlots(selectedDateId);
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
     if (
@@ -213,14 +211,6 @@ export function WellnessBooking() {
               className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/50 via-brand-navy/15 to-transparent"
               aria-hidden="true"
             />
-            <div className="pointer-events-none absolute left-4 bottom-4 inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm shadow-glass-chip">
-              <span className="font-label font-medium text-[12px] text-light-on-primary tabular-nums">
-                {selectedDate.label} ·{" "}
-                {mode === "classes"
-                  ? `${selectedDayClassSpots} class spots open`
-                  : `${selectedDayCoachSlots} private slots open`}
-              </span>
-            </div>
           </div>
         </div>
       </section>

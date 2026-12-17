@@ -165,11 +165,6 @@ export default function CafePage() {
               priority
               className="w-full h-full object-cover block"
             />
-            <div className="pointer-events-none absolute left-4 bottom-4 inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm shadow-glass-chip">
-              <span className="font-label font-medium text-[12px] text-light-on-primary">
-                Limestone Bar · Courtside Lounge
-              </span>
-            </div>
           </div>
         </div>
       </section>

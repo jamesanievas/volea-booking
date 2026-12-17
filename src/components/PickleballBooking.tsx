@@ -378,13 +378,6 @@ export function PickleballBooking() {
               priority
               className="w-full h-full object-cover block"
             />
-            <div className="pointer-events-none absolute left-3.5 bottom-3.5 inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm shadow-glass-chip">
-              <span className="font-label font-medium text-[12px] text-light-on-primary tabular-nums">
-                {selectedCourt
-                  ? `${selectedCourt.name} · Cushioned Acrylic`
-                  : "4 Indoor Courts · 6 AM – 10 PM"}
-              </span>
-            </div>
           </div>
         </div>
       </section>
