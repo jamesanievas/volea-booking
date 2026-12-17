@@ -43,7 +43,7 @@ export function ClubAssistant() {
       const raf1 = requestAnimationFrame(() => {
         raf2 = requestAnimationFrame(() => {
           setVisible(true);
-          inputRef.current?.focus();
+          inputRef.current?.focus({ preventScroll: true });
         });
       });
       return () => {
@@ -186,11 +186,8 @@ export function ClubAssistant() {
 
           {/* Drawer Panel */}
           <aside
-            className={`relative z-10 w-full sm:w-[400px] h-full bg-light-background border-l border-light-outline-variant flex flex-col shadow-2xl transition-[transform,filter] motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
-              visible
-                ? "translate-x-0 blur-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
-                : "translate-x-full blur-[3px] motion-reduce:blur-none motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
-            }`}
+            data-open={visible ? "true" : "false"}
+            className="drawer-panel relative z-10 w-full sm:w-[400px] h-full bg-light-background border-l border-light-outline-variant flex flex-col shadow-2xl"
           >
             {/* Header */}
             <div className="px-5 py-4 bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-3 shrink-0">
@@ -256,7 +253,7 @@ export function ClubAssistant() {
                       key={prompt}
                       type="button"
                       onClick={() => void sendQuestion(prompt)}
-                      className="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant hover:bg-court-tint hover:border-court-border text-brand-navy font-label text-[12px] active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change text-left"
+                      className="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant hover:bg-court-tint hover:border-court-border text-brand-navy font-label text-[12px] motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change text-left"
                     >
                       {prompt}
                     </button>

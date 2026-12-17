@@ -104,7 +104,7 @@ export function CheckoutDrawer({
     const focusables = panel
       ? Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector))
       : [];
-    focusables[0]?.focus();
+    focusables[0]?.focus({ preventScroll: true });
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -247,11 +247,8 @@ export function CheckoutDrawer({
       {/* 460px Right-Side Slide-Over Drawer */}
       <aside
         ref={panelRef}
-        className={`relative z-10 w-full sm:w-[460px] h-full bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col shadow-2xl transition-[transform,filter] motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
-          visible
-            ? "translate-x-0 blur-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
-            : "translate-x-full blur-[3px] motion-reduce:blur-none motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
-        }`}
+        data-open={visible ? "true" : "false"}
+        className="drawer-panel relative z-10 w-full sm:w-[460px] h-full bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col shadow-2xl"
       >
         {/* Fixed Header */}
         <div className="px-6 sm:px-7 pt-6 pb-4 flex items-center justify-between gap-4 border-b border-light-outline-variant shrink-0">

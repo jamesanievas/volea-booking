@@ -121,11 +121,8 @@ export function BookingDetailDrawer({
         }`}
       />
       <aside
-        className={`relative z-10 w-full max-w-[500px] h-full bg-light-surface border-l border-light-outline-variant shadow-hero-media flex flex-col overflow-hidden transition-[transform,filter] motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
-          visible
-            ? "translate-x-0 blur-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
-            : "translate-x-full blur-[3px] motion-reduce:blur-none motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
-        }`}
+        data-open={visible ? "true" : "false"}
+        className="drawer-panel relative z-10 w-full max-w-[500px] h-full bg-light-surface border-l border-light-outline-variant shadow-hero-media flex flex-col overflow-hidden"
       >
         {/* Header */}
         <div className="px-6 py-5 border-b border-light-outline-variant flex items-start justify-between gap-4">

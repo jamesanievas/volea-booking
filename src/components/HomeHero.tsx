@@ -161,7 +161,7 @@ export function HomeHero() {
                 src={item.image}
                 alt={item.alt}
                 aria-hidden={!isActive}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out ${
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-state-change ${
                   isActive ? "opacity-100" : "opacity-0 pointer-events-none"
                 }`}
               />
@@ -198,7 +198,7 @@ export function HomeHero() {
                     onClick={() => setActive(key)}
                     aria-label={`Show ${PILLARS[key].badgeTitle}`}
                     aria-pressed={isActive}
-                    className={`h-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                    className={`h-2 rounded-full transition-[width,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                       isActive
                         ? "w-5 bg-light-primary"
                         : "w-2 bg-brand-navy/25 hover:bg-brand-navy/45"

@@ -59,7 +59,7 @@ export default function ContactPage() {
                 </Link>
                 <Link
                   href="/receipt/VL-8492"
-                  className="inline-flex items-center justify-center w-full min-h-[44px] px-4 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[14px] hover:bg-white/15 transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
+                  className="inline-flex items-center justify-center w-full min-h-[44px] px-4 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[14px] hover:bg-white/15 transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
                 >
                   <span>Sample Pass (VL-8492)</span>
                 </Link>
@@ -90,7 +90,7 @@ export default function ContactPage() {
                     href="https://facebook.com/voleaclubdemo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/15 transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/15 transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -107,7 +107,7 @@ export default function ContactPage() {
                     href="https://instagram.com/volea.concept"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/15 transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/15 transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
                   >
                     <svg
                       viewBox="0 0 24 24"

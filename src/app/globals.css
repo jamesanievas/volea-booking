@@ -11,7 +11,7 @@
   --motion-media: 1090ms;
   --motion-blur: 4.5px;
   --motion-blur-subtle: 3px;
-  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fluid: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-sheet-exit: cubic-bezier(0.32, 0.72, 0, 1);
   --scrollbar-thumb: #78716c;
   --scrollbar-track: #f7f5f0;
@@ -44,7 +44,6 @@ a:is(.cta-pill-motion, [class*="rounded-full"], [class*="rounded-btn"]),
     transform var(--motion-state-change) var(--ease-fluid),
     background-color var(--motion-state-change) var(--ease-fluid),
     border-color var(--motion-state-change) var(--ease-fluid),
-    box-shadow var(--motion-state-change) var(--ease-fluid),
     color var(--motion-state-change) var(--ease-fluid),
     opacity var(--motion-state-change) var(--ease-fluid);
 }
@@ -62,7 +61,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
 a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"]):active {
   opacity: 0.65;
   transition-duration: var(--motion-press-in);
-  transition-timing-function: ease-out;
+  transition-timing-function: var(--ease-fluid);
 }
 
 @property --pill-orbit {
@@ -176,7 +175,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   .cta-pill-motion:not(:disabled):active {
     transform: scale(0.97);
     transition-duration: var(--motion-press-in);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--ease-fluid);
   }
 
   @keyframes ai-btn-sheen {
@@ -210,16 +209,22 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 
   .card-media-zoom {
+    transform: translateZ(0);
     transition: transform var(--motion-media) var(--ease-fluid);
   }
 
+  /* Resolve blur/opacity ahead of transform so the tail of the glide stays pure GPU compositing */
   @keyframes fluid-hero-in {
-    from {
+    0% {
       opacity: 0;
       transform: translate3d(0, 28px, 0);
       filter: blur(var(--motion-blur));
     }
-    to {
+    55% {
+      opacity: 1;
+      filter: blur(0px);
+    }
+    100% {
       opacity: 1;
       transform: translate3d(0, 0, 0);
       filter: blur(0px);
@@ -231,14 +236,18 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 
   @keyframes fluid-slot-check {
-    from {
+    0% {
       opacity: 0;
-      transform: scale(0.92);
+      transform: scale3d(0.92, 0.92, 1);
       filter: blur(2px);
     }
-    to {
+    55% {
       opacity: 1;
-      transform: scale(1);
+      filter: blur(0px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
       filter: blur(0px);
     }
   }
@@ -252,6 +261,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     opacity: 0;
     transform: translate3d(0, 28px, 0);
     filter: blur(var(--motion-blur));
+    will-change: transform, opacity, filter;
   }
 
   .scroll-reveal[data-direction="left"][data-revealed="false"] {
@@ -260,12 +270,35 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
 
   .scroll-reveal[data-revealed="true"] {
     transition:
-      opacity var(--motion-reveal) var(--ease-fluid),
+      opacity calc(var(--motion-reveal) * 0.55) var(--ease-fluid),
       transform var(--motion-reveal) var(--ease-fluid),
-      filter var(--motion-reveal) var(--ease-fluid);
+      filter calc(var(--motion-reveal) * 0.55) var(--ease-fluid);
     opacity: 1;
     transform: translate3d(0, 0, 0);
     filter: blur(0px);
+    will-change: transform, opacity, filter;
+  }
+
+  .scroll-reveal[data-settled="true"] {
+    filter: none;
+    will-change: auto;
+  }
+
+  .drawer-panel {
+    will-change: transform;
+    transform: translate3d(100%, 0, 0);
+    filter: blur(var(--motion-blur-subtle));
+    transition:
+      transform var(--motion-surface-exit) var(--ease-sheet-exit),
+      filter calc(var(--motion-surface-exit) * 0.5) var(--ease-sheet-exit);
+  }
+
+  .drawer-panel[data-open="true"] {
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+    transition:
+      transform var(--motion-surface-enter) var(--ease-fluid),
+      filter calc(var(--motion-surface-enter) * 0.5) var(--ease-fluid);
   }
 }
 
@@ -313,11 +346,23 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 
   .group:hover .card-media-zoom {
-    transform: scale(1.025);
+    transform: scale3d(1.025, 1.025, 1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .drawer-panel {
+    opacity: 0;
+    transform: none;
+    filter: none;
+    transition: opacity var(--motion-surface-exit) var(--ease-sheet-exit);
+  }
+
+  .drawer-panel[data-open="true"] {
+    opacity: 1;
+    transition: opacity var(--motion-surface-enter) var(--ease-fluid);
+  }
+
   button:not(:disabled):active,
   a:active {
     opacity: 0.78;
@@ -533,7 +578,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
       overlay var(--motion-state-change) var(--ease-fluid),
       opacity var(--motion-state-change) var(--ease-fluid),
       transform var(--motion-state-change) var(--ease-fluid),
-      filter var(--motion-state-change) var(--ease-fluid);
+      filter calc(var(--motion-state-change) * 0.6) var(--ease-fluid);
     transition-behavior: allow-discrete;
   }
 
@@ -716,6 +761,6 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   .volea-nav-link:active {
     transform: scale(0.97);
     transition-duration: var(--motion-press-in);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--ease-fluid);
   }
 }

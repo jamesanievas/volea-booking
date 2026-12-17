@@ -168,7 +168,7 @@ export function HeroShowcaseVideo() {
           type="button"
           onClick={togglePlayback}
           aria-label={playing ? "Pause launch film" : "Play launch film"}
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full text-light-on-primary hover:bg-white/15 font-label font-medium text-[12px] active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full text-light-on-primary hover:bg-white/15 font-label font-medium text-[12px] motion-safe:active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
           {playing ? (
             <PauseIcon className="w-4 h-4" />
@@ -183,7 +183,7 @@ export function HeroShowcaseVideo() {
             type="button"
             onClick={toggleMute}
             aria-label={muted ? "Unmute launch film" : "Mute launch film"}
-            className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center motion-safe:active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
             <VolumeIcon className="w-4 h-4" />
           </button>
@@ -212,7 +212,7 @@ export function HeroShowcaseVideo() {
           type="button"
           onClick={handleReplay}
           aria-label="Replay launch film from start"
-          className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center motion-safe:active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
           <ReplayIcon className="w-4 h-4" />
         </button>
@@ -221,7 +221,7 @@ export function HeroShowcaseVideo() {
           type="button"
           onClick={handleFullscreen}
           aria-label="View launch film fullscreen"
-          className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          className="w-9 h-9 rounded-full text-light-on-primary/90 hover:text-light-on-primary hover:bg-white/15 inline-flex items-center justify-center motion-safe:active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
           <FullscreenIcon className="w-4 h-4" />
         </button>

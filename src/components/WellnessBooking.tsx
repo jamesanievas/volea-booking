@@ -296,8 +296,8 @@ export function WellnessBooking() {
                 aria-pressed={isSelected}
                 className={
                   isSelected
-                    ? "flex-1 min-w-[112px] min-h-[82px] px-4 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,color,box-shadow] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                    : "flex-1 min-w-[112px] min-h-[82px] px-4 py-3 rounded-md bg-light-surface border border-light-outline-variant/80 shadow-compact-card hover:border-light-primary/60 text-brand-navy flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                    ? "flex-1 min-w-[112px] min-h-[82px] px-4 py-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 motion-safe:active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                    : "flex-1 min-w-[112px] min-h-[82px] px-4 py-3 rounded-md bg-light-surface border border-light-outline-variant/80 shadow-compact-card hover:border-light-primary/60 text-brand-navy flex flex-col items-start justify-between gap-1 tabular-nums shrink-0 motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                 }
               >
                 <div className="w-full flex items-center justify-between gap-2">
@@ -647,8 +647,8 @@ export function WellnessBooking() {
                                   isBooked
                                     ? "min-h-[44px] px-3 rounded-md bg-light-surface-container text-light-outline line-through font-label font-medium text-[13px] tabular-nums cursor-not-allowed"
                                     : isSelected
-                                      ? "min-h-[44px] px-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal font-label font-semibold text-[13px] tabular-nums active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change"
-                                      : "min-h-[44px] px-3 rounded-md bg-light-background border border-light-outline-variant hover:border-light-primary font-label font-medium text-[13px] text-brand-navy tabular-nums active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change"
+                                      ? "min-h-[44px] px-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal font-label font-semibold text-[13px] tabular-nums motion-safe:active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change"
+                                      : "min-h-[44px] px-3 rounded-md bg-light-background border border-light-outline-variant hover:border-light-primary font-label font-medium text-[13px] text-brand-navy tabular-nums motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change"
                                 }
                               >
                                 {slot}

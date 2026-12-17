@@ -223,9 +223,9 @@ const config: Config = {
         "surface-exit": "0ms",
       },
       transitionTimingFunction: {
-        DEFAULT: "cubic-bezier(0.16, 1, 0.3, 1)",
-        "state-change": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+        DEFAULT: "cubic-bezier(0.23, 1, 0.32, 1)",
+        "state-change": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "surface-enter": "cubic-bezier(0.23, 1, 0.32, 1)",
         "surface-exit": "cubic-bezier(0.32, 0.72, 0, 1)",
       },
     },
