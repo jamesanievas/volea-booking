@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroPhotoReel } from "@/components/HeroPhotoReel";
 import { HeroShowcaseVideo } from "@/components/HeroShowcaseVideo";
-import { ClockIcon } from "@/components/Icons";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   CafeSpotIllustration,
@@ -22,78 +21,69 @@ export default function HomePage() {
   return (
     <>
       {/* Split Hero: 5-col Left Copy + 7-col Right 16:10 Indoor Hall */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-5 relative flex flex-col gap-6 hero-enter">
-          <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
-            Indoor pickleball, studio wellness &amp; a courtside cafe.
-          </h1>
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-14 sm:pb-16 flex flex-col gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-5 flex flex-col gap-5 hero-enter">
+            <h1 className="font-display font-bold text-[32px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
+              Indoor pickleball, studio wellness &amp; a courtside cafe.
+            </h1>
 
-          <p className="font-body text-[17px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[46ch] text-pretty">
-            A calm, modern space for sport and wellness in Tanay, Rizal. Play on
-            comfortable indoor courts, unwind in our bright Pilates studio, and
-            relax at our courtside cafe.
-          </p>
+            <p className="font-body text-[17px] font-normal leading-[1.55] text-light-on-surface-variant max-w-[42ch] text-pretty">
+              Four climate-controlled courts, a sunlit Reformer Pilates studio,
+              and specialty coffee in Tanay, Rizal.
+            </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            <Link
-              href="/pickleball"
-              className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
-            >
-              <span>Book a Court</span>
-              <span aria-hidden="true">→</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Link
+                href="/pickleball"
+                className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+              >
+                Book a Court
+              </Link>
 
-            <Link
-              href="/wellness"
-              className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
-            >
-              <span>Explore Wellness</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-3 gap-5 pt-6 border-t border-brand-navy/[0.08]">
-            <div className="flex flex-col gap-1">
-              <span className="font-title font-semibold text-[15px] text-brand-navy">
-                4 Indoor Courts
-              </span>
-              <span className="font-body text-[13px] text-light-on-surface-variant">
-                Climate-Controlled Hall
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-title font-semibold text-[15px] text-brand-navy">
-                Wellness Studio
-              </span>
-              <span className="font-body text-[13px] text-light-on-surface-variant">
-                Pilates &amp; Private Coaching
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-title font-semibold text-[15px] text-brand-navy">
-                Club Cafe
-              </span>
-              <span className="font-body text-[13px] text-light-on-surface-variant">
-                Specialty Coffee &amp; Matcha
-              </span>
+              <Link
+                href="/wellness"
+                className="inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+              >
+                Explore Wellness
+              </Link>
             </div>
           </div>
 
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-[13px] text-light-on-surface-variant tabular-nums">
-            <ClockIcon className="w-4 h-4 text-light-primary shrink-0" />
-            <span>Courts &amp; Studio 6:00 AM – 10:00 PM</span>
-            <span aria-hidden="true">·</span>
-            <span>Cafe 6:30 AM – 9:30 PM</span>
-            <span aria-hidden="true">·</span>
-            <span>Tanay, Rizal</span>
-          </p>
+          <div
+            className="lg:col-span-7 hero-enter"
+            style={{ animationDelay: "160ms" }}
+          >
+            <HeroPhotoReel />
+          </div>
         </div>
 
-        <div
-          className="lg:col-span-7 hero-enter"
-          style={{ animationDelay: "160ms" }}
-        >
-          <HeroPhotoReel />
-        </div>
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 pt-7 border-t border-brand-navy/[0.08]">
+          <div className="flex flex-col gap-1">
+            <dt className="font-title font-semibold text-[15px] text-brand-navy">
+              Courts &amp; Studio
+            </dt>
+            <dd className="font-body text-[14px] text-light-on-surface-variant tabular-nums">
+              Daily, 6:00 AM – 10:00 PM
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1 sm:border-l sm:border-brand-navy/[0.08] sm:pl-8">
+            <dt className="font-title font-semibold text-[15px] text-brand-navy">
+              Courtside Cafe
+            </dt>
+            <dd className="font-body text-[14px] text-light-on-surface-variant tabular-nums">
+              Daily, 6:30 AM – 9:30 PM
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1 sm:border-l sm:border-brand-navy/[0.08] sm:pl-8">
+            <dt className="font-title font-semibold text-[15px] text-brand-navy">
+              4 Indoor Hardcourts
+            </dt>
+            <dd className="font-body text-[14px] text-light-on-surface-variant">
+              Walk-ins &amp; online reservations
+            </dd>
+          </div>
+        </dl>
       </section>
 
       {/* Dedicated Walkthrough Video Band */}
