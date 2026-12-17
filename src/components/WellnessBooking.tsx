@@ -116,10 +116,6 @@ export function WellnessBooking() {
       {/* Split Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-5 relative flex flex-col gap-5 hero-enter">
-          <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-            Wellness Studio · Tanay, Rizal
-          </span>
-
           <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
             Classes &amp; 1-on-1 Coaching
           </h1>

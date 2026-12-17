@@ -98,14 +98,6 @@ export default function CafePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-between gap-8 hero-enter">
           <div className="flex flex-col gap-5">
-            <span className="self-start inline-flex items-center gap-2 px-3 py-1 rounded-full bg-court-tint border border-court-border font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-light-primary"
-                aria-hidden="true"
-              />
-              Club Cafe · Open Daily
-            </span>
-
             <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
               Courtside Espresso, Matcha &amp; Bowls
             </h1>

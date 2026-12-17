@@ -324,14 +324,6 @@ export function PickleballBooking() {
       {/* Compact Editorial Court-Hall Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         <div className="lg:col-span-7 flex flex-col gap-4 hero-enter">
-          <span className="self-start inline-flex items-center gap-2 px-3 py-1 rounded-full bg-court-tint border border-court-border font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary">
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-light-primary"
-              aria-hidden="true"
-            />
-            Indoor Pickleball Hall · Tanay, Rizal
-          </span>
-
           <div className="flex flex-col gap-2">
             <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy">
               Reserve a Court
