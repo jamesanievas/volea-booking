@@ -62,7 +62,7 @@ export function BookingDetailDrawer({
     const timer = setTimeout(() => {
       setMounted(false);
       setActiveBooking(null);
-    }, 550);
+    }, 180);
     return () => clearTimeout(timer);
   }, [booking]);
 

@@ -17,7 +17,6 @@ export function ScrollReveal({
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const [settled, setSettled] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -28,7 +27,6 @@ export function ScrollReveal({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       setRevealed(true);
-      setSettled(true);
       return;
     }
 
@@ -57,18 +55,7 @@ export function ScrollReveal({
     <div
       ref={ref}
       data-revealed={revealed ? "true" : "false"}
-      data-settled={settled ? "true" : "false"}
       data-direction={direction}
-      onTransitionEnd={(e) => {
-        if (
-          revealed &&
-          !settled &&
-          e.target === e.currentTarget &&
-          e.propertyName === "transform"
-        ) {
-          setSettled(true);
-        }
-      }}
       className={`scroll-reveal ${className}`.trim()}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
     >

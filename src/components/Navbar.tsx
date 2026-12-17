@@ -28,7 +28,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-full py-3 bg-transparent">
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 -z-10 bg-light-background/85 backdrop-blur-md border-b border-brand-navy/[0.08] transition-opacity duration-[610ms] ease-surface-enter ${
+        className={`pointer-events-none absolute inset-0 -z-10 bg-light-background/85 backdrop-blur-md border-b border-brand-navy/[0.08] transition-opacity duration-state-change ease-surface-enter ${
           scrolled ? "opacity-100" : "opacity-0"
         }`}
       />

@@ -226,7 +226,7 @@ export function WellnessBooking() {
             <span
               aria-hidden="true"
               data-active-tab={mode}
-              className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-navy shadow-selected-charcoal transition-transform duration-[440ms] ease-surface-enter"
+              className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-navy shadow-selected-charcoal transition-transform duration-surface-enter ease-surface-enter"
               style={{
                 transform:
                   mode === "coaches" ? "translateX(100%)" : "translateX(0%)",
