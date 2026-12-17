@@ -155,7 +155,7 @@ export default function CafePage() {
 
         <div
           className="lg:col-span-7 hero-enter"
-          style={{ animationDelay: "60ms" }}
+          style={{ animationDelay: "160ms" }}
         >
           <div className="relative w-full h-full min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-xl overflow-clip shadow-hero-media bg-court-tint">
             <SpaceAmbientVideo
@@ -181,24 +181,26 @@ export default function CafePage() {
       {/* High-Contrast Dark Editorial Band: Courtside Signatures */}
       <section className="bg-brand-navy text-light-inverse-on-surface py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex flex-col gap-2">
-              <span className="font-label font-semibold text-[13px] uppercase tracking-[0.08em] text-light-inverse-primary">
-                Courtside Signatures
-              </span>
-              <h2 className="font-display font-semibold text-[28px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-light-inverse-on-surface">
-                Three house favorites regulars order first
-              </h2>
+          <ScrollReveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="flex flex-col gap-2">
+                <span className="font-label font-semibold text-[13px] uppercase tracking-[0.08em] text-light-inverse-primary">
+                  Courtside Signatures
+                </span>
+                <h2 className="font-display font-semibold text-[28px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-light-inverse-on-surface">
+                  Three house favorites regulars order first
+                </h2>
+              </div>
+              <p className="font-body text-[14px] text-light-surface-container-highest max-w-[36ch]">
+                Prepared fresh at the bar—balanced for pre-match focus and
+                post-match recovery.
+              </p>
             </div>
-            <p className="font-body text-[14px] text-light-surface-container-highest max-w-[36ch]">
-              Prepared fresh at the bar—balanced for pre-match focus and
-              post-match recovery.
-            </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {CAFE_SIGNATURES.map((sig, idx) => (
-              <ScrollReveal key={sig.id} delayMs={idx * 60} className="h-full">
+              <ScrollReveal key={sig.id} delayMs={idx * 120} className="h-full">
                 <article className="group h-full flex flex-col gap-4">
                   <div
                     className={`relative w-full aspect-[4/3] rounded-lg overflow-clip ${
@@ -289,6 +291,7 @@ export default function CafePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pb-14 flex flex-col gap-8">
         {/* 01 · Espresso & Matcha — Crisp White Elevated Card with Left Portrait */}
         {espressoSection && (
+          <ScrollReveal>
           <section
             id={espressoSection.id}
             className="scroll-mt-32 md:scroll-mt-24 bg-light-surface rounded-xl overflow-clip shadow-elevated-card grid grid-cols-1 lg:grid-cols-12"
@@ -323,10 +326,12 @@ export default function CafePage() {
               />
             </div>
           </section>
+          </ScrollReveal>
         )}
 
         {/* 02 · Hydration & Recovery — Muted Sage Botanical Band with Top Split Header */}
         {hydrationSection && (
+          <ScrollReveal>
           <section
             id={hydrationSection.id}
             className="scroll-mt-32 md:scroll-mt-24 bg-map-park rounded-xl overflow-clip shadow-elevated-card flex flex-col"
@@ -363,10 +368,12 @@ export default function CafePage() {
               />
             </div>
           </section>
+          </ScrollReveal>
         )}
 
         {/* 03 · Meals & Bowls — Warm Sand Surface with Right-Side Editorial Photo */}
         {mealsSection && (
+          <ScrollReveal>
           <section
             id={mealsSection.id}
             className="scroll-mt-32 md:scroll-mt-24 bg-pool-tint rounded-xl overflow-clip shadow-elevated-card grid grid-cols-1 lg:grid-cols-12"
@@ -401,11 +408,13 @@ export default function CafePage() {
               />
             </div>
           </section>
+          </ScrollReveal>
         )}
       </div>
 
       {/* Courtside Lounge Footer Callout */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
+        <ScrollReveal>
         <div className="rounded-xl bg-court-tint border border-court-border p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-col gap-1.5 max-w-[52ch]">
             <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary">
@@ -435,6 +444,7 @@ export default function CafePage() {
             </Link>
           </div>
         </div>
+        </ScrollReveal>
       </section>
     </div>
   );

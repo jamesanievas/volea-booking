@@ -216,7 +216,7 @@ export default function ContactPage() {
         </ScrollReveal>
 
         {/* Right Column (7 cols): Illustrative Street Map */}
-        <ScrollReveal delayMs={60} className="lg:col-span-7">
+        <ScrollReveal delayMs={120} className="lg:col-span-7">
           <div className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-title font-semibold text-[18px] tracking-[-0.01em] text-brand-navy">
@@ -322,7 +322,7 @@ export default function ContactPage() {
         id="faq"
         className="max-w-7xl mx-auto px-4 sm:px-8 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
       >
-        <div className="lg:col-span-4 lg:sticky lg:top-8 flex flex-col gap-2">
+        <ScrollReveal className="lg:col-span-4 lg:sticky lg:top-8 flex flex-col gap-2">
           <span className="font-label font-semibold text-[13px] uppercase tracking-[0.06em] text-light-primary">
             Guest Guide
           </span>
@@ -333,9 +333,9 @@ export default function ContactPage() {
             Quick answers on court reservations, paddle rentals, arrival, and
             how this demo behaves.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="lg:col-span-8 bg-light-surface rounded-xl px-6 sm:px-8 py-2 shadow-elevated-card divide-y divide-brand-navy/[0.08]">
+        <ScrollReveal delayMs={120} className="lg:col-span-8 bg-light-surface rounded-xl px-6 sm:px-8 py-2 shadow-elevated-card divide-y divide-brand-navy/[0.08]">
           {CLUB_FAQS.map((item, idx) => (
             <article
               key={item.q}
@@ -354,7 +354,7 @@ export default function ContactPage() {
               </div>
             </article>
           ))}
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Band 4: Quiet Warm-Sand Demo Policies Strip */}
@@ -362,6 +362,7 @@ export default function ContactPage() {
         id="policies"
         className="max-w-7xl mx-auto px-4 sm:px-8 pb-16"
       >
+        <ScrollReveal>
         <div className="bg-light-surface-container border border-light-outline-variant rounded-xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col gap-1.5">
             <h2 className="font-title font-semibold text-[15px] text-brand-navy">
@@ -385,6 +386,7 @@ export default function ContactPage() {
             </p>
           </div>
         </div>
+        </ScrollReveal>
       </section>
     </div>
   );

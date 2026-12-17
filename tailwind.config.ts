@@ -212,9 +212,10 @@ const config: Config = {
         "btn-utility": "0 1px 2px rgba(28,25,23,0.06)",
       },
       transitionDuration: {
-        "state-change": "180ms",
-        "surface-enter": "320ms",
-        "surface-exit": "220ms",
+        DEFAULT: "360ms",
+        "state-change": "360ms",
+        "surface-enter": "560ms",
+        "surface-exit": "420ms",
       },
       transitionDelay: {
         "state-change": "0ms",
@@ -222,9 +223,10 @@ const config: Config = {
         "surface-exit": "0ms",
       },
       transitionTimingFunction: {
-        "state-change": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "surface-enter": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "surface-exit": "cubic-bezier(0.4, 0, 0.2, 1)",
+        DEFAULT: "cubic-bezier(0.16, 1, 0.3, 1)",
+        "state-change": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "surface-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "surface-exit": "cubic-bezier(0.32, 0.72, 0, 1)",
       },
     },
   },

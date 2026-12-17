@@ -39,6 +39,32 @@ export function BookingDetailDrawer({
   const [showCancelBox, setShowCancelBox] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(Boolean(booking));
+  const [visible, setVisible] = useState(false);
+  const [activeBooking, setActiveBooking] = useState<BookingRecord | null>(
+    booking,
+  );
+
+  useEffect(() => {
+    if (booking) {
+      setActiveBooking(booking);
+      setMounted(true);
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setVisible(true));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
+    }
+    setVisible(false);
+    const timer = setTimeout(() => {
+      setMounted(false);
+      setActiveBooking(null);
+    }, 420);
+    return () => clearTimeout(timer);
+  }, [booking]);
 
   useEffect(() => {
     setShowCancelBox(false);
@@ -55,20 +81,21 @@ export function BookingDetailDrawer({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [booking, onClose]);
 
-  if (!booking) return null;
+  if (!mounted || !activeBooking) return null;
+
+  const currentBooking = booking ?? activeBooking;
 
   const canComplete = canTransitionBookingStatus(
-    booking.status,
+    currentBooking.status,
     "Completed (100% Paid)",
   );
   const canCancel = canTransitionBookingStatus(
-    booking.status,
+    currentBooking.status,
     "Cancelled / Refunded",
   );
 
   function handleTransition(nextStatus: BookingStatus, note?: string) {
-    if (!booking) return;
-    const res = onStatusChange(booking.code, nextStatus, note);
+    const res = onStatusChange(currentBooking.code, nextStatus, note);
     if (!res.ok) {
       setActionError(res.error ?? "Unable to update booking status.");
       return;
@@ -80,30 +107,41 @@ export function BookingDetailDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-brand-navy/35 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label={`Booking details for ${booking.code}`}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      aria-label={`Booking details for ${currentBooking.code}`}
     >
-      <aside className="w-full max-w-[500px] h-full bg-light-surface border-l border-light-outline-variant shadow-hero-media flex flex-col overflow-hidden">
+      <div
+        onClick={onClose}
+        className={`fixed inset-0 bg-brand-navy/30 backdrop-blur-[2px] transition-opacity ${
+          visible
+            ? "opacity-100 duration-[520ms] ease-surface-enter"
+            : "opacity-0 duration-surface-exit ease-surface-exit"
+        }`}
+      />
+      <aside
+        className={`relative z-10 w-full max-w-[500px] h-full bg-light-surface border-l border-light-outline-variant shadow-hero-media flex flex-col overflow-hidden transition-transform motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
+          visible
+            ? "translate-x-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
+            : "translate-x-full motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
+        }`}
+      >
         {/* Header */}
         <div className="px-6 py-5 border-b border-light-outline-variant flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2.5 flex-wrap">
               <h2 className="font-display font-bold text-[24px] leading-tight text-brand-navy tabular-nums">
-                {booking.code}
+                {currentBooking.code}
               </h2>
               <span
-                className={`px-2.5 py-0.5 rounded-full font-label font-semibold text-[11px] whitespace-nowrap ${getStatusBadgeClass(booking.status)}`}
+                className={`px-2.5 py-0.5 rounded-full font-label font-semibold text-[11px] whitespace-nowrap ${getStatusBadgeClass(currentBooking.status)}`}
               >
-                {booking.status}
+                {currentBooking.status}
               </span>
             </div>
             <p className="font-body text-[13px] text-light-on-surface-variant">
-              {booking.reservationTitle} · {booking.scheduleLabel}
+              {currentBooking.reservationTitle} · {currentBooking.scheduleLabel}
             </p>
           </div>
           <button
@@ -123,19 +161,19 @@ export function BookingDetailDrawer({
             <div className="flex justify-between gap-3">
               <span className="text-light-on-surface-variant">Guest</span>
               <span className="font-semibold text-brand-navy text-right">
-                {booking.guestName}
+                {currentBooking.guestName}
               </span>
             </div>
             <div className="flex justify-between gap-3">
               <span className="text-light-on-surface-variant">Mobile</span>
               <span className="text-brand-navy tabular-nums text-right">
-                {booking.guestMobile}
+                {currentBooking.guestMobile}
               </span>
             </div>
             <div className="flex justify-between gap-3">
               <span className="text-light-on-surface-variant">Email</span>
               <span className="text-brand-navy text-right break-all">
-                {booking.guestEmail}
+                {currentBooking.guestEmail}
               </span>
             </div>
             <div className="flex justify-between gap-3 pt-1.5 border-t border-light-outline-variant">
@@ -143,7 +181,7 @@ export function BookingDetailDrawer({
                 Gateway Verification
               </span>
               <span className="font-label font-semibold text-light-primary text-right">
-                {booking.paymentMethod} Webhook Verified
+                {currentBooking.paymentMethod} Webhook Verified
               </span>
             </div>
             <div className="flex justify-between gap-3">
@@ -151,7 +189,7 @@ export function BookingDetailDrawer({
                 Transaction Ref
               </span>
               <span className="font-mono text-[12px] font-semibold text-brand-navy tabular-nums text-right">
-                {booking.paymentRef}
+                {currentBooking.paymentRef}
               </span>
             </div>
             <div className="flex justify-between gap-3">
@@ -159,16 +197,16 @@ export function BookingDetailDrawer({
                 Confirmation Email
               </span>
               <span className="text-brand-navy text-right">
-                {booking.confirmationEmailSent ? "Auto-sent (Demo)" : "Pending"}
+                {currentBooking.confirmationEmailSent ? "Auto-sent (Demo)" : "Pending"}
               </span>
             </div>
             <div className="flex justify-between gap-3 pt-1.5 border-t border-light-outline-variant">
               <span className="text-light-on-surface-variant">Guest Pass</span>
               <Link
-                href={`/receipt/${booking.code}`}
+                href={`/receipt/${currentBooking.code}`}
                 className="inline-flex items-center gap-1 font-label font-semibold text-light-primary hover:underline"
               >
-                <span>Open /receipt/{booking.code}</span>
+                <span>Open /receipt/{currentBooking.code}</span>
                 <span aria-hidden="true" className="link-arrow">→</span>
               </Link>
             </div>
@@ -179,19 +217,19 @@ export function BookingDetailDrawer({
             <div className="flex justify-between">
               <span className="text-light-on-surface-variant">Total Booking</span>
               <span className="font-semibold text-brand-navy">
-                {formatPhp(booking.totalPhp)}
+                {formatPhp(currentBooking.totalPhp)}
               </span>
             </div>
             <div className="flex justify-between text-light-primary">
-              <span>40% Paid via {booking.paymentMethod}</span>
+              <span>40% Paid via {currentBooking.paymentMethod}</span>
               <span className="font-semibold">
-                {formatPhp(booking.depositPhp)}
+                {formatPhp(currentBooking.depositPhp)}
               </span>
             </div>
             <div className="flex justify-between pt-1.5 border-t border-light-outline-variant text-brand-navy">
               <span>60% Balance at Venue</span>
               <span className="font-semibold">
-                {formatPhp(booking.venueBalancePhp)}
+                {formatPhp(currentBooking.venueBalancePhp)}
               </span>
             </div>
           </div>
@@ -202,9 +240,9 @@ export function BookingDetailDrawer({
               Front-Desk Check-In Actions
             </span>
 
-            {booking.statusNote && (
+            {currentBooking.statusNote && (
               <p className="rounded-btn bg-light-surface-container px-3 py-2 font-body text-[12px] text-brand-navy">
-                <strong>Note:</strong> {booking.statusNote}
+                <strong>Note:</strong> {currentBooking.statusNote}
               </p>
             )}
 
@@ -243,7 +281,7 @@ export function BookingDetailDrawer({
 
               {!canComplete && !canCancel && (
                 <p className="font-body text-[12px] text-light-on-surface-variant">
-                  This booking is finalized ({booking.status}).
+                  This booking is finalized ({currentBooking.status}).
                 </p>
               )}
             </div>

@@ -57,7 +57,7 @@ export function ClubAssistant() {
     const timer = setTimeout(() => {
       setMounted(false);
       triggerRef.current?.focus();
-    }, 220);
+    }, 420);
     return () => clearTimeout(timer);
   }, [open]);
 
@@ -179,17 +179,17 @@ export function ClubAssistant() {
             onClick={() => setOpen(false)}
             className={`fixed inset-0 bg-brand-navy/20 backdrop-blur-[2px] transition-opacity ${
               visible
-                ? "opacity-100 duration-[260ms] ease-surface-enter"
+                ? "opacity-100 duration-[520ms] ease-surface-enter"
                 : "opacity-0 duration-surface-exit ease-surface-exit"
             }`}
           />
 
           {/* Drawer Panel */}
           <aside
-            className={`relative z-10 w-full sm:w-[400px] h-full bg-light-background border-l border-light-outline-variant flex flex-col shadow-2xl transition-transform ${
+            className={`relative z-10 w-full sm:w-[400px] h-full bg-light-background border-l border-light-outline-variant flex flex-col shadow-2xl transition-transform motion-reduce:transition-opacity motion-reduce:translate-x-0 ${
               visible
-                ? "translate-x-0 duration-surface-enter ease-surface-enter"
-                : "translate-x-full duration-surface-exit ease-surface-exit"
+                ? "translate-x-0 motion-reduce:opacity-100 duration-surface-enter ease-surface-enter"
+                : "translate-x-full motion-reduce:opacity-0 duration-surface-exit ease-surface-exit"
             }`}
           >
             {/* Header */}

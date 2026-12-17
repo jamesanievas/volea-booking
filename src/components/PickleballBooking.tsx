@@ -364,7 +364,7 @@ export function PickleballBooking() {
 
         <div
           className="lg:col-span-5 hero-enter"
-          style={{ animationDelay: "60ms" }}
+          style={{ animationDelay: "160ms" }}
         >
           <div className="relative w-full aspect-[16/9] rounded-xl overflow-clip shadow-hero-media bg-pool-tint">
             <SpaceAmbientVideo
@@ -462,7 +462,7 @@ export function PickleballBooking() {
           </ScrollReveal>
 
           {/* Court Availability Matrix Card */}
-          <ScrollReveal delayMs={60}>
+          <ScrollReveal delayMs={120}>
             <div className="bg-light-surface rounded-xl p-5 sm:p-6 shadow-elevated-card flex flex-col gap-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
@@ -783,7 +783,7 @@ export function PickleballBooking() {
           aria-label="Your Booking Summary"
           className="lg:col-span-4 lg:sticky lg:top-24"
         >
-          <ScrollReveal delayMs={60}>
+          <ScrollReveal delayMs={120}>
             <div className="rounded-xl bg-light-surface shadow-elevated-card overflow-hidden">
               {/* High-Contrast Charcoal Ticket Cap */}
               <div className="bg-brand-navy text-light-inverse-on-surface px-5 py-4 flex flex-col gap-1.5">

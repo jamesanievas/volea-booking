@@ -5,12 +5,14 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 interface ScrollRevealProps {
   children: ReactNode;
   delayMs?: number;
+  direction?: "up" | "left";
   className?: string;
 }
 
 export function ScrollReveal({
   children,
   delayMs = 0,
+  direction = "up",
   className = "",
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -33,13 +35,13 @@ export function ScrollReveal({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            // Defer one frame so the initial hidden state paints before transitioning
+            // Defer one frame so the initial hidden state paints before gliding in
             rafId = requestAnimationFrame(() => setRevealed(true));
             observer.unobserve(entry.target);
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -48px 0px" },
     );
 
     observer.observe(el);
@@ -53,6 +55,7 @@ export function ScrollReveal({
     <div
       ref={ref}
       data-revealed={revealed ? "true" : "false"}
+      data-direction={direction}
       className={`scroll-reveal ${className}`.trim()}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
     >

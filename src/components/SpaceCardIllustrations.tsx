@@ -3,18 +3,17 @@ export function CourtsSpotIllustration() {
     <div
       className="w-full aspect-[16/10] bg-light-surface flex items-center justify-center px-6 pt-6 pb-2 select-none"
       role="img"
-      aria-label="Animated editorial illustration of Volea's indoor pickleball paddle, court net, and rallying ball"
+      aria-label="Editorial illustration of Volea's indoor pickleball paddle, court net, and ball"
     >
       <svg
         viewBox="0 0 280 180"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full max-w-[240px] max-h-[156px] overflow-visible"
+        className="w-full h-full max-w-[240px] max-h-[156px] overflow-visible card-media-zoom"
         aria-hidden="true"
       >
         {/* Organic soft terracotta blush blob backdrop */}
         <path
-          className="spot-blob-float"
           d="M66 44C98 20 176 16 210 46C240 72 246 122 212 146C178 170 96 170 60 144C28 121 34 68 66 44Z"
           fill="#FFF1EB"
         />
@@ -50,9 +49,8 @@ export function CourtsSpotIllustration() {
           <line x1="140" y1="104" x2="224" y2="104" stroke="#1C1917" strokeWidth="3.2" strokeLinecap="round" />
         </g>
 
-        {/* Ground shadow synced to rallying ball */}
+        {/* Ground shadow */}
         <ellipse
-          className="spot-ball-shadow"
           cx="178"
           cy="146"
           rx="16"
@@ -61,8 +59,8 @@ export function CourtsSpotIllustration() {
           opacity="0.12"
         />
 
-        {/* Matte espresso & terracotta pickleball paddle with rhythmic tap */}
-        <g className="spot-paddle-swing">
+        {/* Matte espresso & terracotta pickleball paddle */}
+        <g>
           {/* Handle */}
           <rect
             x="79"
@@ -118,8 +116,8 @@ export function CourtsSpotIllustration() {
           />
         </g>
 
-        {/* Perforated cream pickleball rallying over the net */}
-        <g className="spot-ball-arc">
+        {/* Perforated cream pickleball */}
+        <g>
           <circle
             cx="148"
             cy="72"
@@ -143,27 +141,25 @@ export function WellnessSpotIllustration() {
     <div
       className="w-full aspect-[16/10] bg-light-surface flex items-center justify-center px-6 pt-6 pb-2 select-none"
       role="img"
-      aria-label="Animated editorial illustration of Volea's pale oak Reformer Pilates machine gliding in soft morning light"
+      aria-label="Editorial illustration of Volea's pale oak Reformer Pilates machine in soft morning light"
     >
       <svg
         viewBox="0 0 280 180"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full max-w-[240px] max-h-[156px] overflow-visible"
+        className="w-full h-full max-w-[240px] max-h-[156px] overflow-visible card-media-zoom"
         aria-hidden="true"
       >
         {/* Organic soft muted sage & warm sand blob backdrop */}
         <path
-          className="spot-blob-float-slow"
           d="M62 46C96 18 176 22 214 48C246 70 246 124 208 148C170 172 94 166 58 140C26 117 28 74 62 46Z"
           fill="#E7ECE5"
         />
         <ellipse cx="222" cy="136" rx="18" ry="11" fill="#EFECE6" />
         <circle cx="56" cy="48" r="10" fill="#EFECE6" />
 
-        {/* Subtle sunlit studio window arch breathing gently behind */}
+        {/* Subtle sunlit studio window arch */}
         <path
-          className="spot-sun-breathe"
           d="M112 36C112 24 122 18 140 18C158 18 168 24 168 36V102H112V36Z"
           fill="#FFFFFF"
           opacity="0.72"
@@ -198,9 +194,8 @@ export function WellnessSpotIllustration() {
           <circle cx="214" cy="74" r="3.5" fill="#C2410C" />
         </g>
 
-        {/* Terracotta resistance spring stretching smoothly */}
+        {/* Terracotta resistance spring */}
         <rect
-          className="spot-reformer-spring"
           x="74"
           y="114"
           width="36"
@@ -209,8 +204,8 @@ export function WellnessSpotIllustration() {
           fill="#C2410C"
         />
 
-        {/* Matte espresso padded carriage gliding smoothly along rails */}
-        <g className="spot-reformer-carriage">
+        {/* Matte espresso padded carriage */}
+        <g>
           {/* Carriage base */}
           <rect
             x="104"
@@ -259,41 +254,37 @@ export function CafeSpotIllustration() {
     <div
       className="w-full aspect-[16/10] bg-light-surface flex items-center justify-center px-6 pt-6 pb-2 select-none"
       role="img"
-      aria-label="Animated editorial illustration of Volea's specialty espresso cup with rising steam and ceremonial matcha bowl"
+      aria-label="Editorial illustration of Volea's specialty espresso cup and ceremonial matcha bowl"
     >
       <svg
         viewBox="0 0 280 180"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full max-w-[240px] max-h-[156px] overflow-visible"
+        className="w-full h-full max-w-[240px] max-h-[156px] overflow-visible card-media-zoom"
         aria-hidden="true"
       >
         {/* Organic warm sand & terracotta tint blob backdrop */}
         <path
-          className="spot-blob-float"
           d="M68 42C106 18 182 22 214 52C244 80 240 128 202 150C164 172 90 168 58 140C28 114 32 66 68 42Z"
           fill="#EFECE6"
         />
         <ellipse cx="222" cy="54" rx="14" ry="10" fill="#FFF1EB" />
         <ellipse cx="52" cy="134" rx="16" ry="10" fill="#FFE4D6" />
 
-        {/* Three silky rising steam curls */}
+        {/* Three silky steam curls */}
         <path
-          className="spot-steam spot-steam-1"
           d="M108 78C104 68 114 62 110 50"
           stroke="#C2410C"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
         <path
-          className="spot-steam spot-steam-2"
           d="M124 76C120 64 130 58 126 44"
           stroke="#78716C"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
         <path
-          className="spot-steam spot-steam-3"
           d="M140 78C136 68 146 62 142 50"
           stroke="#C2410C"
           strokeWidth="2.2"
@@ -301,7 +292,7 @@ export function CafeSpotIllustration() {
         />
 
         {/* Handmade ceramic espresso cup & terracotta saucer */}
-        <g className="spot-cup-float">
+        <g>
           {/* Saucer */}
           <ellipse
             cx="124"

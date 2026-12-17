@@ -135,7 +135,7 @@ export function WellnessBooking() {
               <span
                 aria-hidden="true"
                 data-active-tab={mode}
-                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-light-primary shadow-btn-primary-cta transition-transform duration-[260ms] ease-surface-enter"
+                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-light-primary shadow-btn-primary-cta transition-transform duration-[440ms] ease-surface-enter"
                 style={{
                   transform:
                     mode === "coaches" ? "translateX(100%)" : "translateX(0%)",
@@ -177,7 +177,7 @@ export function WellnessBooking() {
 
         <div
           className="lg:col-span-7 hero-enter"
-          style={{ animationDelay: "60ms" }}
+          style={{ animationDelay: "160ms" }}
         >
           <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-hero-media bg-pool-tint">
             <SpaceAmbientVideo
@@ -270,7 +270,7 @@ export function WellnessBooking() {
             const totalForButton = cls.pricePhp * currentSpots;
 
             return (
-              <ScrollReveal key={cls.id} delayMs={idx * 60}>
+              <ScrollReveal key={cls.id} delayMs={idx * 120}>
                 <article className="bg-light-surface rounded-xl p-6 shadow-elevated-card flex flex-col gap-4">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
                     <div className="lg:col-span-3 flex flex-col gap-0.5">
@@ -426,7 +426,7 @@ export function WellnessBooking() {
             );
 
             return (
-              <ScrollReveal key={coach.id} delayMs={idx * 60} className="h-full">
+              <ScrollReveal key={coach.id} delayMs={idx * 120} className="h-full">
                 <article className="h-full bg-light-surface rounded-xl p-7 shadow-elevated-card flex flex-col justify-between gap-5">
                   <div className="flex flex-col gap-3">
                     <div className="flex items-start justify-between gap-4">

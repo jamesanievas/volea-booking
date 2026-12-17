@@ -90,7 +90,7 @@ export default function HomePage() {
 
         <div
           className="lg:col-span-7 hero-enter"
-          style={{ animationDelay: "60ms" }}
+          style={{ animationDelay: "160ms" }}
         >
           <HeroPhotoReel />
         </div>
@@ -139,14 +139,16 @@ export default function HomePage() {
 
       {/* Three Spaces */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-20 flex flex-col gap-10">
-        <div className="flex flex-col items-center text-center gap-2">
-          <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
-            Our Spaces
-          </span>
-          <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
-            Three thoughtfully designed spaces under one roof
-          </h2>
-        </div>
+        <ScrollReveal>
+          <div className="flex flex-col items-center text-center gap-2">
+            <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
+              Our Spaces
+            </span>
+            <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
+              Three thoughtfully designed spaces under one roof
+            </h2>
+          </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           <ScrollReveal delayMs={0} className="h-full">
@@ -178,7 +180,7 @@ export default function HomePage() {
             </article>
           </ScrollReveal>
 
-          <ScrollReveal delayMs={60} className="h-full">
+          <ScrollReveal delayMs={120} className="h-full">
             <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
               <div className="flex flex-col">
                 <WellnessSpotIllustration />
@@ -208,7 +210,7 @@ export default function HomePage() {
             </article>
           </ScrollReveal>
 
-          <ScrollReveal delayMs={120} className="h-full">
+          <ScrollReveal delayMs={240} className="h-full">
             <article className="group h-full bg-light-surface rounded-xl overflow-hidden shadow-elevated-card flex flex-col justify-between">
               <div className="flex flex-col">
                 <CafeSpotIllustration />
