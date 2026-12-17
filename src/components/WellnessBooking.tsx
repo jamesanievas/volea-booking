@@ -472,7 +472,7 @@ export function WellnessBooking() {
                                   [cls.id]: Number(e.target.value),
                                 }))
                               }
-                              className="min-w-[128px] min-h-[44px] px-3.5 rounded-full border border-light-outline-variant bg-light-background text-brand-navy font-label font-medium text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                              className="min-w-[132px] min-h-[44px] px-4 rounded-full border border-light-outline-variant bg-light-background text-brand-navy font-label font-medium text-[13px] tabular-nums cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                             >
                               <option value={0}>Select spots</option>
                               {Array.from(
