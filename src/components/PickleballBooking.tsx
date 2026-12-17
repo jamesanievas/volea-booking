@@ -691,21 +691,21 @@ export function PickleballBooking() {
                       role="status"
                       aria-live="polite"
                       data-testid="cross-period-banner"
-                      className="rounded-r-sm border-l-2 border-brand-navy bg-light-background px-4 py-3 flex flex-col gap-2"
+                      className="selection-tray-card rounded-btn bg-light-surface overflow-hidden flex flex-col"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-label font-semibold text-[13px] text-brand-navy">
+                      <div className="bg-light-surface-container border-b border-light-outline-variant px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-title font-semibold text-[13px] text-brand-navy">
                           {crossPeriodTitle}
                         </span>
                         <button
                           type="button"
                           onClick={handleClearSelection}
-                          className="font-label font-medium text-[12px] text-light-on-surface-variant hover:text-light-primary underline transition-colors"
+                          className="font-label font-semibold text-[12px] text-light-primary hover:text-light-primary-container underline transition-colors"
                         >
                           Clear all
                         </button>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 tabular-nums">
+                      <div className="px-4 py-3 flex flex-wrap items-center gap-2 tabular-nums">
                         {selectedHours.map((h) => {
                           const slotPeriod = TIME_PERIODS.find((p) =>
                             p.hours.includes(h),
@@ -713,20 +713,26 @@ export function PickleballBooking() {
                           return (
                             <span
                               key={h}
-                              className="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-sm bg-light-surface border border-light-outline-variant text-[12px] font-label font-medium text-brand-navy"
+                              className="inline-flex items-stretch rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface shadow-btn-utility"
                             >
-                              <span>
-                                {slotPeriod ? `${slotPeriod.label} · ` : ""}
-                                {formatHour12(h)}–{formatHour12(h + 1)}
+                              {slotPeriod && (
+                                <span className="px-2 py-1 bg-brand-navy text-white font-label font-semibold text-[11px] flex items-center">
+                                  {slotPeriod.label}
+                                </span>
+                              )}
+                              <span className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 text-[12px] font-label font-medium text-brand-navy">
+                                <span>
+                                  {formatHour12(h)}–{formatHour12(h + 1)}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveHour(h)}
+                                  aria-label={`Remove ${formatHour12(h)} to ${formatHour12(h + 1)}`}
+                                  className="w-5 h-5 rounded-sm text-light-outline hover:text-brand-navy hover:bg-light-surface-container flex items-center justify-center text-[13px] leading-none transition-colors"
+                                >
+                                  ×
+                                </button>
                               </span>
-                              <button
-                                type="button"
-                                onClick={() => handleRemoveHour(h)}
-                                aria-label={`Remove ${formatHour12(h)} to ${formatHour12(h + 1)}`}
-                                className="w-5 h-5 rounded-sm text-light-outline hover:text-brand-navy hover:bg-light-surface-container flex items-center justify-center text-[13px] leading-none transition-colors"
-                              >
-                                ×
-                              </button>
                             </span>
                           );
                         })}

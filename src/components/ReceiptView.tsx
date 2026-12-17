@@ -120,12 +120,17 @@ export function ReceiptView({ code }: { code: string }) {
     <div className="bg-light-background py-12 px-4 sm:px-8 flex items-center justify-center">
       <section className="w-full max-w-2xl bg-light-surface rounded-xl p-6 sm:p-8 shadow-elevated-card flex flex-col gap-6 hero-enter">
         {/* Demo Note */}
-        <div className="rounded-r-sm border-l-2 border-light-outline bg-light-background px-3.5 py-2.5 font-body text-[12px] text-light-on-surface-variant">
-          <strong className="font-semibold text-brand-navy">
-            Concept demo pass
-          </strong>{" "}
-          — saved locally in your browser. No real booking or payment was
-          processed.
+        <div className="demo-pass-stub rounded-btn border border-dashed border-brand-navy/25 px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 font-body text-[12px] text-brand-navy">
+          <span className="px-2.5 py-1 rounded-sm bg-brand-navy text-white font-label font-semibold text-[10px] uppercase tracking-[0.08em] shrink-0">
+            Demo Pass
+          </span>
+          <span className="leading-snug text-brand-navy/85">
+            <strong className="font-semibold text-brand-navy">
+              Concept demo pass
+            </strong>{" "}
+            — saved locally in your browser. No real booking or payment was
+            processed.
+          </span>
         </div>
 
         {/* Status Banner */}

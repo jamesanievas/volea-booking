@@ -217,6 +217,52 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   background-color: #fdba74;
 }
 
+/* 1. Cross-period selection tray: two-zone elevated white/sand card with calm traveling border trace */
+.selection-tray-card {
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 6px 18px rgba(28, 25, 23, 0.07);
+}
+
+.selection-tray-card::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--pill-orbit),
+    rgba(28, 25, 23, 0.12) 0deg,
+    rgba(28, 25, 23, 0.12) 230deg,
+    rgba(194, 65, 12, 0.45) 295deg,
+    #c2410c 335deg,
+    rgba(253, 186, 116, 0.85) 352deg,
+    rgba(28, 25, 23, 0.12) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 2. Receipt demo pass stub: serene sage-stone (#E7ECE5) perforated band with foil sheen */
+.demo-pass-stub {
+  position: relative;
+  overflow: hidden;
+  background-color: #e7ece5;
+}
+
+/* 3. Checkout live hold clock: dark charcoal countdown cell with diagonal amber radar sweep */
+.checkout-hold-clock {
+  position: relative;
+  overflow: hidden;
+}
+
 /* Spatial motion is opt-in under prefers-reduced-motion: no-preference */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes grid-notice-enter {
@@ -258,6 +304,66 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     border: 1.5px solid #fdba74;
     animation: grid-notice-ring 2.2s var(--ease-fluid) infinite;
     pointer-events: none;
+  }
+
+  .selection-tray-card {
+    animation: grid-notice-enter 280ms var(--ease-fluid) both;
+  }
+
+  .selection-tray-card::before {
+    animation: pill-orbit-spin 5s linear infinite;
+  }
+
+  @keyframes demo-foil-sweep {
+    0%,
+    35% {
+      transform: translateX(-150%) skewX(-24deg);
+    }
+    100% {
+      transform: translateX(320%) skewX(-24deg);
+    }
+  }
+
+  .demo-pass-stub::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 36%;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.72) 50%,
+      transparent 100%
+    );
+    transform: translateX(-150%) skewX(-24deg);
+    animation: demo-foil-sweep 3.8s var(--ease-fluid) infinite;
+  }
+
+  @keyframes hold-clock-sweep {
+    0%,
+    25% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(260%) skewX(-20deg);
+    }
+  }
+
+  .checkout-hold-clock::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 55%;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(253, 186, 116, 0.28) 50%,
+      transparent 100%
+    );
+    transform: translateX(-150%) skewX(-20deg);
+    animation: hold-clock-sweep 2.6s var(--ease-fluid) infinite;
   }
   html:has(#cafe-menu) {
     scroll-behavior: smooth;

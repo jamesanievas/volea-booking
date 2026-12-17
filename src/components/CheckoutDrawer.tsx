@@ -425,14 +425,14 @@ export function CheckoutDrawer({
               className="flex-1 overflow-y-auto px-6 sm:px-7 py-5 flex flex-col gap-6"
             >
           {/* Demo Notice + 10-Minute Slot Hold */}
-          <div className="rounded-r-sm border-l-2 border-brand-navy bg-light-background px-3.5 py-2.5 flex items-center justify-between gap-3 text-[12px]">
-            <span className="font-body text-light-on-surface-variant">
+          <div className="rounded-btn border border-brand-navy/15 bg-light-background overflow-hidden flex items-stretch text-[12px] shadow-compact-card">
+            <span className="flex-1 px-3.5 py-2.5 font-body text-light-on-surface-variant leading-snug">
               <strong className="font-semibold text-brand-navy">
                 Concept demo
               </strong>{" "}
               — no real bookings or payments.
             </span>
-            <span className="font-label font-semibold text-light-primary tabular-nums shrink-0">
+            <span className="checkout-hold-clock px-3.5 py-2.5 bg-brand-navy font-label font-semibold text-light-inverse-primary tabular-nums flex items-center justify-center shrink-0">
               {holdSeconds > 0
                 ? `Hold ${String(Math.floor(holdSeconds / 60)).padStart(2, "0")}:${String(holdSeconds % 60).padStart(2, "0")}`
                 : "Hold expired"}
