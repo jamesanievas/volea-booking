@@ -28,6 +28,16 @@
       background: #1c1917;
       font-family: "DM Sans", sans-serif;
     }
+    .footage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 1000px;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
     .stage {
       position: absolute;
       inset: 0;
@@ -86,28 +96,6 @@
       display: inline-block;
       transform-origin: bottom center;
     }
-    .photo-cam {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform-origin: center center;
-    }
-    #b1-detail-cam {
-      transform-origin: 50% 88%;
-    }
-    .photo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .dip-veil {
-      position: absolute;
-      inset: 0;
-      background: #1c1917;
-      pointer-events: none;
-    }
     .end-card {
       background: var(--groundColor, #f7f5f0);
       display: flex;
@@ -162,82 +150,59 @@
     }
   </style>
 
-  <div id="root" data-composition-id="reel" data-width="1600" data-height="1000">
-    <div id="hero-clip" class="clip stage" data-start="0" data-duration="18" data-layout-allow-overlap>
-      <!-- ACT 1: PLAY. -->
-      <div id="b1-title" class="beat title-card" style="z-index: 1">
-        <span id="b1-eye" class="eyebrow">01 · INDOOR COURTS</span>
-        <div id="b1-rule" class="accent-rule"></div>
-        <div class="word-mask">
-          <span id="b1-word" class="hero-word">PLAY</span><span id="b1-dot" class="hero-word accent-dot">.</span>
-        </div>
-      </div>
-      <div id="b1-wide" class="beat" style="z-index: 2" data-layout-allow-overflow>
-        <div id="b1-wide-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/courts-wide.webp" alt="Volea indoor pickleball hall" />
-        </div>
-      </div>
-      <div id="b1-detail" class="beat" style="z-index: 3" data-layout-allow-overflow>
-        <div id="b1-detail-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/courts-detail.jpg" alt="Pickleball paddle and ball on baseline" />
+  <div data-hf-id="hf-fvra" id="root" data-composition-id="reel" data-width="1600" data-height="1000">
+    <!-- ACT 1 FOOTAGE: COURTS -->
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-oop6" id="b1-wide-vid" class="clip footage" src="assets/video/courts-wide.mp4" data-start="1.0" data-hf-media-start-basis="local" data-duration="2.6" data-media-start="0.5" data-track-index="0" muted playsinline style="z-index: 1"></video>
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-5ko1" id="b1-detail-vid" class="clip footage" src="assets/video/courts-detail.mp4" data-start="3.2" data-hf-media-start-basis="local" data-duration="2.1" data-media-start="0.5" data-track-index="1" muted playsinline style="z-index: 2"></video>
+
+    <!-- ACT 2 FOOTAGE: WELLNESS -->
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-rb55" id="b2-wide-vid" class="clip footage" src="assets/video/wellness-wide.mp4" data-start="6.2" data-hf-media-start-basis="local" data-duration="2.6" data-media-start="0.5" data-track-index="0" muted playsinline style="z-index: 3"></video>
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-jkss" id="b2-detail-vid" class="clip footage" src="assets/video/wellness-detail.mp4" data-start="8.4" data-hf-media-start-basis="local" data-duration="2.05" data-media-start="0.5" data-track-index="1" muted playsinline style="z-index: 4"></video>
+
+    <!-- ACT 3 FOOTAGE: CAFE -->
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-akox" id="b3-wide-vid" class="clip footage" src="assets/video/cafe-wide.mp4" data-start="11.35" data-hf-media-start-basis="local" data-duration="2.45" data-media-start="0.5" data-track-index="0" muted playsinline style="z-index: 5"></video>
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-2b68" id="b3-detail-vid" class="clip footage" src="assets/video/cafe-espresso.mp4" data-start="13.4" data-hf-media-start-basis="local" data-duration="1.9" data-media-start="0.4" data-track-index="1" muted playsinline style="z-index: 6"></video>
+
+    <!-- KINETIC TITLES & END CARD -->
+    <div data-hf-id="hf-vvcf" id="titles-layer" class="clip stage" data-start="0" data-duration="18" data-track-index="2" data-layout-allow-overlap="" style="z-index: 20">
+      <div data-hf-id="hf-dnij" id="b1-title" class="beat title-card" style="z-index: 1">
+        <span data-hf-id="hf-unoo" id="b1-eye" class="eyebrow">INDOOR COURTS</span>
+        <div data-hf-id="hf-7t0v" id="b1-rule" class="accent-rule"></div>
+        <div data-hf-id="hf-s2l5" class="word-mask">
+          <span data-hf-id="hf-btk2" id="b1-word" class="hero-word">PLAY</span><span data-hf-id="hf-r63l" id="b1-dot" class="hero-word accent-dot">.</span>
         </div>
       </div>
 
-      <!-- ACT 2: RECOVER. -->
-      <div id="b2-title" class="beat title-card" style="z-index: 4">
-        <span id="b2-eye" class="eyebrow">02 · WELLNESS STUDIO</span>
-        <div id="b2-rule" class="accent-rule"></div>
-        <div class="word-mask">
-          <span id="b2-word" class="hero-word hero-word-recover">RECOVER</span><span id="b2-dot" class="hero-word hero-word-recover accent-dot">.</span>
-        </div>
-      </div>
-      <div id="b2-wide" class="beat" style="z-index: 5" data-layout-allow-overflow>
-        <div id="b2-wide-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/wellness-wide.webp" alt="Volea sunlit wellness studio" />
-        </div>
-      </div>
-      <div id="b2-detail" class="beat" style="z-index: 6" data-layout-allow-overflow>
-        <div id="b2-detail-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/wellness-detail.jpg" alt="Oak reformer and linen curtains" />
+      <div data-hf-id="hf-j5gl" id="b2-title" class="beat title-card" style="z-index: 2">
+        <span data-hf-id="hf-7nzz" id="b2-eye" class="eyebrow">WELLNESS STUDIO</span>
+        <div data-hf-id="hf-440q" id="b2-rule" class="accent-rule"></div>
+        <div data-hf-id="hf-4uzx" class="word-mask">
+          <span data-hf-id="hf-tl25" id="b2-word" class="hero-word hero-word-recover">RECOVER</span><span data-hf-id="hf-9nk6" id="b2-dot" class="hero-word hero-word-recover accent-dot">.</span>
         </div>
       </div>
 
-      <!-- ACT 3: REFILL. -->
-      <div id="b3-title" class="beat title-card" style="z-index: 7">
-        <span id="b3-eye" class="eyebrow">03 · CLUB CAFE</span>
-        <div id="b3-rule" class="accent-rule"></div>
-        <div class="word-mask">
-          <span id="b3-word" class="hero-word">REFILL</span><span id="b3-dot" class="hero-word accent-dot">.</span>
-        </div>
-      </div>
-      <div id="b3-wide" class="beat" style="z-index: 8" data-layout-allow-overflow>
-        <div id="b3-wide-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/cafe-wide.webp" alt="Volea club cafe counter" />
-        </div>
-      </div>
-      <div id="b3-detail" class="beat" style="z-index: 9" data-layout-allow-overflow>
-        <div id="b3-detail-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/cafe-espresso.jpg" alt="Espresso extraction on La Marzocco" />
+      <div data-hf-id="hf-ekhf" id="b3-title" class="beat title-card" style="z-index: 3">
+        <span data-hf-id="hf-lifa" id="b3-eye" class="eyebrow">CLUB CAFE</span>
+        <div data-hf-id="hf-zg01" id="b3-rule" class="accent-rule"></div>
+        <div data-hf-id="hf-61x0" class="word-mask">
+          <span data-hf-id="hf-3v5e" id="b3-word" class="hero-word">REFILL</span><span data-hf-id="hf-ai1f" id="b3-dot" class="hero-word accent-dot">.</span>
         </div>
       </div>
 
-      <div id="dip-veil" class="dip-veil" style="z-index: 10"></div>
-
-      <!-- END CARD -->
-      <div id="b4-end" class="beat end-card" style="z-index: 11">
-        <div class="brand-mask">
-          <div id="end-row" class="brand-row">
-            <img class="brand-logo" src="assets/images/volea-logo.png" alt="Volea logo" />
-            <span class="brand-name">Volea</span>
+      <div data-hf-id="hf-85v3" id="b4-end" class="beat end-card" style="z-index: 4">
+        <div data-hf-id="hf-he3c" class="brand-mask">
+          <div data-hf-id="hf-f1wq" id="end-row" class="brand-row">
+            <img data-hf-id="hf-w80p" class="brand-logo" src="assets/images/volea-logo.png" alt="Volea logo">
+            <span data-hf-id="hf-1naz" class="brand-name">Volea</span>
           </div>
         </div>
-        <div id="end-rule" class="accent-rule"></div>
-        <div class="tagline-row">
-          <span id="tw-1" class="tag-word">Play<span class="accent-dot">.</span></span>
-          <span id="tw-2" class="tag-word">Recover<span class="accent-dot">.</span></span>
-          <span id="tw-3" class="tag-word">Refill<span class="accent-dot">.</span></span>
+        <div data-hf-id="hf-926x" id="end-rule" class="accent-rule"></div>
+        <div data-hf-id="hf-z1ll" class="tagline-row">
+          <span data-hf-id="hf-anr9" id="tw-1" class="tag-word">Play<span data-hf-id="hf-iynl" class="accent-dot">.</span></span>
+          <span data-hf-id="hf-ghxk" id="tw-2" class="tag-word">Recover<span data-hf-id="hf-erxh" class="accent-dot">.</span></span>
+          <span data-hf-id="hf-stb5" id="tw-3" class="tag-word">Refill<span data-hf-id="hf-fyuk" class="accent-dot">.</span></span>
         </div>
-        <span id="end-meta" class="brand-meta">Tanay, Rizal · Open Daily 6:00 AM – 10:00 PM</span>
+        <span data-hf-id="hf-4q77" id="end-meta" class="brand-meta">Tanay, Rizal · Open Daily 6:00 AM – 10:00 PM</span>
       </div>
     </div>
   </div>
@@ -251,72 +216,47 @@
     gsap.set("#b1-word, #b2-word, #b3-word", { yPercent: 105 });
     gsap.set("#b1-dot, #b2-dot, #b3-dot", { scale: 0, autoAlpha: 0 });
 
-    gsap.set("#b1-wide, #b2-wide, #b3-wide", { clipPath: "inset(100% 0% 0% 0%)" });
-    gsap.set("#b1-wide-cam, #b2-wide-cam, #b3-wide-cam", { scale: 1.03 });
-    gsap.set("#b1-detail, #b2-detail, #b3-detail", { autoAlpha: 0 });
-    gsap.set("#b1-detail-cam", { scale: 1.66 });
-    gsap.set("#b2-detail-cam, #b3-detail-cam", { scale: 1.025 });
+    gsap.set("#b1-title", { clipPath: "inset(0% 0% 0% 0%)" });
+    gsap.set("#b2-title, #b3-title, #b4-end", { clipPath: "inset(0% 0% 100% 0%)" });
 
-    gsap.set("#b2-title, #b3-title", { clipPath: "inset(0% 0% 100% 0%)" });
-    gsap.set("#dip-veil", { autoAlpha: 0 });
-
-    gsap.set("#b4-end", { clipPath: "inset(0% 0% 100% 0%)" });
     gsap.set("#end-row", { yPercent: 100 });
     gsap.set("#tw-1, #tw-2, #tw-3", { autoAlpha: 0, y: 12 });
     gsap.set("#end-meta", { autoAlpha: 0, y: 10 });
 
-    // ACT 1 (0.0 -> 5.2): PLAY.
-    tl.to("#b1-eye", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.06);
-    tl.to("#b1-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 0.12);
-    tl.to("#b1-word", { yPercent: 0, duration: 0.45, ease: "expo.out" }, 0.14);
-    tl.to("#b1-dot", { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(1.7)" }, 0.38);
+    // ACT 1 (0.0 -> 5.2): PLAY. -> Courts Flow footage
+    tl.to("#b1-eye", { autoAlpha: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.06);
+    tl.to("#b1-rule", { scaleX: 1, duration: 0.34, ease: "expo.out" }, 0.12);
+    tl.to("#b1-word", { yPercent: 0, duration: 0.42, ease: "expo.out" }, 0.14);
+    tl.to("#b1-dot", { scale: 1, autoAlpha: 1, duration: 0.28, ease: "back.out(1.7)" }, 0.36);
+    tl.to("#b1-title", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.48, ease: "expo.inOut" }, 1.15);
+    tl.fromTo("#b1-detail-vid", { opacity: 0 }, { opacity: 1, duration: 0.38, ease: "power2.inOut" }, 3.2);
 
-    tl.to("#b1-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, 1.35);
-    tl.to("#b1-wide-cam", { scale: 1.0, duration: 0.62, ease: "expo.out" }, 1.35);
+    // ACT 2 (5.15 -> 10.4): RECOVER. -> Wellness Flow footage
+    tl.to("#b2-title", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.44, ease: "expo.out" }, 5.15);
+    tl.to("#b2-eye", { autoAlpha: 1, y: 0, duration: 0.24, ease: "power2.out" }, 5.36);
+    tl.to("#b2-rule", { scaleX: 1, duration: 0.34, ease: "expo.out" }, 5.42);
+    tl.to("#b2-word", { yPercent: 0, duration: 0.42, ease: "expo.out" }, 5.44);
+    tl.to("#b2-dot", { scale: 1, autoAlpha: 1, duration: 0.28, ease: "back.out(1.7)" }, 5.66);
+    tl.to("#b2-title", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.48, ease: "expo.inOut" }, 6.35);
+    tl.fromTo("#b2-detail-vid", { opacity: 0 }, { opacity: 1, duration: 0.38, ease: "power2.inOut" }, 8.4);
 
-    tl.to("#dip-veil", { autoAlpha: 0.4, duration: 0.12, ease: "power2.in" }, 3.28);
-    tl.set("#b1-detail", { autoAlpha: 1 }, 3.4);
-    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 3.4);
-    tl.to("#b1-detail-cam", { scale: 1.58, duration: 0.52, ease: "expo.out" }, 3.4);
-
-    // ACT 2 (5.2 -> 10.4): RECOVER.
-    tl.to("#b2-title", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "expo.out" }, 5.15);
-    tl.to("#b2-eye", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 5.38);
-    tl.to("#b2-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 5.44);
-    tl.to("#b2-word", { yPercent: 0, duration: 0.45, ease: "expo.out" }, 5.46);
-    tl.to("#b2-dot", { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(1.7)" }, 5.7);
-
-    tl.to("#b2-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, 6.6);
-    tl.to("#b2-wide-cam", { scale: 1.0, duration: 0.62, ease: "expo.out" }, 6.6);
-
-    tl.to("#dip-veil", { autoAlpha: 0.4, duration: 0.12, ease: "power2.in" }, 8.48);
-    tl.set("#b2-detail", { autoAlpha: 1 }, 8.6);
-    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 8.6);
-    tl.to("#b2-detail-cam", { scale: 1.0, duration: 0.52, ease: "expo.out" }, 8.6);
-
-    // ACT 3 (10.4 -> 15.2): REFILL.
-    tl.to("#b3-title", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "expo.out" }, 10.3);
-    tl.to("#b3-eye", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 10.52);
-    tl.to("#b3-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 10.58);
-    tl.to("#b3-word", { yPercent: 0, duration: 0.45, ease: "expo.out" }, 10.6);
-    tl.to("#b3-dot", { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(1.7)" }, 10.84);
-
-    tl.to("#b3-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, 11.75);
-    tl.to("#b3-wide-cam", { scale: 1.0, duration: 0.62, ease: "expo.out" }, 11.75);
-
-    tl.to("#dip-veil", { autoAlpha: 0.4, duration: 0.12, ease: "power2.in" }, 13.48);
-    tl.set("#b3-detail", { autoAlpha: 1 }, 13.6);
-    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 13.6);
-    tl.to("#b3-detail-cam", { scale: 1.0, duration: 0.52, ease: "expo.out" }, 13.6);
+    // ACT 3 (10.3 -> 15.2): REFILL. -> Cafe Flow footage
+    tl.to("#b3-title", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.44, ease: "expo.out" }, 10.3);
+    tl.to("#b3-eye", { autoAlpha: 1, y: 0, duration: 0.24, ease: "power2.out" }, 10.5);
+    tl.to("#b3-rule", { scaleX: 1, duration: 0.34, ease: "expo.out" }, 10.56);
+    tl.to("#b3-word", { yPercent: 0, duration: 0.42, ease: "expo.out" }, 10.58);
+    tl.to("#b3-dot", { scale: 1, autoAlpha: 1, duration: 0.28, ease: "back.out(1.7)" }, 10.8);
+    tl.to("#b3-title", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.48, ease: "expo.inOut" }, 11.5);
+    tl.fromTo("#b3-detail-vid", { opacity: 0 }, { opacity: 1, duration: 0.38, ease: "power2.inOut" }, 13.4);
 
     // END CARD (15.1 -> 18.0)
-    tl.to("#b4-end", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.52, ease: "expo.out" }, 15.1);
-    tl.to("#end-row", { yPercent: 0, duration: 0.42, ease: "expo.out" }, 15.32);
-    tl.to("#end-rule", { scaleX: 1, duration: 0.36, ease: "expo.out" }, 15.48);
-    tl.to("#tw-1", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 15.6);
-    tl.to("#tw-2", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 15.78);
-    tl.to("#tw-3", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 15.96);
-    tl.to("#end-meta", { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 16.16);
+    tl.to("#b4-end", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "expo.out" }, 15.1);
+    tl.to("#end-row", { yPercent: 0, duration: 0.4, ease: "expo.out" }, 15.32);
+    tl.to("#end-rule", { scaleX: 1, duration: 0.34, ease: "expo.out" }, 15.48);
+    tl.to("#tw-1", { autoAlpha: 1, y: 0, duration: 0.26, ease: "power2.out" }, 15.6);
+    tl.to("#tw-2", { autoAlpha: 1, y: 0, duration: 0.26, ease: "power2.out" }, 15.76);
+    tl.to("#tw-3", { autoAlpha: 1, y: 0, duration: 0.26, ease: "power2.out" }, 15.92);
+    tl.to("#end-meta", { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, 16.12);
 
     window.__timelines["reel"] = tl;
     tl.seek(0);

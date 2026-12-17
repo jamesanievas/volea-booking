@@ -29,6 +29,30 @@
       position: absolute;
       inset: 0;
       background: var(--darkGroundColor, #1c1917);
+      z-index: 0;
+    }
+    #hook-bg-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    #hook-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(28, 25, 23, 0.78) 0%,
+        rgba(28, 25, 23, 0.68) 50%,
+        rgba(28, 25, 23, 0.84) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
     }
     #hook-stage {
       position: absolute;
@@ -139,59 +163,43 @@
     }
   </style>
 
-  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
-    <div id="hook-bg"></div>
+  <div data-hf-id="hf-ktv8" id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-qdn4" id="hook-bg"></div>
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-t8hp" id="hook-bg-video" class="clip" src="assets/video/courts-wide.mp4" data-start="0" data-duration="4" data-media-start="0.4" data-track-index="0" muted playsinline></video>
+    <div data-hf-id="hf-v898" id="hook-scrim" data-layout-ignore=""></div>
 
-    <div
-      id="hook-clip"
-      class="clip"
-      data-start="0"
-      data-duration="4"
-      data-beat="hook"
-      style="position: absolute; inset: 0"
-    >
-      <div id="hook-stage">
-        <div id="hook-headline">
-          Still booking courts <span id="hook-headline-accent">like this?</span>
+    <div data-hf-id="hf-sonv" id="hook-clip" class="clip" data-start="0" data-duration="4" data-track-index="1" data-beat="hook" style="position: absolute; inset: 0; z-index: 3">
+      <div data-hf-id="hf-be7t" id="hook-stage">
+        <div data-hf-id="hf-xy5y" id="hook-headline">
+          Still booking courts <span data-hf-id="hf-n7mt" id="hook-headline-accent">like this?</span>
         </div>
-        <div id="hook-chat-stack">
-          <div id="hook-msg-1" class="hook-bubble hook-bubble-left">
-            <span class="hook-bubble-text">Sunday 4 PM court?</span>
-            <span class="hook-bubble-meta">1:12 PM</span>
+        <div data-hf-id="hf-s3t8" id="hook-chat-stack">
+          <div data-hf-id="hf-w83f" id="hook-msg-1" class="hook-bubble hook-bubble-left">
+            <span data-hf-id="hf-uxrg" class="hook-bubble-text">Sunday 4 PM court?</span>
+            <span data-hf-id="hf-ua9e" class="hook-bubble-meta">1:12 PM</span>
           </div>
-          <div id="hook-msg-2" class="hook-bubble hook-bubble-right">
-            <span class="hook-bubble-text">Still no DM reply...</span>
-            <span class="hook-bubble-meta">1:18 PM</span>
+          <div data-hf-id="hf-os5f" id="hook-msg-2" class="hook-bubble hook-bubble-right">
+            <span data-hf-id="hf-uxdj" class="hook-bubble-text">Still no DM reply...</span>
+            <span data-hf-id="hf-ydcs" class="hook-bubble-meta">1:18 PM</span>
           </div>
-          <div id="hook-msg-3" class="hook-bubble hook-bubble-left">
-            <span class="hook-bubble-text">App wants a login first</span>
-            <span class="hook-bubble-meta">1:24 PM</span>
+          <div data-hf-id="hf-m49l" id="hook-msg-3" class="hook-bubble hook-bubble-left">
+            <span data-hf-id="hf-lq23" class="hook-bubble-text">App wants a login first</span>
+            <span data-hf-id="hf-bu5t" class="hook-bubble-meta">1:24 PM</span>
           </div>
         </div>
 
-        <div id="hook-cta-wrap" data-layout-allow-overflow>
-          <div id="hook-cta-pill">
-            <span data-var-text="ctaText">Book a Court</span>
-            <span aria-hidden="true">&rarr;</span>
+        <div data-hf-id="hf-uul9" id="hook-cta-wrap" data-layout-allow-overflow="">
+          <div data-hf-id="hf-hfov" id="hook-cta-pill">
+            <span data-hf-id="hf-ruql" data-var-text="ctaText">Book a Court</span>
+            <span data-hf-id="hf-0krp" aria-hidden="true">→</span>
           </div>
         </div>
       </div>
 
-      <div id="hook-flood" data-layout-allow-overflow data-layout-ignore></div>
+      <div data-hf-id="hf-1b97" id="hook-flood" data-layout-allow-overflow="" data-layout-ignore=""></div>
 
-      <svg
-        id="hook-cursor"
-        viewBox="0 0 48 48"
-        fill="none"
-        data-layout-ignore
-      >
-        <path
-          d="M8 5L38 22L24 26L18 40L8 5Z"
-          fill="#1C1917"
-          stroke="#FFFFFF"
-          stroke-width="3.2"
-          stroke-linejoin="round"
-        />
+      <svg data-hf-id="hf-7ge4" id="hook-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore="">
+        <path data-hf-id="hf-vsdv" d="M8 5L38 22L24 26L18 40L8 5Z" fill="#1C1917" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
       </svg>
     </div>
   </div>

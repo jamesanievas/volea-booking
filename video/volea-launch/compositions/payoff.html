@@ -29,6 +29,7 @@
       position: absolute;
       inset: 0;
       background: var(--darkGroundColor, #1c1917);
+      z-index: 0;
     }
     #payoff-part-a {
       position: absolute;
@@ -83,8 +84,8 @@
     #payoff-header-b {
       position: absolute;
       top: 56px;
-      left: 192px;
-      right: 192px;
+      left: 120px;
+      right: 120px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -97,89 +98,102 @@
       color: var(--inkColor, #1c1917);
     }
     #payoff-sub-b {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--accentColor, #c2410c);
     }
-    #payoff-dual {
+    #payoff-card-ai {
       position: absolute;
       top: 152px;
-      left: 120px;
-      right: 120px;
-      bottom: 72px;
-      display: flex;
-      gap: 36px;
-    }
-    .payoff-card {
-      flex: 1;
+      left: 980px;
+      width: 820px;
+      height: 856px;
       border-radius: 24px;
       overflow: hidden;
       background: #ffffff;
       border: 1px solid rgba(28, 25, 23, 0.08);
       box-shadow: 0 24px 64px rgba(28, 25, 23, 0.14);
-      position: relative;
     }
-    .payoff-card img {
+    #payoff-ai-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: right top;
       display: block;
     }
-    #payoff-wellness-img {
-      object-position: left top;
+    .payoff-live-vid {
+      position: absolute;
+      left: 120px;
+      width: 824px;
+      height: 412px;
+      border-radius: 24px;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      box-shadow: 0 24px 64px rgba(28, 25, 23, 0.14);
     }
-    #payoff-ai-img {
-      object-position: right top;
+    #payoff-wellness-vid {
+      top: 152px;
+      z-index: 8;
+    }
+    #payoff-cafe-vid {
+      top: 596px;
+      z-index: 8;
+    }
+    .payoff-vid-pill {
+      position: absolute;
+      left: 144px;
+      padding: 10px 24px;
+      border-radius: 9999px;
+      background: rgba(247, 245, 240, 0.94);
+      color: #1c1917;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      box-shadow: 0 6px 20px rgba(28, 25, 23, 0.16);
+      z-index: 12;
+      pointer-events: none;
+    }
+    #payoff-pill-wellness {
+      top: 492px;
+    }
+    #payoff-pill-cafe {
+      top: 936px;
     }
   </style>
 
-  <div id="root" data-composition-id="payoff" data-width="1920" data-height="1080">
-    <div id="payoff-bg"></div>
+  <div data-hf-id="hf-s4vk" id="root" data-composition-id="payoff" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-8fz0" id="payoff-bg"></div>
 
-    <div
-      id="payoff-clip"
-      class="clip"
-      data-start="0"
-      data-duration="5"
-      data-beat="payoff"
-      style="position: absolute; inset: 0"
-    >
-      <div id="payoff-part-a">
-        <div id="payoff-badge">
-          <div id="payoff-title-a">Guest receipt ready at check-in</div>
-          <div id="payoff-code">VL-8492 &middot; 40% Paid</div>
+    <div data-hf-id="hf-ap1i" id="payoff-clip" class="clip" data-start="0" data-duration="5" data-track-index="0" data-beat="payoff" style="position: absolute; inset: 0; z-index: 2">
+      <div data-hf-id="hf-57wg" id="payoff-part-a">
+        <div data-hf-id="hf-d4oe" id="payoff-badge">
+          <div data-hf-id="hf-l3id" id="payoff-title-a">Guest receipt ready at check-in</div>
+          <div data-hf-id="hf-ha24" id="payoff-code">VL-8492 · 40% Paid</div>
         </div>
-        <div id="payoff-receipt-shell" data-layout-allow-overflow>
-          <img
-            id="payoff-receipt-img"
-            src="assets/screens/receipt.png"
-            alt="Volea Guest Receipt VL-8492"
-          />
+        <div data-hf-id="hf-6dp7" id="payoff-receipt-shell" data-layout-allow-overflow="">
+          <img data-hf-id="hf-wf9g" id="payoff-receipt-img" src="assets/screens/receipt.png" alt="Volea Guest Receipt VL-8492">
         </div>
       </div>
 
-      <div id="payoff-part-b" data-layout-allow-overflow>
-        <div id="payoff-header-b">
-          <div id="payoff-title-b">Plus Wellness, Cafe &amp; Ask Volea AI</div>
-          <div id="payoff-sub-b">Powered by Gemini</div>
+      <div data-hf-id="hf-57zk" id="payoff-part-b" data-layout-allow-overflow="">
+        <div data-hf-id="hf-nezr" id="payoff-header-b">
+          <div data-hf-id="hf-ogw0" id="payoff-title-b">Plus Wellness, Cafe &amp; Ask Volea AI</div>
+          <div data-hf-id="hf-39gh" id="payoff-sub-b">All Under One Roof</div>
         </div>
-        <div id="payoff-dual">
-          <div id="payoff-card-wellness" class="payoff-card" data-layout-allow-overflow>
-            <img
-              id="payoff-wellness-img"
-              src="assets/screens/wellness-coaches.png"
-              alt="Volea Wellness Studio and 1-on-1 Coaches"
-            />
-          </div>
-          <div id="payoff-card-ai" class="payoff-card" data-layout-allow-overflow>
-            <img
-              id="payoff-ai-img"
-              src="assets/screens/ai-assistant.png"
-              alt="Ask Volea AI Concierge Drawer"
-            />
-          </div>
+        <div data-hf-id="hf-9tij" id="payoff-card-ai" data-layout-allow-overflow="">
+          <img data-hf-id="hf-wwfc" id="payoff-ai-img" src="assets/screens/ai-assistant.png" alt="Ask Volea AI Concierge Drawer">
         </div>
       </div>
+    </div>
+
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-1v8y" id="payoff-wellness-vid" class="clip payoff-live-vid" src="assets/video/wellness-wide.mp4" data-start="2.18" data-hf-media-start-basis="local" data-duration="2.82" data-media-start="0.6" data-track-index="1" muted playsinline></video>
+
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-zng8" id="payoff-cafe-vid" class="clip payoff-live-vid" src="assets/video/cafe-espresso.mp4" data-start="2.18" data-hf-media-start-basis="local" data-duration="2.82" data-media-start="0.6" data-track-index="2" muted playsinline></video>
+
+    <div data-hf-id="hf-uv0x" id="payoff-pills-layer" class="clip" data-start="2.18" data-duration="2.82" data-track-index="3" data-layout-allow-overlap="" style="position: absolute; inset: 0; z-index: 12; pointer-events: none">
+      <div data-hf-id="hf-0wvg" id="payoff-pill-wellness" class="payoff-vid-pill">Reformer Pilates Studio</div>
+      <div data-hf-id="hf-fr71" id="payoff-pill-cafe" class="payoff-vid-pill">Courtside Specialty Cafe</div>
     </div>
   </div>
 
@@ -203,12 +217,12 @@
     // Beat B starts hidden via autoAlpha on nested wrapper (never .clip)
     tl.fromTo(
       "#payoff-part-b",
-      { autoAlpha: 0, x: 160 },
-      { autoAlpha: 0, x: 160, duration: 0.01 },
+      { autoAlpha: 0, x: 140 },
+      { autoAlpha: 0, x: 140, duration: 0.01 },
       0,
     );
 
-    // Fluid whip transition into Wellness + Ask Volea AI showcase
+    // Fluid whip transition into Live Wellness + Cafe + Ask Volea AI showcase
     tl.fromTo(
       "#payoff-part-a",
       { x: 0, autoAlpha: 1 },
@@ -218,19 +232,37 @@
     tl.fromTo(
       "#payoff-part-b",
       { autoAlpha: 0, x: 140 },
-      { autoAlpha: 1, x: 0, duration: 0.48, ease: "expo.out", immediateRender: false },
+      { autoAlpha: 1, x: 0, duration: 0.44, ease: "expo.out", immediateRender: false },
       2.18,
     );
     tl.fromTo(
-      "#payoff-card-ai",
-      { y: 24, opacity: 0.7 },
-      { y: 0, opacity: 1, duration: 0.42, ease: "expo.out" },
-      2.3,
+      "#payoff-wellness-vid",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.34, ease: "power2.out" },
+      2.18,
+    );
+    tl.fromTo(
+      "#payoff-cafe-vid",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.34, ease: "power2.out" },
+      2.26,
+    );
+    tl.fromTo(
+      "#payoff-pills-layer",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.28, ease: "power2.out" },
+      2.4,
     );
 
     // Gentle dissolve out into warm-stone Endcard at 5.0s
     tl.fromTo(
       "#payoff-part-b",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false },
+      4.68,
+    );
+    tl.fromTo(
+      "#payoff-wellness-vid, #payoff-cafe-vid, #payoff-pills-layer",
       { opacity: 1 },
       { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false },
       4.68,

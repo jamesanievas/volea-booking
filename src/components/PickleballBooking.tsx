@@ -84,6 +84,7 @@ export function PickleballBooking() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerLoaded, setDrawerLoaded] = useState(false);
   const gridRef = useRef<HTMLDivElement | null>(null);
+  const autoFocusedDateRef = useRef<string | null>(null);
 
   const loadAvailability = useCallback(async (dateId: string) => {
     setLoading(true);
@@ -143,22 +144,50 @@ export function PickleballBooking() {
     });
   }, [availability, selectedDateId, storageVersion]);
 
-  // If the current period has zero open slots today (e.g. afternoon/evening), auto-focus the first open period
-  useEffect(() => {
-    if (loading) return;
-    const periodOpen = (hours: number[]) =>
-      courtRows.some((r) =>
-        hours.some((h) => !r.reservedSet.has(h) && !r.pastSet.has(h)),
-      );
-    const activePeriod = TIME_PERIODS.find((p) => p.id === selectedPeriod);
-    if (activePeriod && !periodOpen(activePeriod.hours)) {
-      const firstWithOpen = TIME_PERIODS.find((p) => periodOpen(p.hours));
-      if (firstWithOpen) setSelectedPeriod(firstWithOpen.id);
+  const periodStatus = useMemo(() => {
+    const map = {} as Record<
+      TimePeriodId,
+      { openCount: number; allPast: boolean }
+    >;
+    for (const p of TIME_PERIODS) {
+      let openCount = 0;
+      let allPast = true;
+      for (const row of courtRows) {
+        for (const h of p.hours) {
+          if (!row.pastSet.has(h)) allPast = false;
+          if (!row.reservedSet.has(h) && !row.pastSet.has(h)) openCount++;
+        }
+      }
+      map[p.id] = { openCount, allPast };
     }
-  }, [loading, courtRows, selectedPeriod]);
+    return map;
+  }, [courtRows]);
+
+  // Auto-focus the first open period once per date load; never override manual tab clicks
+  useEffect(() => {
+    if (
+      loading ||
+      availability?.dateId !== selectedDateId ||
+      autoFocusedDateRef.current === selectedDateId
+    ) {
+      return;
+    }
+    autoFocusedDateRef.current = selectedDateId;
+    setSelectedPeriod((prev) => {
+      if (periodStatus[prev].openCount > 0) return prev;
+      const firstWithOpen = TIME_PERIODS.find(
+        (p) => periodStatus[p.id].openCount > 0,
+      );
+      return firstWithOpen ? firstWithOpen.id : prev;
+    });
+  }, [loading, availability?.dateId, selectedDateId, periodStatus]);
 
   const activePeriod =
     TIME_PERIODS.find((p) => p.id === selectedPeriod) ?? TIME_PERIODS[0];
+  const activePeriodStatus = periodStatus[activePeriod.id];
+  const nextOpenPeriod = TIME_PERIODS.find(
+    (p) => p.id !== activePeriod.id && periodStatus[p.id].openCount > 0,
+  );
 
   const activeRow = selectedCourtId
     ? courtRows.find((r) => r.court.id === selectedCourtId) ?? null
@@ -462,17 +491,30 @@ export function PickleballBooking() {
                 >
                   {TIME_PERIODS.map((period) => {
                     const isActive = period.id === activePeriod.id;
+                    const status = periodStatus[period.id];
+                    const isPeriodEmpty =
+                      !loading &&
+                      !fetchError &&
+                      availability?.dateId === selectedDateId &&
+                      status.openCount === 0;
                     return (
                       <button
                         key={period.id}
                         type="button"
                         role="tab"
                         aria-selected={isActive}
+                        aria-label={
+                          isPeriodEmpty
+                            ? `${period.label} (${status.allPast ? "closed" : "fully booked"})`
+                            : period.label
+                        }
                         onClick={() => setSelectedPeriod(period.id)}
                         className={
                           isActive
                             ? "min-h-[38px] px-3.5 rounded-full bg-brand-navy text-light-inverse-on-surface shadow-selected-charcoal font-label font-semibold text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-                            : "min-h-[38px] px-3.5 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                            : isPeriodEmpty
+                              ? "min-h-[38px] px-3.5 rounded-full text-light-outline hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                              : "min-h-[38px] px-3.5 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                         }
                       >
                         {period.label}
@@ -529,12 +571,45 @@ export function PickleballBooking() {
                   )}
                 </div>
               ) : (
-                <div
-                  ref={gridRef}
-                  className="overflow-x-auto -mx-1 px-1"
-                  role="grid"
-                  aria-label={`${activePeriod.label} court availability for ${selectedDate.label}`}
-                >
+                <div className="flex flex-col gap-3">
+                  {activePeriodStatus.openCount === 0 && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      data-testid="period-unavailable-notice"
+                      className="rounded-md bg-court-tint border border-court-border px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <div className="flex flex-col gap-0.5">
+                        <span className="font-label font-semibold text-[13px] text-brand-navy">
+                          {activePeriodStatus.allPast
+                            ? `${activePeriod.label} slots have passed for ${selectedDate.label}`
+                            : `All ${activePeriod.label.toLowerCase()} courts are booked for ${selectedDate.label}`}
+                        </span>
+                        <span className="font-body text-[12px] text-light-on-surface-variant tabular-nums">
+                          {activePeriodStatus.allPast
+                            ? `${activePeriod.rangeLabel} is closed based on current Asia/Manila time.`
+                            : `Every court in ${activePeriod.rangeLabel} is already reserved.`}
+                        </span>
+                      </div>
+                      {nextOpenPeriod && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedPeriod(nextOpenPeriod.id)}
+                          className="min-h-[36px] px-3.5 rounded-full bg-light-surface border border-court-border text-light-primary hover:bg-court-tint-hover font-label font-semibold text-[12px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0"
+                        >
+                          View {nextOpenPeriod.label} (
+                          {periodStatus[nextOpenPeriod.id].openCount} open) →
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  <div
+                    ref={gridRef}
+                    className="overflow-x-auto -mx-1 px-1"
+                    role="grid"
+                    aria-label={`${activePeriod.label} court availability for ${selectedDate.label}`}
+                  >
                   <div className="min-w-[540px] flex flex-col gap-2.5">
                     {/* Column Header Bar */}
                     <div
@@ -602,7 +677,9 @@ export function PickleballBooking() {
                             <span className="font-body text-[11px] text-light-outline tabular-nums">
                               {periodOpenCount > 0
                                 ? `${periodOpenCount} open`
-                                : "Full"}
+                                : activePeriodStatus.allPast
+                                  ? "Closed"
+                                  : "Full"}
                             </span>
                           </div>
 
@@ -668,6 +745,7 @@ export function PickleballBooking() {
                       );
                     })}
                   </div>
+                </div>
                 </div>
               )}
 

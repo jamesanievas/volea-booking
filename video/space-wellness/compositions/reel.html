@@ -1,24 +1,5 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Bricolage Grotesque";
-      src: url("assets/fonts/bricolage-700.woff2") format("woff2");
-      font-weight: 700;
-      font-style: normal;
-    }
-    @font-face {
-      font-family: "DM Sans";
-      src: url("assets/fonts/dm-sans-500.woff2") format("woff2");
-      font-weight: 500;
-      font-style: normal;
-    }
-    @font-face {
-      font-family: "DM Sans";
-      src: url("assets/fonts/dm-sans-700.woff2") format("woff2");
-      font-weight: 700;
-      font-style: normal;
-    }
-
     #root {
       position: absolute;
       inset: 0;
@@ -26,199 +7,41 @@
       height: 1000px;
       overflow: hidden;
       background: #1c1917;
-      font-family: "DM Sans", sans-serif;
     }
-    .stage {
+    .footage {
       position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-    .beat {
-      position: absolute;
-      inset: 0;
+      left: 0;
+      top: 0;
       width: 1600px;
       height: 1000px;
-      overflow: hidden;
-    }
-    .title-card {
-      background: var(--darkGroundColor, #1c1917);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 120px 180px;
-    }
-    .eyebrow {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #fdba74;
-    }
-    .accent-rule {
-      width: 96px;
-      height: 3px;
-      border-radius: 9999px;
-      background: var(--accentColor, #c2410c);
-      transform-origin: center center;
-    }
-    .word-mask {
-      overflow: hidden;
-      display: inline-flex;
-      align-items: baseline;
-      padding: 6px 12px;
-    }
-    .hero-word {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 184px;
-      font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-      color: #f7f5f0;
-      display: inline-block;
-    }
-    .accent-dot {
-      color: var(--accentColor, #c2410c);
-      display: inline-block;
-      transform-origin: bottom center;
-    }
-    .photo-cam {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform-origin: center center;
-    }
-    .photo-img {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
+      object-position: center center;
       display: block;
-    }
-    .dip-veil {
-      position: absolute;
-      inset: 0;
-      background: #1c1917;
-      pointer-events: none;
-    }
-    .end-card {
-      background: var(--groundColor, #f7f5f0);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      padding: 120px 180px;
-    }
-    .brand-mask {
-      overflow: hidden;
-      padding: 4px 8px;
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .brand-logo {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-    .brand-name {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 88px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: #1c1917;
-    }
-    .brand-sub {
-      font-size: 28px;
-      font-weight: 500;
-      color: #57534e;
-      letter-spacing: -0.01em;
     }
   </style>
 
-  <div id="root" data-composition-id="reel" data-width="1600" data-height="1000">
-    <div id="wellness-clip" class="clip stage" data-start="0" data-duration="9" data-layout-allow-overlap>
-      <div id="beat-title" class="beat title-card" style="z-index: 1">
-        <span id="title-eyebrow" class="eyebrow">02 · WELLNESS STUDIO</span>
-        <div id="title-rule" class="accent-rule"></div>
-        <div class="word-mask">
-          <span id="title-word" class="hero-word">RECOVER</span><span id="title-dot" class="hero-word accent-dot">.</span>
-        </div>
-      </div>
+  <div data-hf-id="hf-fvra" id="root" data-composition-id="reel" data-width="1600" data-height="1000">
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-f4rx" id="wellness-wide" class="clip footage" src="assets/video/wellness-wide.mp4" data-start="0" data-duration="5.5" data-media-start="0.6" data-track-index="0" muted playsinline style="z-index: 1"></video>
 
-      <div id="beat-wide" class="beat" style="z-index: 2" data-layout-allow-overflow>
-        <div id="wide-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/wellness-wide.webp" alt="Volea sunlit wellness studio" />
-        </div>
-      </div>
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-xiss" id="wellness-detail" class="clip footage" src="assets/video/wellness-detail.mp4" data-start="4.7" data-hf-media-start-basis="local" data-duration="5.3" data-media-start="0.4" data-track-index="1" muted playsinline style="z-index: 2"></video>
 
-      <div id="beat-detail" class="beat" style="z-index: 3" data-layout-allow-overflow>
-        <div id="detail-cam" class="photo-cam">
-          <img class="photo-img" src="assets/images/wellness-detail.jpg" alt="Oak reformer and linen curtains" />
-        </div>
-      </div>
-
-      <div id="dip-veil" class="dip-veil" style="z-index: 4"></div>
-
-      <div id="beat-end" class="beat end-card" style="z-index: 5">
-        <div class="brand-mask">
-          <div id="end-row" class="brand-row">
-            <img class="brand-logo" src="assets/images/volea-logo.png" alt="Volea logo" />
-            <span class="brand-name">Volea</span>
-          </div>
-        </div>
-        <div id="end-rule" class="accent-rule"></div>
-        <span id="end-sub" class="brand-sub">Wellness Studio · Tanay, Rizal</span>
-      </div>
-    </div>
+    <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-i0ed" id="wellness-loop-bridge" class="clip footage" src="assets/video/wellness-wide.mp4" data-start="9.4" data-hf-media-start-basis="local" data-duration="0.6" data-media-start="0" data-track-index="0" muted playsinline style="z-index: 3"></video>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
-
-    gsap.set("#title-eyebrow", { autoAlpha: 0, y: 12 });
-    gsap.set("#title-rule", { scaleX: 0 });
-    gsap.set("#title-word", { yPercent: 105 });
-    gsap.set("#title-dot", { scale: 0, autoAlpha: 0 });
-
-    gsap.set("#beat-wide", { clipPath: "inset(100% 0% 0% 0%)" });
-    gsap.set("#wide-cam", { scale: 1.03 });
-
-    gsap.set("#beat-detail", { autoAlpha: 0 });
-    gsap.set("#detail-cam", { scale: 1.025 });
-    gsap.set("#dip-veil", { autoAlpha: 0 });
-
-    gsap.set("#beat-end", { clipPath: "inset(0% 0% 100% 0%)" });
-    gsap.set("#end-row", { yPercent: 100 });
-    gsap.set("#end-rule", { scaleX: 0 });
-    gsap.set("#end-sub", { autoAlpha: 0, y: 10 });
-
-    tl.to("#title-eyebrow", { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.08);
-    tl.to("#title-rule", { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.14);
-    tl.to("#title-word", { yPercent: 0, duration: 0.48, ease: "expo.out" }, 0.16);
-    tl.to("#title-dot", { scale: 1, autoAlpha: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.42);
-
-    tl.to("#beat-wide", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.58, ease: "expo.out" }, 1.65);
-    tl.to("#wide-cam", { scale: 1.0, duration: 0.65, ease: "expo.out" }, 1.65);
-
-    tl.to("#dip-veil", { autoAlpha: 0.42, duration: 0.12, ease: "power2.in" }, 4.78);
-    tl.set("#beat-detail", { autoAlpha: 1 }, 4.9);
-    tl.to("#dip-veil", { autoAlpha: 0, duration: 0.18, ease: "power2.out" }, 4.9);
-    tl.to("#detail-cam", { scale: 1.0, duration: 0.55, ease: "expo.out" }, 4.9);
-
-    tl.to("#beat-end", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.out" }, 7.3);
-    tl.to("#end-row", { yPercent: 0, duration: 0.42, ease: "expo.out" }, 7.48);
-    tl.to("#end-rule", { scaleX: 1, duration: 0.35, ease: "expo.out" }, 7.62);
-    tl.to("#end-sub", { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.72);
-
+    tl.fromTo(
+      "#wellness-detail",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.8, ease: "power2.inOut" },
+      4.7,
+    );
+    tl.fromTo(
+      "#wellness-loop-bridge",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.56, ease: "power2.inOut" },
+      9.4,
+    );
     window.__timelines["reel"] = tl;
-    tl.seek(0);
   </script>
 </template>
