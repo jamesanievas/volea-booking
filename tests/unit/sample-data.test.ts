@@ -8,6 +8,7 @@ import {
   COACHES,
   createBooking,
   formatHourRange,
+  formatPhMobileLocal,
   formatPhp,
   getBookingByCode,
   getBookingDates,
@@ -22,6 +23,7 @@ import {
   toggleCourtSlot,
   validateCheckoutForm,
   validateCourtSelection,
+  validatePhMobile,
   validateWellnessSpots,
 } from "@/data/sample-data";
 
@@ -215,6 +217,22 @@ describe("Checkout form validation (zero screenshot upload required)", () => {
     });
     expect(valid.valid).toBe(true);
     expect(valid.errors).toEqual({});
+  });
+
+  it("normalizes PH mobile local input whether starting with 9, 09, or +63", () => {
+    expect(formatPhMobileLocal("9171234567")).toBe("917 123 4567");
+    expect(formatPhMobileLocal("09171234567")).toBe("917 123 4567");
+    expect(formatPhMobileLocal("0")).toBe("");
+    expect(formatPhMobileLocal("+63 900 123 4567")).toBe("900 123 4567");
+    expect(formatPhMobileLocal("639001234567")).toBe("900 123 4567");
+    expect(formatPhMobileLocal("+63 0900 123 4567")).toBe("900 123 4567");
+    expect(formatPhMobileLocal("9171234567999")).toBe("917 123 4567");
+
+    expect(validatePhMobile("917 123 4567")).toBe(true);
+    expect(validatePhMobile("0917 123 4567")).toBe(true);
+    expect(validatePhMobile("+63 917 123 4567")).toBe(true);
+    expect(validatePhMobile("817 123 4567")).toBe(false);
+    expect(validatePhMobile("+63 123 45")).toBe(false);
   });
 });
 

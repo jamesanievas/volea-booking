@@ -5,6 +5,7 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { CloseIcon, LockIcon } from "@/components/Icons";
 import {
   createBooking,
+  formatPhMobileLocal,
   formatPhp,
   HOLD_DURATION_SECONDS,
   type PaymentMethod,
@@ -138,10 +139,11 @@ export function CheckoutDrawer({
     e.preventDefault();
     if (!selection || submitting || holdSeconds === 0) return;
 
+    const fullMobile = mobile ? `+63 ${mobile}` : "";
     const result = validateCheckoutForm({
       fullName,
       email,
-      mobile,
+      mobile: fullMobile,
     });
 
     if (!result.valid) {
@@ -157,6 +159,7 @@ export function CheckoutDrawer({
     if (!selection || submitting || holdSeconds === 0) return;
 
     setSubmitting(true);
+    const fullMobile = mobile ? `+63 ${mobile}` : "";
     let apiCode: string | undefined;
     let apiPaymentRef: string | undefined;
     try {
@@ -167,7 +170,7 @@ export function CheckoutDrawer({
           kind: selection.kind,
           guestName: fullName.trim(),
           guestEmail: email.trim(),
-          guestMobile: mobile.trim(),
+          guestMobile: fullMobile,
           paymentMethod,
           dateId: selection.dateId,
           courtId: selection.courtId,
@@ -197,7 +200,7 @@ export function CheckoutDrawer({
         kind: selection.kind,
         guestName: fullName.trim(),
         guestEmail: email.trim(),
-        guestMobile: mobile.trim(),
+        guestMobile: fullMobile,
         paymentMethod,
         paymentRef: apiPaymentRef,
         reservationTitle: selection.reservationTitle,
@@ -550,29 +553,53 @@ export function CheckoutDrawer({
                   htmlFor="guest-mobile"
                   className="font-label text-label-md text-brand-navy"
                 >
-                  Mobile (+63)
+                  Mobile
                 </label>
-                <input
-                  id="guest-mobile"
-                  name="mobile"
-                  type="tel"
-                  placeholder="+63 900 000 0000"
-                  value={mobile}
-                  onChange={(e) => {
-                    setMobile(e.target.value);
-                    if (errors.mobile) {
-                      setErrors((prev) => {
-                        const next = { ...prev };
-                        delete next.mobile;
-                        return next;
-                      });
+                <div
+                  className={`flex items-center min-h-[44px] rounded-btn border bg-light-surface focus-within:border-light-primary ${
+                    errors.mobile
+                      ? "border-light-error"
+                      : "border-light-outline-variant"
+                  }`}
+                >
+                  <span
+                    id="guest-mobile-prefix"
+                    className="px-2.5 self-stretch flex items-center border-r border-light-outline-variant text-light-on-surface-variant font-body text-body-sm tabular-nums select-none shrink-0"
+                  >
+                    +63
+                  </span>
+                  <input
+                    id="guest-mobile"
+                    name="mobile"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel-national"
+                    placeholder="900 000 0000"
+                    value={mobile}
+                    onChange={(e) => {
+                      setMobile(formatPhMobileLocal(e.target.value));
+                      if (errors.mobile) {
+                        setErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.mobile;
+                          return next;
+                        });
+                      }
+                    }}
+                    aria-invalid={Boolean(errors.mobile)}
+                    aria-describedby={
+                      errors.mobile
+                        ? "guest-mobile-prefix guest-mobile-error"
+                        : "guest-mobile-prefix"
                     }
-                  }}
-                  aria-invalid={Boolean(errors.mobile)}
-                  className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm tabular-nums focus:outline-none focus:border-light-primary focus:ring-0"
-                />
+                    className="w-full min-w-0 min-h-[42px] px-2.5 bg-transparent text-brand-navy font-body text-body-sm tabular-nums focus:outline-none"
+                  />
+                </div>
                 {errors.mobile && (
-                  <span className="font-body text-[12px] text-light-error">
+                  <span
+                    id="guest-mobile-error"
+                    className="font-body text-[12px] text-light-error"
+                  >
                     {errors.mobile}
                   </span>
                 )}

@@ -805,9 +805,23 @@ export function validateWellnessSpots(
   return { valid: true };
 }
 
+export function formatPhMobileLocal(raw: string): string {
+  let digits = raw.replace(/\D/g, "");
+  if (
+    digits.startsWith("63") &&
+    (raw.trim().startsWith("+63") || digits.length > 10)
+  ) {
+    digits = digits.slice(2);
+  }
+  digits = digits.replace(/^0+/, "").slice(0, 10);
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return `${digits.slice(0, 3)} ${digits.slice(3)}`;
+  return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+}
+
 export function validatePhMobile(raw: string): boolean {
   const cleaned = raw.replace(/[\s()-]/g, "");
-  return /^(\+?63|0)9\d{9}$/.test(cleaned);
+  return /^(\+?63|0)?9\d{9}$/.test(cleaned);
 }
 
 export function validateCheckoutForm(input: {
@@ -827,7 +841,7 @@ export function validateCheckoutForm(input: {
   }
 
   if (!validatePhMobile(input.mobile)) {
-    errors.mobile = "Enter a valid PH mobile number (+63 9XX or 09XX).";
+    errors.mobile = "Enter a valid 10-digit PH mobile number (9XX XXX XXXX).";
   }
 
   return { valid: Object.keys(errors).length === 0, errors };

@@ -105,7 +105,7 @@
       style="position: absolute; inset: 0"
     >
       <div id="courts-header">
-        <div id="courts-title">Pick your court &amp; consecutive slots</div>
+        <div id="courts-title">Pick your court &amp; time slots</div>
         <div id="courts-rate">&#8369;650&ndash;&#8369;850 / hr &middot; 40% QR</div>
       </div>
 
@@ -163,11 +163,11 @@
     // Keep court 2 hidden until real cursor click
     tl.fromTo("#courts-img-2", { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0);
 
-    // Cursor glides dead-center onto Court 2 and clicks immediately on arrival
+    // Cursor glides dead-center onto Court 2 (4:00 PM) and clicks immediately on arrival
     tl.fromTo(
       "#courts-cursor",
-      { opacity: 0, x: 340, y: 840, scale: 1 },
-      { opacity: 1, x: 625, y: 642, duration: 0.64, ease: "power3.out" },
+      { opacity: 0, x: 520, y: 860, scale: 1 },
+      { opacity: 1, x: 956, y: 671, duration: 0.64, ease: "power3.out" },
       0.66,
     );
     tl.fromTo(
@@ -199,11 +199,11 @@
       2.35,
     );
 
-    // Cursor glides to Continue to Deposit, presses immediately, and whips on rebound at 5.5s
+    // Cursor glides to Reserve Court (₱680 deposit), presses immediately, and whips on rebound at 5.5s
     tl.fromTo(
       "#courts-cursor",
-      { x: 625, y: 642 },
-      { x: 1385, y: 878, duration: 0.66, ease: "power3.out", immediateRender: false },
+      { x: 956, y: 671 },
+      { x: 1322, y: 792, duration: 0.66, ease: "power3.out", immediateRender: false },
       4.18,
     );
     tl.fromTo(
