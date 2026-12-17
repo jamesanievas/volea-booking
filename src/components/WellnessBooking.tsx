@@ -286,7 +286,7 @@ export function WellnessBooking() {
         </div>
 
         {/* 7-Day Live Manila Date Strip */}
-        <div className="date-strip-scrollbar flex items-stretch gap-2.5 overflow-x-auto pb-1">
+        <div className="flex items-stretch gap-2.5 overflow-x-auto pb-1">
           {wellnessDates.map((date) => {
             const isSelected = selectedDateId === date.id;
             const availabilityCount =

@@ -406,7 +406,7 @@ export function PickleballBooking() {
               </div>
 
               <div
-                className="date-strip-scrollbar flex gap-2.5 overflow-x-auto pb-3 -mx-1 px-1"
+                className="flex gap-2.5 overflow-x-auto pb-3 -mx-1 px-1"
                 role="group"
                 aria-label="Available booking dates"
               >
