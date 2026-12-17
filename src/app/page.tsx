@@ -172,7 +172,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
                   <span>Reserve a Court</span>
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true" className="link-arrow">→</span>
                 </Link>
               </div>
             </article>
@@ -202,7 +202,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
                   <span>Explore the Studio</span>
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true" className="link-arrow">→</span>
                 </Link>
               </div>
             </article>
@@ -231,7 +231,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
                   <span>View Menu</span>
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true" className="link-arrow">→</span>
                 </Link>
               </div>
             </article>

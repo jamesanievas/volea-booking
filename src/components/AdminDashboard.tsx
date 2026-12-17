@@ -264,13 +264,13 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="min-h-[44px] px-4 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] hover:bg-light-surface-container-high"
+              className="min-h-[44px] px-4 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] hover:bg-light-surface-container-high cta-pill-motion"
             >
               Sign Out
             </button>
             <Link
               href="/pickleball"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion"
             >
               + New Booking
             </Link>

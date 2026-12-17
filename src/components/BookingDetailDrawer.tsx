@@ -166,9 +166,10 @@ export function BookingDetailDrawer({
               <span className="text-light-on-surface-variant">Guest Pass</span>
               <Link
                 href={`/receipt/${booking.code}`}
-                className="font-label font-semibold text-light-primary hover:underline"
+                className="inline-flex items-center gap-1 font-label font-semibold text-light-primary hover:underline"
               >
-                Open /receipt/{booking.code} →
+                <span>Open /receipt/{booking.code}</span>
+                <span aria-hidden="true" className="link-arrow">→</span>
               </Link>
             </div>
           </div>

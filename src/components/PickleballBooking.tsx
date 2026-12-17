@@ -768,9 +768,10 @@ export function PickleballBooking() {
                 </div>
                 <Link
                   href="/contact#faq"
-                  className="font-label font-medium text-brand-navy hover:text-light-primary transition-colors"
+                  className="inline-flex items-center gap-1 font-label font-medium text-brand-navy hover:text-light-primary transition-colors"
                 >
-                  Beginner clinics &amp; paddle rentals →
+                  <span>Beginner clinics &amp; paddle rentals</span>
+                  <span aria-hidden="true" className="link-arrow">→</span>
                 </Link>
               </div>
             </div>
