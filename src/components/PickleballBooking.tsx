@@ -90,25 +90,41 @@ export function PickleballBooking() {
   } | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const autoFocusedDateRef = useRef<string | null>(null);
+  const availabilityCacheRef = useRef<Map<string, DayAvailabilityResponse>>(
+    new Map(),
+  );
 
-  const loadAvailability = useCallback(async (dateId: string) => {
-    setLoading(true);
-    setFetchError(null);
-    try {
-      const res = await fetch(
-        `/api/availability?date=${encodeURIComponent(dateId)}`,
-      );
-      if (!res.ok) throw new Error(`Status ${res.status}`);
-      const data = (await res.json()) as DayAvailabilityResponse;
-      setAvailability(data);
-    } catch {
-      setFetchError(
-        "Could not load live court availability. Please try again.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const loadAvailability = useCallback(
+    async (dateId: string, options?: { force?: boolean }) => {
+      if (!options?.force) {
+        const cached = availabilityCacheRef.current.get(dateId);
+        if (cached) {
+          setAvailability(cached);
+          setFetchError(null);
+          setLoading(false);
+          return;
+        }
+      }
+      setLoading(true);
+      setFetchError(null);
+      try {
+        const res = await fetch(
+          `/api/availability?date=${encodeURIComponent(dateId)}`,
+        );
+        if (!res.ok) throw new Error(`Status ${res.status}`);
+        const data = (await res.json()) as DayAvailabilityResponse;
+        availabilityCacheRef.current.set(dateId, data);
+        setAvailability(data);
+      } catch {
+        setFetchError(
+          "Could not load live court availability. Please try again.",
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     setStorageVersion((v) => v + 1);
@@ -410,7 +426,7 @@ export function PickleballBooking() {
       : "grid-cols-[96px_repeat(6,minmax(0,1fr))]";
 
   return (
-    <div className="bg-light-background relative pb-24 lg:pb-0">
+    <div className="bg-light-background relative">
       {/* Compact Editorial Court-Hall Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         <div className="lg:col-span-7 flex flex-col gap-4 hero-enter">
@@ -627,7 +643,7 @@ export function PickleballBooking() {
                   <span className="font-body text-[14px]">{fetchError}</span>
                   <button
                     type="button"
-                    onClick={() => void loadAvailability(selectedDateId)}
+                    onClick={() => void loadAvailability(selectedDateId, { force: true })}
                     className="min-h-[44px] px-4 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[13px] border border-light-outline-variant"
                   >
                     Retry
@@ -871,7 +887,7 @@ export function PickleballBooking() {
                                 type="button"
                                 role="gridcell"
                                 disabled={isUnavailable}
-                                aria-pressed={isSelected}
+                                aria-selected={isSelected}
                                 aria-label={`${row.court.name}, ${formatHour12(hour)} to ${formatHour12(hour + 1)}, ${isPast ? "closed" : isReserved ? "booked" : `${formatPhp(rate)} open`}`}
                                 data-grid-row={rowIdx}
                                 data-grid-col={colIdx}
@@ -1141,7 +1157,7 @@ export function PickleballBooking() {
       </section>
 
       {/* Sticky Mobile Bottom Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface/95 backdrop-blur-md border-t border-light-outline-variant px-4 py-3 shadow-elevated-card">
+      <div className="lg:hidden sticky bottom-0 z-30 bg-light-surface/95 backdrop-blur-md border-t border-light-outline-variant px-4 py-3 shadow-elevated-card">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex flex-col tabular-nums min-w-0">
             <span className="font-label text-[11px] text-light-on-surface-variant truncate">
@@ -1174,6 +1190,7 @@ export function PickleballBooking() {
           open={drawerOpen}
           onClose={() => {
             setDrawerOpen(false);
+            availabilityCacheRef.current.delete(selectedDateId);
             setStorageVersion((v) => v + 1);
           }}
           selection={checkoutSelection}

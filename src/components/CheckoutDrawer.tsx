@@ -508,7 +508,11 @@ export function CheckoutDrawer({
                   }
                 }}
                 aria-invalid={Boolean(errors.fullName)}
-                className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0"
+                className={`w-full min-h-[44px] px-3.5 rounded-btn border bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0 ${
+                  errors.fullName
+                    ? "border-light-error"
+                    : "border-light-outline-variant"
+                }`}
               />
               {errors.fullName && (
                 <span className="font-body text-[12px] text-light-error">
@@ -542,7 +546,11 @@ export function CheckoutDrawer({
                     }
                   }}
                   aria-invalid={Boolean(errors.email)}
-                  className="w-full min-h-[44px] px-3.5 rounded-btn border border-light-outline-variant bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0"
+                  className={`w-full min-h-[44px] px-3.5 rounded-btn border bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0 ${
+                    errors.email
+                      ? "border-light-error"
+                      : "border-light-outline-variant"
+                  }`}
                 />
                 {errors.email && (
                   <span className="font-body text-[12px] text-light-error">

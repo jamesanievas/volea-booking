@@ -483,7 +483,7 @@ export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
   {
     id: "espresso-matcha",
     title: "Espresso & Matcha",
-    image: "/images/volea_flat_white.jpg",
+    image: "/images/volea_flat_white.webp",
     alt: "Flat white with rosetta latte art in a speckled ceramic cup on pale travertine stone",
     items: [
       CAFE_SIGNATURES[0],
@@ -534,7 +534,7 @@ export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
   {
     id: "hydration-recovery",
     title: "Hydration & Recovery",
-    image: "/images/volea_coconut_sea_salt_cooler.jpg",
+    image: "/images/volea_coconut_sea_salt_cooler.webp",
     alt: "Coconut sea-salt cooler over ice with a lime wheel and mint on pale travertine stone",
     items: [
       CAFE_SIGNATURES[1],
@@ -585,7 +585,7 @@ export const CAFE_MENU_SECTIONS: CafeMenuSection[] = [
   {
     id: "meals-bowls",
     title: "Meals & Bowls",
-    image: "/images/volea_chicken_quinoa_bowl.jpg",
+    image: "/images/volea_chicken_quinoa_bowl.webp",
     alt: "Grilled chicken quinoa bowl with avocado and broccoli in a speckled ceramic bowl on pale travertine stone",
     items: [
       CAFE_SIGNATURES[2],

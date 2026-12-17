@@ -8,5 +8,17 @@ export default function nextConfig(phase: string): NextConfig {
     images: {
       unoptimized: true,
     },
+    async headers() {
+      const mediaCache = [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=604800, stale-while-revalidate=86400",
+        },
+      ];
+      return [
+        { source: "/images/:path*", headers: mediaCache },
+        { source: "/videos/:path*", headers: mediaCache },
+      ];
+    },
   };
 }

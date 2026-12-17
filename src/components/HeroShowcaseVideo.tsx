@@ -16,47 +16,49 @@ const DEFAULT_VOLUME = 0.35;
 export function HeroShowcaseVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const lastVolumeRef = useRef(DEFAULT_VOLUME);
+  const [activated, setActivated] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [volume, setVolume] = useState(DEFAULT_VOLUME);
+  const pendingPlayRef = useRef(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
     video.volume = DEFAULT_VOLUME;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    // Defer loading/playback until the below-the-fold video band nears the viewport.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        if (entry.isIntersecting) {
-          video
-            .play()
-            .then(() => setPlaying(true))
-            .catch(() => setPlaying(false));
-        } else if (!video.paused) {
-          video.pause();
-          setPlaying(false);
-        }
-      },
-      { rootMargin: "200px 0px", threshold: 0.1 },
-    );
-
-    observer.observe(video);
-    return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!activated || !pendingPlayRef.current) return;
+    pendingPlayRef.current = false;
+    const video = videoRef.current;
+    if (!video) return;
+    video.load();
+    video
+      .play()
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false));
+  }, [activated]);
+
+  function ensureActivatedAndPlay() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!activated) {
+      pendingPlayRef.current = true;
+      setActivated(true);
+      return;
+    }
+    video
+      .play()
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false));
+  }
 
   function togglePlayback() {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) {
-      video
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
+    if (!activated || video.paused) {
+      ensureActivatedAndPlay();
     } else {
       video.pause();
       setPlaying(false);
@@ -75,11 +77,8 @@ export function HeroShowcaseVideo() {
     }
     video.muted = nextMuted;
     setMuted(nextMuted);
-    if (video.paused && !nextMuted) {
-      video
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
+    if ((video.paused || !activated) && !nextMuted) {
+      ensureActivatedAndPlay();
     }
   }
 
@@ -114,10 +113,7 @@ export function HeroShowcaseVideo() {
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = 0;
-    video
-      .play()
-      .then(() => setPlaying(true))
-      .catch(() => setPlaying(false));
+    ensureActivatedAndPlay();
   }
 
   function handleFullscreen() {
@@ -142,7 +138,6 @@ export function HeroShowcaseVideo() {
     <div className="relative w-full aspect-video rounded-xl overflow-hidden shadow-hero-media bg-light-surface-container">
       <video
         ref={videoRef}
-        src="/videos/volea-launch.mp4"
         poster="/images/volea_indoor_pickleball_courts.webp"
         muted={muted}
         loop
@@ -155,6 +150,9 @@ export function HeroShowcaseVideo() {
         aria-label="Volea club showcase film featuring our indoor pickleball hall, wellness studio, courtside cafe, and guest reservation experience"
         className="w-full h-full object-cover cursor-pointer"
       >
+        {activated ? (
+          <source src="/videos/volea-launch.mp4" type="video/mp4" />
+        ) : null}
         <track
           kind="captions"
           src="/videos/volea-launch.vtt"

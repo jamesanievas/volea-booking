@@ -1,11 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// Minimal 1x1 transparent PNG bytes
-const TINY_PNG_BUFFER = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
-  "base64",
-);
-
 test.describe("Guest booking & receipt E2E", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");

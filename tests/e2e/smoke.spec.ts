@@ -94,17 +94,27 @@ test.describe("Phase 0+1 smoke navigation", () => {
     expect(errors).toEqual([]);
   });
 
-  test("adjusts home page launch film audio via volume slider and mute toggle", async ({
+  test("defers launch film download until interaction and adjusts audio via volume slider and mute toggle", async ({
     page,
   }) => {
+    const launchVideoRequests: string[] = [];
+    page.on("request", (req) => {
+      if (/\/videos\/volea-launch\.(mp4|webm)(\?|$)/.test(req.url())) {
+        launchVideoRequests.push(req.url());
+      }
+    });
+
     await page.goto("/");
 
-    const video = page.locator('video[src="/videos/volea-launch.mp4"]');
+    const video = page.locator(
+      'video[aria-label^="Volea club showcase film"]',
+    );
     const slider = page.getByRole("slider", { name: "Launch film volume" });
     await slider.scrollIntoViewIfNeeded();
 
     await expect(slider).toHaveValue("0");
     expect(await video.evaluate((el: HTMLVideoElement) => el.muted)).toBe(true);
+    expect(launchVideoRequests).toEqual([]);
 
     await page.getByRole("button", { name: "Unmute launch film" }).click();
     await expect(slider).toHaveValue("35");
@@ -184,5 +194,20 @@ test.describe("Phase 0+1 smoke navigation", () => {
     // Scroll back up — it should remain revealed without resetting
     await firstReveal.scrollIntoViewIfNeeded();
     await expect(firstReveal).toHaveAttribute("data-revealed", "true");
+  });
+
+  test("renders all 5 primary routes at 390px mobile width without horizontal overflow", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    for (const route of NAVBAR_ROUTES) {
+      await page.goto(route.path);
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow, `${route.path} overflowed horizontally`).toBeLessThanOrEqual(0);
+    }
   });
 });
