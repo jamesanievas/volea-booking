@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
-import { getStatusBadgeClass } from "@/components/BookingDetailDrawer";
 import { CalendarIcon, SearchIcon } from "@/components/Icons";
 import {
   type BookingRecord,
@@ -121,20 +120,37 @@ export function ReceiptView({ code }: { code: string }) {
     <div className="bg-light-background py-12 px-4 sm:px-8 flex items-center justify-center">
       <section className="w-full max-w-2xl bg-light-surface rounded-xl p-6 sm:p-8 shadow-elevated-card flex flex-col gap-6 hero-enter">
         {/* Demo Note */}
-        <div className="rounded-md bg-court-tint border border-court-border px-3.5 py-2 font-body text-[12px] text-brand-navy">
-          <strong>Concept demo pass</strong> — saved locally in your browser. No
-          real booking or payment was processed.
+        <div className="rounded-r-sm border-l-2 border-light-outline bg-light-background px-3.5 py-2.5 font-body text-[12px] text-light-on-surface-variant">
+          <strong className="font-semibold text-brand-navy">
+            Concept demo pass
+          </strong>{" "}
+          — saved locally in your browser. No real booking or payment was
+          processed.
         </div>
 
         {/* Status Banner */}
         <div className="flex flex-col gap-2 pb-5 border-b border-light-outline-variant">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <span
-              className={`px-3.5 py-1.5 rounded-full font-label font-semibold text-[13px] ${getStatusBadgeClass(booking.status)}`}
+              className={`inline-flex items-center gap-2 font-title font-semibold text-[15px] ${
+                booking.status === "Cancelled / Refunded"
+                  ? "text-light-error"
+                  : "text-brand-navy"
+              }`}
             >
+              <span
+                aria-hidden="true"
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  booking.status === "Confirmed (40% Paid)"
+                    ? "bg-light-primary"
+                    : booking.status === "Completed (100% Paid)"
+                      ? "bg-brand-navy"
+                      : "bg-light-error"
+                }`}
+              />
               {booking.status}
             </span>
-            <span className="font-body text-[14px] text-light-on-surface-variant">
+            <span className="font-label font-medium text-[13px] text-light-outline">
               Digital Guest Pass
             </span>
           </div>

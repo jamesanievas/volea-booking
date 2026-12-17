@@ -125,6 +125,105 @@ test.describe("Guest booking & receipt E2E", () => {
     await expect(reservedSlot).toHaveAttribute("data-slot-state", "reserved");
   });
 
+  test("explains single-court limit when switching from Court 1 to Court 2", async ({
+    page,
+  }) => {
+    await page.goto("/pickleball");
+    await page.locator("button[data-date-id]").nth(1).click();
+
+    const firstOpenCourt1 = page
+      .locator('button[data-court-id="court-1"][data-slot-state="open"]')
+      .first();
+    const firstOpenCourt2 = page
+      .locator('button[data-court-id="court-2"][data-slot-state="open"]')
+      .first();
+
+    await expect(firstOpenCourt1).toBeVisible();
+    const court1Hour = await firstOpenCourt1.getAttribute("data-slot-hour");
+    const court2Hour = await firstOpenCourt2.getAttribute("data-slot-hour");
+    expect(court1Hour).toBeTruthy();
+    expect(court2Hour).toBeTruthy();
+
+    const court1Slot = page.locator(
+      `button[data-court-id="court-1"][data-slot-hour="${court1Hour}"]`,
+    );
+    const court2Slot = page.locator(
+      `button[data-court-id="court-2"][data-slot-hour="${court2Hour}"]`,
+    );
+
+    await court1Slot.click();
+    await expect(court1Slot).toHaveAttribute("data-slot-state", "selected");
+    await expect(page.getByTestId("summary-hours-badge")).toHaveText("1 hr");
+    await expect(page.getByTestId("court-switch-notice")).toHaveCount(0);
+
+    await court2Slot.click();
+    await expect(court1Slot).toHaveAttribute("data-slot-state", "open");
+    await expect(court2Slot).toHaveAttribute("data-slot-state", "selected");
+
+    const notice = page.getByTestId("court-switch-notice");
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText("Switched from Court 1 to Court 2");
+    await expect(notice).toContainText(
+      "only one court can be booked per reservation",
+    );
+
+    await notice.getByRole("button", { name: "Dismiss notice" }).click();
+    await expect(notice).toHaveCount(0);
+  });
+
+  test("alerts user when selections span Morning and Afternoon and enforces 4-hour cap with notice", async ({
+    page,
+  }) => {
+    await page.goto("/pickleball");
+    await page.locator("button[data-date-id]").nth(1).click();
+
+    // Pick 1 Morning slot on Court 1
+    const morningSlot = page
+      .locator('button[data-court-id="court-1"][data-slot-state="open"]')
+      .first();
+    await expect(morningSlot).toBeVisible();
+    await morningSlot.click();
+    await expect(page.getByTestId("period-count-morning")).toHaveText("1");
+    await expect(page.getByTestId("cross-period-banner")).toHaveCount(0);
+
+    // Switch to Afternoon tab — banner reminds user of hidden Morning selection
+    await page.getByRole("tab", { name: /^Afternoon/i }).click();
+    const banner = page.getByTestId("cross-period-banner");
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText("Court 1 has 1 slot selected in Morning");
+
+    // Pick 1 Afternoon slot on Court 1 — banner reflects Morning & Afternoon
+    const afternoonOpen = page.locator(
+      'button[data-court-id="court-1"][data-slot-state="open"]',
+    );
+    await expect(afternoonOpen.first()).toBeVisible();
+    await afternoonOpen.first().click();
+    await expect(page.getByTestId("period-count-afternoon")).toHaveText("1");
+    await expect(banner).toContainText(
+      "Court 1 selected across Morning & Afternoon",
+    );
+    await expect(page.getByTestId("summary-hours-badge")).toHaveText("2 hrs");
+
+    // Fill up to 4 hours total, then click a 5th open slot to trigger 4-hour cap notice
+    await afternoonOpen.first().click();
+    await afternoonOpen.first().click();
+    await expect(page.getByTestId("summary-hours-badge")).toHaveText("4 hrs");
+
+    const fifthOpen = page
+      .locator('button[data-court-id="court-1"][data-slot-state="open"]')
+      .first();
+    await fifthOpen.click();
+    const capNotice = page.getByTestId("max-hours-notice");
+    await expect(capNotice).toBeVisible();
+    await expect(capNotice).toContainText("Maximum of 4 hours");
+
+    // Remove the Morning slot directly from the cross-period banner
+    await banner.getByRole("button", { name: /^Remove \d+:\d+ AM/i }).click();
+    await expect(page.getByTestId("period-count-morning")).toHaveCount(0);
+    await expect(banner).toHaveCount(0);
+    await expect(page.getByTestId("summary-hours-badge")).toHaveText("3 hrs");
+  });
+
   test("requires explicit spot selection before opening CheckoutDrawer on Wellness", async ({
     page,
   }) => {

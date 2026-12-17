@@ -83,6 +83,11 @@ export function PickleballBooking() {
   const [storageVersion, setStorageVersion] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerLoaded, setDrawerLoaded] = useState(false);
+  const [gridNotice, setGridNotice] = useState<{
+    kind: "court-switch" | "max-hours";
+    title: string;
+    detailPrefix: string;
+  } | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const autoFocusedDateRef = useRef<string | null>(null);
 
@@ -233,6 +238,52 @@ export function PickleballBooking() {
     [selectedHours, reservedForSelectedCourt, selectedDateId],
   );
 
+  const selectedCountByPeriod = useMemo(() => {
+    const counts: Record<TimePeriodId, number> = {
+      morning: 0,
+      afternoon: 0,
+      evening: 0,
+    };
+    for (const h of selectedHours) {
+      const period = TIME_PERIODS.find((p) => p.hours.includes(h));
+      if (period) counts[period.id]++;
+    }
+    return counts;
+  }, [selectedHours]);
+
+  const selectedPeriods = useMemo(
+    () => TIME_PERIODS.filter((p) => selectedCountByPeriod[p.id] > 0),
+    [selectedCountByPeriod],
+  );
+
+  const hasHiddenSelectedSlots = useMemo(
+    () =>
+      selectedPeriods.some((p) => p.id !== activePeriod.id) &&
+      selectedHours.length > 0,
+    [selectedPeriods, activePeriod.id, selectedHours.length],
+  );
+
+  const showCrossPeriodBanner =
+    Boolean(selectedCourt) &&
+    selectedHours.length > 0 &&
+    (selectedPeriods.length > 1 || hasHiddenSelectedSlots);
+
+  const crossPeriodTitle = useMemo(() => {
+    if (!selectedCourt) return "";
+    if (selectedPeriods.length > 1) {
+      const names = selectedPeriods.map((p) => p.label);
+      const joined =
+        names.length === 2
+          ? `${names[0]} & ${names[1]}`
+          : `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
+      return `${selectedCourt.name} selected across ${joined}`;
+    }
+    const onlyPeriod = selectedPeriods[0];
+    if (!onlyPeriod) return "";
+    const count = selectedHours.length;
+    return `${selectedCourt.name} has ${count} ${count === 1 ? "slot" : "slots"} selected in ${onlyPeriod.label}`;
+  }, [selectedCourt, selectedPeriods, selectedHours.length]);
+
   const rateSummaryLabel = useMemo(() => {
     if (selectedHours.length === 0) return "No slots selected";
     const rates = new Set(selectedHours.map(getHourRate));
@@ -248,6 +299,22 @@ export function PickleballBooking() {
     setSelectedDateId(dateId);
     setSelectedCourtId(null);
     setSelectedHours([]);
+    setGridNotice(null);
+  }
+
+  function handleRemoveHour(hour: number) {
+    setGridNotice(null);
+    setSelectedHours((prev) => {
+      const next = prev.filter((h) => h !== hour);
+      if (next.length === 0) setSelectedCourtId(null);
+      return next;
+    });
+  }
+
+  function handleClearSelection() {
+    setSelectedCourtId(null);
+    setSelectedHours([]);
+    setGridNotice(null);
   }
 
   function handleCellClick(courtId: string, hour: number) {
@@ -255,11 +322,34 @@ export function PickleballBooking() {
     if (!row || row.reservedSet.has(hour) || row.pastSet.has(hour)) return;
 
     if (courtId !== selectedCourtId) {
+      if (selectedCourtId && selectedHours.length > 0) {
+        const prevCourt = COURTS.find((c) => c.id === selectedCourtId);
+        setGridNotice({
+          kind: "court-switch",
+          title: `Switched from ${prevCourt?.name ?? "Previous court"} to ${row.court.name} — only one court can be booked per reservation.`,
+          detailPrefix: "Want to reserve 2 or more courts at the same time?",
+        });
+      } else {
+        setGridNotice(null);
+      }
       setSelectedCourtId(courtId);
       setSelectedHours([hour]);
       return;
     }
 
+    if (
+      !selectedHours.includes(hour) &&
+      selectedHours.length >= MAX_COURT_HOURS
+    ) {
+      setGridNotice({
+        kind: "max-hours",
+        title: `Maximum of ${MAX_COURT_HOURS} hours per online reservation reached.`,
+        detailPrefix: "Need a longer session or private event?",
+      });
+      return;
+    }
+
+    setGridNotice(null);
     const next = toggleCourtSlot(selectedHours, hour, Array.from(row.reservedSet));
     setSelectedHours(next);
     if (next.length === 0) {
@@ -473,6 +563,7 @@ export function PickleballBooking() {
                   {TIME_PERIODS.map((period) => {
                     const isActive = period.id === activePeriod.id;
                     const status = periodStatus[period.id];
+                    const selectedInPeriod = selectedCountByPeriod[period.id];
                     const isPeriodEmpty =
                       !loading &&
                       !fetchError &&
@@ -485,20 +576,30 @@ export function PickleballBooking() {
                         role="tab"
                         aria-selected={isActive}
                         aria-label={
-                          isPeriodEmpty
-                            ? `${period.label} (${status.allPast ? "closed" : "fully booked"})`
-                            : period.label
+                          selectedInPeriod > 0
+                            ? `${period.label}, ${selectedInPeriod} selected`
+                            : isPeriodEmpty
+                              ? `${period.label} (${status.allPast ? "closed" : "fully booked"})`
+                              : period.label
                         }
                         onClick={() => setSelectedPeriod(period.id)}
                         className={
                           isActive
-                            ? "min-h-[38px] px-3.5 rounded-full bg-brand-navy text-light-inverse-on-surface shadow-selected-charcoal font-label font-semibold text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                            ? "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-brand-navy text-light-inverse-on-surface shadow-selected-charcoal font-label font-semibold text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                             : isPeriodEmpty
-                              ? "min-h-[38px] px-3.5 rounded-full text-light-outline hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-                              : "min-h-[38px] px-3.5 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                              ? "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-light-outline hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                              : "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                         }
                       >
-                        {period.label}
+                        <span>{period.label}</span>
+                        {selectedInPeriod > 0 && (
+                          <span
+                            data-testid={`period-count-${period.id}`}
+                            className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-sm bg-light-primary text-white font-label font-bold text-[11px] leading-none tabular-nums"
+                          >
+                            {selectedInPeriod}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
@@ -582,6 +683,91 @@ export function PickleballBooking() {
                           {periodStatus[nextOpenPeriod.id].openCount} open) →
                         </button>
                       )}
+                    </div>
+                  )}
+
+                  {showCrossPeriodBanner && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      data-testid="cross-period-banner"
+                      className="rounded-r-sm border-l-2 border-brand-navy bg-light-background px-4 py-3 flex flex-col gap-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-label font-semibold text-[13px] text-brand-navy">
+                          {crossPeriodTitle}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleClearSelection}
+                          className="font-label font-medium text-[12px] text-light-on-surface-variant hover:text-light-primary underline transition-colors"
+                        >
+                          Clear all
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 tabular-nums">
+                        {selectedHours.map((h) => {
+                          const slotPeriod = TIME_PERIODS.find((p) =>
+                            p.hours.includes(h),
+                          );
+                          return (
+                            <span
+                              key={h}
+                              className="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-sm bg-light-surface border border-light-outline-variant text-[12px] font-label font-medium text-brand-navy"
+                            >
+                              <span>
+                                {slotPeriod ? `${slotPeriod.label} · ` : ""}
+                                {formatHour12(h)}–{formatHour12(h + 1)}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveHour(h)}
+                                aria-label={`Remove ${formatHour12(h)} to ${formatHour12(h + 1)}`}
+                                className="w-5 h-5 rounded-sm text-light-outline hover:text-brand-navy hover:bg-light-surface-container flex items-center justify-center text-[13px] leading-none transition-colors"
+                              >
+                                ×
+                              </button>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {gridNotice && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      data-testid={
+                        gridNotice.kind === "court-switch"
+                          ? "court-switch-notice"
+                          : "max-hours-notice"
+                      }
+                      className="rounded-r-sm border-l-2 border-light-primary bg-light-background px-4 py-3 flex items-start justify-between gap-3"
+                    >
+                      <div className="flex flex-col gap-0.5">
+                        <span className="font-label font-semibold text-[13px] text-brand-navy">
+                          {gridNotice.title}
+                        </span>
+                        <span className="font-body text-[12px] text-light-on-surface-variant">
+                          {gridNotice.detailPrefix}{" "}
+                          <Link
+                            href="/contact"
+                            className="font-label font-medium text-brand-navy underline hover:text-light-primary"
+                          >
+                            Contact reception
+                          </Link>
+                          .
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setGridNotice(null)}
+                        aria-label="Dismiss notice"
+                        className="min-w-[28px] min-h-[28px] -mr-1 -mt-0.5 rounded-sm text-light-outline hover:text-brand-navy hover:bg-light-surface-container flex items-center justify-center font-label text-[14px] leading-none transition-colors shrink-0"
+                      >
+                        ×
+                      </button>
                     </div>
                   )}
 
@@ -775,7 +961,10 @@ export function PickleballBooking() {
                     Booking summary
                   </span>
                   {selectedHours.length > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/10 font-label font-semibold text-[11px] text-white tabular-nums">
+                    <span
+                      data-testid="summary-hours-badge"
+                      className="px-3 py-1 rounded-sm bg-white/15 border border-white/20 font-title font-semibold text-[14px] leading-none text-white tabular-nums shrink-0"
+                    >
                       {selectedHours.length}{" "}
                       {selectedHours.length === 1 ? "hr" : "hrs"}
                     </span>

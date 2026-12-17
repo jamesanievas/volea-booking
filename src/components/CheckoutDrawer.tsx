@@ -424,10 +424,13 @@ export function CheckoutDrawer({
               noValidate
               className="flex-1 overflow-y-auto px-6 sm:px-7 py-5 flex flex-col gap-6"
             >
-          {/* Demo Banner + 10-Minute Slot Hold */}
-          <div className="rounded-md bg-court-tint border border-court-border px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12px]">
-            <span className="font-body text-brand-navy">
-              <strong>Concept demo</strong> — no real bookings or payments.
+          {/* Demo Notice + 10-Minute Slot Hold */}
+          <div className="rounded-r-sm border-l-2 border-brand-navy bg-light-background px-3.5 py-2.5 flex items-center justify-between gap-3 text-[12px]">
+            <span className="font-body text-light-on-surface-variant">
+              <strong className="font-semibold text-brand-navy">
+                Concept demo
+              </strong>{" "}
+              — no real bookings or payments.
             </span>
             <span className="font-label font-semibold text-light-primary tabular-nums shrink-0">
               {holdSeconds > 0
