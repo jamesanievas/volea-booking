@@ -178,6 +178,38 @@ test.describe("Phase 0+1 smoke navigation", () => {
     await expect(page.locator("#meals-bowls img")).toHaveCount(1);
   });
 
+  test("cycles home hero banner video through courts, wellness, and cafe automatically", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const banner = page.locator(
+      '[aria-label="Volea indoor pickleball courts, wellness studio, and courtside cafe"]',
+    );
+    const video = banner.locator("video");
+    const source = video.locator("source");
+
+    await expect(banner.locator("button")).toHaveCount(0);
+    await expect(source).toHaveAttribute("src", "/videos/volea-courts.mp4");
+
+    await video.dispatchEvent("ended");
+    await expect(source).toHaveAttribute("src", "/videos/volea-wellness.mp4");
+    await expect(video).toHaveAttribute(
+      "poster",
+      "/images/volea_wellness_studio.webp",
+    );
+
+    await video.dispatchEvent("ended");
+    await expect(source).toHaveAttribute("src", "/videos/volea-cafe.mp4");
+    await expect(video).toHaveAttribute(
+      "poster",
+      "/images/volea_club_cafe.webp",
+    );
+
+    await video.dispatchEvent("ended");
+    await expect(source).toHaveAttribute("src", "/videos/volea-courts.mp4");
+  });
+
   test("keeps scroll-reveal animations revealed when scrolling past and back up", async ({
     page,
   }) => {
