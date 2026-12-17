@@ -164,11 +164,7 @@ export function HeroShowcaseVideo() {
       </video>
 
       {!playing && (
-        <div className="pointer-events-none absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy/85 backdrop-blur-md text-light-on-primary font-label font-medium text-[12px] shadow-glass-chip">
-          <span
-            className="w-1.5 h-1.5 rounded-full bg-light-inverse-primary"
-            aria-hidden="true"
-          />
+        <div className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm text-light-on-primary font-label font-medium text-[12px] shadow-glass-chip">
           <span>Club Film · 29s</span>
         </div>
       )}

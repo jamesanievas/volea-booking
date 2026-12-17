@@ -378,12 +378,8 @@ export function PickleballBooking() {
               priority
               className="w-full h-full object-cover block"
             />
-            <div className="pointer-events-none absolute left-3.5 bottom-3.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface/90 backdrop-blur-sm shadow-glass-chip">
-              <span
-                className="w-2 h-2 rounded-full bg-brand-navy"
-                aria-hidden="true"
-              />
-              <span className="font-label font-medium text-[12px] text-brand-navy tabular-nums">
+            <div className="pointer-events-none absolute left-3.5 bottom-3.5 inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm shadow-glass-chip">
+              <span className="font-label font-medium text-[12px] text-light-on-primary tabular-nums">
                 {selectedCourt
                   ? `${selectedCourt.name} · Cushioned Acrylic`
                   : "4 Indoor Courts · 6 AM – 10 PM"}
@@ -657,13 +653,7 @@ export function PickleballBooking() {
                           }`}
                         >
                           <div role="rowheader" className="flex flex-col pr-1">
-                            <span className="inline-flex items-center gap-1.5 font-title font-semibold text-[14px] text-brand-navy">
-                              {isRowActive && (
-                                <span
-                                  className="w-1.5 h-1.5 rounded-full bg-light-primary shrink-0"
-                                  aria-hidden="true"
-                                />
-                              )}
+                            <span className="inline-flex items-center font-title font-semibold text-[14px] text-brand-navy">
                               {row.court.name}
                             </span>
                             <span className="font-body text-[11px] text-light-outline tabular-nums">

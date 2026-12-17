@@ -277,15 +277,8 @@ export function WellnessBooking() {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-navy/65 via-brand-navy/20 to-transparent"
             aria-hidden="true"
           />
-          <div className="pointer-events-none absolute inset-x-4 sm:inset-x-6 bottom-3.5 sm:bottom-4 flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface/90 backdrop-blur-sm shadow-glass-chip font-label font-medium text-[12px] text-brand-navy">
-              <span
-                className="w-2 h-2 rounded-full bg-light-primary"
-                aria-hidden="true"
-              />
-              Pale Oak Studio · 21°C Climate · Linen Light
-            </span>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm font-label font-medium text-[12px] text-light-on-primary tabular-nums">
+          <div className="pointer-events-none absolute inset-x-4 sm:inset-x-6 bottom-3.5 sm:bottom-4 flex items-center justify-start">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-navy/85 backdrop-blur-sm shadow-glass-chip font-label font-medium text-[12px] text-light-on-primary tabular-nums">
               {selectedDate.label} ·{" "}
               {mode === "classes"
                 ? `${selectedDayClassSpots} class spots open`

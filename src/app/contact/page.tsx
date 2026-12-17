@@ -35,21 +35,12 @@ export default function ContactPage() {
                 in the navbar, or explore our direct front-desk channels below.
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-label text-[13px] text-white/80 tabular-nums">
-                <span className="inline-flex items-center gap-2">
-                  <span
-                    className="w-2 h-2 rounded-full bg-light-inverse-primary"
-                    aria-hidden="true"
-                  />
-                  Courts {CLUB_CONTACT.courtsHours}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1 font-label text-[13px] text-white/80 tabular-nums">
+                <span>Courts {CLUB_CONTACT.courtsHours}</span>
+                <span aria-hidden="true" className="text-white/40">
+                  ·
                 </span>
-                <span className="inline-flex items-center gap-2">
-                  <span
-                    className="w-2 h-2 rounded-full bg-light-inverse-primary"
-                    aria-hidden="true"
-                  />
-                  Tanay, Rizal (Concept)
-                </span>
+                <span>Tanay, Rizal (Concept)</span>
               </div>
             </div>
 
