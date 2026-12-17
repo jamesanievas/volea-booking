@@ -4,13 +4,13 @@
 
 :root {
   --motion-press-in: 100ms;
-  --motion-state-change: 150ms;
-  --motion-surface-enter: 250ms;
-  --motion-surface-exit: 150ms;
-  --motion-reveal: 380ms;
-  --motion-media: 350ms;
-  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-sheet-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-state-change: 200ms;
+  --motion-surface-enter: 420ms;
+  --motion-surface-exit: 280ms;
+  --motion-reveal: 720ms;
+  --motion-media: 600ms;
+  --ease-fluid: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-sheet-exit: cubic-bezier(0.32, 0.72, 0, 1);
   --scrollbar-thumb: #78716c;
   --scrollbar-track: #f7f5f0;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -292,11 +292,14 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     transition: transform var(--motion-media) var(--ease-fluid);
   }
 
-  /* Composite-only entrance: transform + opacity only, short travel to avoid sub-pixel tail stutter */
+  /* Composite-only Apple-style glide: even deceleration curve avoids sub-pixel tail stutter */
   @keyframes fluid-hero-in {
     0% {
       opacity: 0;
-      transform: translate3d(0, 12px, 0);
+      transform: translate3d(0, 20px, 0);
+    }
+    70% {
+      opacity: 1;
     }
     100% {
       opacity: 1;
@@ -320,22 +323,22 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 
   .slot-check-enter {
-    animation: fluid-slot-check 200ms var(--ease-fluid) backwards;
+    animation: fluid-slot-check 260ms var(--ease-fluid) backwards;
   }
 
   .scroll-reveal[data-revealed="false"] {
     transition: none;
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 20px, 0);
   }
 
   .scroll-reveal[data-direction="left"][data-revealed="false"] {
-    transform: translate3d(16px, 0, 0);
+    transform: translate3d(24px, 0, 0);
   }
 
   .scroll-reveal[data-revealed="true"] {
     transition:
-      opacity var(--motion-reveal) var(--ease-fluid),
+      opacity 540ms var(--ease-fluid),
       transform var(--motion-reveal) var(--ease-fluid);
     opacity: 1;
     transform: translate3d(0, 0, 0);

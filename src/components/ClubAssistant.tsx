@@ -57,7 +57,7 @@ export function ClubAssistant() {
     const timer = setTimeout(() => {
       setMounted(false);
       triggerRef.current?.focus();
-    }, 180);
+    }, 300);
     return () => clearTimeout(timer);
   }, [open]);
 
