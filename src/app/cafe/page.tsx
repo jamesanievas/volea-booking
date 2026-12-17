@@ -95,7 +95,7 @@ export default function CafePage() {
   return (
     <div className="bg-light-background">
       {/* Editorial Split Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-between gap-8 hero-enter">
           <div className="flex flex-col gap-5">
             <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-brand-navy text-balance">
@@ -252,7 +252,8 @@ export default function CafePage() {
       </section>
 
       {/* Menu Category Bar & Dietary Legend */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <ScrollReveal>
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <nav
           id="cafe-menu"
           aria-label="Cafe menu categories"
@@ -285,7 +286,8 @@ export default function CafePage() {
           <span className="font-semibold text-brand-navy">V</span> Vegetarian ·{" "}
           <span className="font-semibold text-brand-navy">GF</span> Gluten-Free
         </p>
-      </div>
+        </div>
+      </ScrollReveal>
 
       {/* Full Menu — Distinct Surface & Composition per Category */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pb-14 flex flex-col gap-8">

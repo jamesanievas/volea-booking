@@ -7,6 +7,7 @@ import {
   getStatusBadgeClass,
 } from "@/components/BookingDetailDrawer";
 import { LockIcon, SearchIcon } from "@/components/Icons";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   ADMIN_SESSION_KEY,
   type BookingRecord,
@@ -278,7 +279,8 @@ export function AdminDashboard() {
         </div>
 
         {/* Money Reconciliation Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ScrollReveal delayMs={120}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-light-surface rounded-xl p-5 shadow-elevated-card flex flex-col justify-between gap-1.5">
             <span className="font-label font-semibold text-[12px] uppercase tracking-[0.05em] text-light-primary">
               Auto-Verified Deposits (40%)
@@ -328,7 +330,8 @@ export function AdminDashboard() {
               Deposits + venue balances ({revenue.cancelledCount} cancelled)
             </span>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
 
         {/* Occupancy Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
