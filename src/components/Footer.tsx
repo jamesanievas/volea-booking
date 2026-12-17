@@ -13,7 +13,7 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="/images/volea-logo.png"
+              src="/images/volea-logo.svg"
               alt="Volea logo"
               className="h-7 w-auto object-contain"
             />

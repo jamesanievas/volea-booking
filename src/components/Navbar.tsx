@@ -40,7 +40,7 @@ export function Navbar() {
           <span className="volea-brand-mark relative flex items-center justify-center shrink-0">
             <span aria-hidden="true" className="volea-brand-aura" />
             <img
-              src="/images/volea-logo.png"
+              src="/images/volea-logo.svg"
               alt="Volea logo"
               className="volea-brand-logo relative z-10 h-[36px] w-auto object-contain"
             />

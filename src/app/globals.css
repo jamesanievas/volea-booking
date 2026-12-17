@@ -963,3 +963,121 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     transition-timing-function: var(--ease-fluid);
   }
 }
+
+/* Contact hero: sculptural looping terracotta shade with fine film grain */
+.visit-volea-hero {
+  background-color: #1c1917;
+  background-image: radial-gradient(
+    115% 135% at 40% 48%,
+    rgba(154, 52, 18, 0.34) 0%,
+    rgba(28, 25, 23, 0.94) 68%,
+    #1c1917 100%
+  );
+}
+
+.visit-volea-shade-loop {
+  position: absolute;
+  top: -52%;
+  left: 14%;
+  width: 78%;
+  height: 205%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 28deg at 50% 50%,
+    rgba(28, 25, 23, 0.92) 0deg,
+    rgba(154, 52, 18, 0.62) 64deg,
+    rgba(194, 65, 12, 0.54) 118deg,
+    rgba(253, 186, 116, 0.26) 152deg,
+    rgba(28, 25, 23, 0.94) 196deg,
+    rgba(154, 52, 18, 0.5) 268deg,
+    rgba(194, 65, 12, 0.44) 316deg,
+    rgba(28, 25, 23, 0.92) 360deg
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 58% at 50% 50%,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.95) 48%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 58% at 50% 50%,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.95) 48%,
+    transparent 74%
+  );
+  filter: blur(40px);
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) rotate(-14deg) scale(1.06, 0.88);
+}
+
+.visit-volea-shade-counter {
+  position: absolute;
+  top: -28%;
+  right: -10%;
+  width: 58%;
+  height: 160%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 50%,
+    rgba(194, 65, 12, 0.36) 0%,
+    rgba(154, 52, 18, 0.22) 42%,
+    transparent 72%
+  );
+  filter: blur(54px);
+  opacity: 0.8;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.visit-volea-shade-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(28, 25, 23, 0.72) 0%,
+    rgba(28, 25, 23, 0.22) 48%,
+    rgba(28, 25, 23, 0.44) 100%
+  );
+}
+
+.visit-volea-shade-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.085;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes volea-shade-loop-orbit {
+    0% {
+      transform: translate3d(0%, 0%, 0) rotate(0deg) scale(1.06, 0.88);
+    }
+    50% {
+      transform: translate3d(-2.5%, 2%, 0) rotate(180deg) scale(1.1, 0.92);
+    }
+    100% {
+      transform: translate3d(0%, 0%, 0) rotate(360deg) scale(1.06, 0.88);
+    }
+  }
+
+  @keyframes volea-shade-counter-drift {
+    0%,
+    100% {
+      transform: translate3d(0%, 0%, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-4%, 4%, 0) scale(1.08);
+    }
+  }
+
+  .visit-volea-shade-loop {
+    will-change: transform;
+    animation: volea-shade-loop-orbit 26s linear infinite;
+  }
+
+  .visit-volea-shade-counter {
+    will-change: transform;
+    animation: volea-shade-counter-drift 19s ease-in-out infinite;
+  }
+}

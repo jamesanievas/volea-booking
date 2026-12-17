@@ -14,30 +14,38 @@ export default function ContactPage() {
     <div className="bg-light-background">
       {/* Band 1: High-Contrast Charcoal Concierge Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-10">
-        <div className="relative overflow-hidden bg-brand-navy text-light-on-primary rounded-xl p-7 sm:p-10 shadow-elevated-card hero-enter">
+        <div className="visit-volea-hero relative overflow-hidden text-light-on-primary rounded-xl p-7 sm:p-11 lg:p-12 shadow-elevated-card hero-enter border border-white/[0.06]">
+          {/* Sculptural looping terracotta gradient shade + film grain */}
           <div
-            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-light-primary/20 blur-3xl"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
             aria-hidden="true"
-          />
+          >
+            <div className="visit-volea-shade-loop" />
+            <div className="visit-volea-shade-counter" />
+            <div className="visit-volea-shade-vignette" />
+            <div className="visit-volea-shade-grain" />
+          </div>
 
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left Intro (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col gap-4">
-              <span className="font-label font-semibold text-[13px] uppercase tracking-[0.08em] text-light-inverse-primary">
-                Contact &amp; Location · Concept Demo
-              </span>
-              <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-light-on-primary">
-                Visit Volea
-              </h1>
-              <p className="font-body text-[16px] leading-[1.55] text-white/75 max-w-[52ch]">
-                This is a portfolio concept project — no real bookings or
-                payments are taken. Use the interactive court grid, Ask Volea AI
-                in the navbar, or explore our direct front-desk channels below.
-              </p>
+            <div className="lg:col-span-7 flex flex-col justify-between gap-7">
+              <div className="flex flex-col gap-4">
+                <span className="font-label font-semibold text-[13px] uppercase tracking-[0.08em] text-light-inverse-primary">
+                  Contact &amp; Location · Concept Demo
+                </span>
+                <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-[1.06] tracking-[-0.03em] text-light-on-primary">
+                  Visit Volea
+                </h1>
+                <p className="font-body text-[16px] leading-[1.55] text-white/80 max-w-[48ch]">
+                  This is a portfolio concept project — no real bookings or
+                  payments are taken. Use the interactive court grid, Ask Volea
+                  AI in the navbar, or explore our direct front-desk channels.
+                </p>
+              </div>
 
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1 font-label text-[13px] text-white/80 tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 border-t border-white/10 font-label text-[13px] text-white/80 tabular-nums">
                 <span>Courts {CLUB_CONTACT.courtsHours}</span>
-                <span aria-hidden="true" className="text-white/40">
+                <span aria-hidden="true" className="text-white/35">
                   ·
                 </span>
                 <span>Tanay, Rizal (Concept)</span>
@@ -45,7 +53,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right Concierge Action Dock (5 cols) */}
-            <div className="lg:col-span-5 bg-white/[0.06] border border-white/10 rounded-lg p-5 flex flex-col gap-3">
+            <div className="lg:col-span-5 self-end bg-brand-navy/55 backdrop-blur-md border border-white/[0.12] rounded-lg p-5 sm:p-6 flex flex-col gap-3 shadow-selected-charcoal">
               <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-inverse-primary">
                 Front Desk &amp; Direct Channels
               </span>
@@ -59,7 +67,7 @@ export default function ContactPage() {
                 </Link>
                 <Link
                   href="/receipt/VL-8492"
-                  className="inline-flex items-center justify-center w-full min-h-[44px] px-4 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[14px] hover:bg-white/15 transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
+                  className="inline-flex items-center justify-center w-full min-h-[44px] px-4 rounded-full bg-white/[0.08] border border-white/15 text-light-on-primary font-label font-semibold text-[14px] hover:bg-white/[0.14] transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
                 >
                   <span>Sample Pass (VL-8492)</span>
                 </Link>
@@ -90,7 +98,7 @@ export default function ContactPage() {
                     href="https://facebook.com/voleaclubdemo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/15 transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/[0.08] border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/[0.14] transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -107,7 +115,7 @@ export default function ContactPage() {
                     href="https://instagram.com/volea.concept"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/15 transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-full bg-white/[0.08] border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/[0.14] transition-colors motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy whitespace-nowrap"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -122,7 +130,7 @@ export default function ContactPage() {
                   </a>
                 </div>
 
-                <p className="font-body text-[11px] leading-[1.45] text-white/55">
+                <p className="font-body text-[11px] leading-[1.45] text-white/60">
                   Placeholder demo links — in production, these open Volea&apos;s
                   official Messenger, Facebook Page, and Instagram.
                 </p>

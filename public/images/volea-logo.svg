@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!--
+    Volea — "The Architectural Volley" Brand Mark (v3)
+    Strictly DESIGN.md palette:
+      #1C1917  Structural Ink (Warm Espresso Charcoal)
+      #C2410C  Primary Accent (Terracotta Clay)
+      #9A3412  Deep Burnt Clay (Primary Hover / Velocity Echo)
+  -->
+
+  <!-- Left descending architectural wing (grounded charcoal stroke) -->
+  <path
+    d="M11 26.5 C11 24.5 12.6 23 14.6 23 L34.2 23 C36.5 23 38.5 24.4 39.4 26.5 L61.8 81.2 L51.4 105.6 C50.5 107.7 47.4 107.6 46.5 105.5 L11.4 28.4 C11.1 27.8 11 27.1 11 26.5 Z"
+    fill="#1C1917"
+  />
+
+  <!-- Right ascending kinetic volley wing (unified apex launching into soaring terracotta sweep) -->
+  <path
+    d="M46.9 106.2 C48.4 108.9 52.3 108.9 53.9 106.3 C69.4 80.5 85.2 53.6 108.6 24.8 C110.2 22.8 108.8 19.5 106.1 19.5 L87.4 19.5 C85 19.5 82.8 20.8 81.6 22.9 C68.8 45.6 58.6 66.2 49.1 88.2 L46.2 103.1 C46 104.2 46.3 105.3 46.9 106.2 Z"
+    fill="#C2410C"
+  />
+
+  <!-- Sculpted deep-clay court-line velocity ribbon (clean uniform negative-space gap) -->
+  <path
+    d="M74.4 98.2 C87.8 80.4 100.8 61.6 116.8 41.6 C118.2 39.8 116.9 37 114.5 37 L107.6 37 C105.7 37 104 37.9 102.9 39.4 C91.2 55.6 80.6 72.2 69.8 90.4 C68.1 93.3 69.1 97.1 71.7 98.7 C72.6 99.3 73.7 99 74.4 98.2 Z"
+    fill="#9A3412"
+  />
+
+  <!-- Mid-volley pickleball orb suspended in the V cradle with 4-hole diamond perforations -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M59.5 16 C67.7843 16 74.5 22.7157 74.5 31 C74.5 39.2843 67.7843 46 59.5 46 C51.2157 46 44.5 39.2843 44.5 31 C44.5 22.7157 51.2157 16 59.5 16 Z
+       M59.5 22.2 A2 2 0 1 0 59.5 26.2 A2 2 0 1 0 59.5 22.2 Z
+       M59.5 35.8 A2 2 0 1 0 59.5 39.8 A2 2 0 1 0 59.5 35.8 Z
+       M52.7 29 A2 2 0 1 0 52.7 33 A2 2 0 1 0 52.7 29 Z
+       M66.3 29 A2 2 0 1 0 66.3 33 A2 2 0 1 0 66.3 29 Z"
+    fill="#C2410C"
+  />
+</svg>
