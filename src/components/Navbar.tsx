@@ -35,21 +35,21 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-y-3 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-8">
         <Link
           href="/"
-          className="justify-self-start flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
+          className="justify-self-start flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
         >
           <img
             src="/images/volea-logo.png"
             alt="Volea logo"
-            className="h-[30px] w-auto object-contain"
+            className="h-[36px] w-auto object-contain"
           />
-          <span className="font-display font-bold text-[20px] leading-none tracking-[-0.02em] text-brand-navy">
+          <span className="font-display font-bold text-[24px] leading-none tracking-[-0.02em] text-brand-navy">
             Volea
           </span>
         </Link>
 
         <nav
           aria-label="Primary"
-          className="order-3 w-full justify-center md:order-none md:w-auto md:justify-self-center flex items-center gap-5 sm:gap-[28px]"
+          className="order-3 w-full justify-center md:order-none md:w-auto md:justify-self-center flex items-center gap-5 sm:gap-[32px]"
         >
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
@@ -60,8 +60,8 @@ export function Navbar() {
                 aria-current={isActive ? "page" : undefined}
                 className={
                   isActive
-                    ? "font-label font-semibold text-[14px] text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
-                    : "font-label font-medium text-[14px] text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
+                    ? "font-label font-semibold text-[16.5px] text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
+                    : "font-label font-medium text-[16.5px] text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
                 }
               >
                 {link.label}

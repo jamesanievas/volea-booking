@@ -152,15 +152,15 @@ export function ClubAssistant() {
         onClick={() => setOpen(true)}
         aria-label="Open Volea AI Assistant"
         aria-expanded={open}
-        className="volea-ai-trigger justify-self-end inline-flex items-center gap-2 h-[38px] pl-1.5 pr-3 rounded-full border border-light-inverse-primary/70 text-white font-label font-semibold text-[14px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+        className="volea-ai-trigger justify-self-end inline-flex items-center gap-2.5 h-[44px] pl-2 pr-4 rounded-full border border-light-inverse-primary/70 text-white font-label font-semibold text-[16.5px] cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
       >
-        <span className="relative z-10 w-[26px] h-[26px] rounded-full bg-white/20 ring-1 ring-white/40 text-white flex items-center justify-center shrink-0">
-          <SparklesIcon className="w-[15px] h-[15px]" />
+        <span className="relative z-10 w-[30px] h-[30px] rounded-full bg-white/20 ring-1 ring-white/40 text-white flex items-center justify-center shrink-0">
+          <SparklesIcon className="w-[17px] h-[17px]" />
         </span>
         <span className="relative z-10 whitespace-nowrap [text-shadow:0_1px_1px_rgba(124,45,18,0.28)]">
           Ask Volea
         </span>
-        <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-white text-light-primary font-label font-bold text-[10px] leading-none uppercase tracking-[0.05em] shadow-sm">
+        <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-white text-light-primary font-label font-bold text-[11.5px] leading-none uppercase tracking-[0.05em] shadow-sm">
           AI
         </span>
       </button>
