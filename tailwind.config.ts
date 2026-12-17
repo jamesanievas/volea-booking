@@ -213,7 +213,7 @@ const config: Config = {
       },
       transitionDuration: {
         DEFAULT: "360ms",
-        "state-change": "360ms",
+        "state-change": "180ms",
         "surface-enter": "560ms",
         "surface-exit": "420ms",
       },

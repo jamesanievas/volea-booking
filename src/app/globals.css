@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --motion-press-in: 110ms;
-  --motion-state-change: 360ms;
+  --motion-press-in: 90ms;
+  --motion-state-change: 180ms;
   --motion-surface-enter: 560ms;
   --motion-surface-exit: 420ms;
   --motion-reveal: 1100ms;
@@ -59,13 +59,96 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   transition-timing-function: ease-out;
 }
 
+@property --pill-orbit {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes pill-orbit-spin {
+  from {
+    --pill-orbit: 0deg;
+  }
+  to {
+    --pill-orbit: 360deg;
+  }
+}
+
+.cta-pill-motion.rounded-full:not(.volea-ai-trigger) {
+  position: relative;
+  isolation: isolate;
+  --pill-orbit-tail: rgba(194, 65, 12, 0.16);
+  --pill-orbit-mid: #d64e15;
+  --pill-orbit-peak: #fdba74;
+}
+
+.cta-pill-motion.rounded-full.bg-light-primary:not(.volea-ai-trigger):not(:disabled) {
+  background-image: linear-gradient(180deg, #cf4a12 0%, #bd3f0c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 12px rgba(194, 65, 12, 0.24);
+}
+
+.cta-pill-motion.rounded-full.bg-light-surface-container:not(.volea-ai-trigger):not(:disabled) {
+  background-image: linear-gradient(180deg, #f5f1eb 0%, #e6e0d6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 1px 2px rgba(28, 25, 23, 0.06);
+  --pill-orbit-tail: rgba(194, 65, 12, 0.12);
+  --pill-orbit-mid: #c2410c;
+  --pill-orbit-peak: #e0622b;
+}
+
+.cta-pill-motion.rounded-full.bg-court-tint:not(.volea-ai-trigger):not(:disabled) {
+  background-image: linear-gradient(180deg, #fff6f1 0%, #ffe3d4 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 1px 2px rgba(194, 65, 12, 0.08);
+  --pill-orbit-tail: rgba(194, 65, 12, 0.14);
+  --pill-orbit-mid: #c2410c;
+  --pill-orbit-peak: #de5a22;
+}
+
+.cta-pill-motion.rounded-full:not(.volea-ai-trigger)::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--pill-orbit),
+    transparent 0deg,
+    transparent 215deg,
+    var(--pill-orbit-tail) 250deg,
+    var(--pill-orbit-mid) 315deg,
+    var(--pill-orbit-peak) 348deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-state-change) var(--ease-fluid);
+}
+
+.cta-pill-motion.rounded-full:not(.volea-ai-trigger):active::before {
+  opacity: 0;
+  animation: none;
+}
+
 .volea-ai-trigger {
   position: relative;
   overflow: hidden;
   background: linear-gradient(125deg, #de591e 0%, #cf4a12 52%, #b53c0b 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 4px 14px rgba(194, 65, 12, 0.34);
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 16px rgba(194, 65, 12, 0.38);
 }
 
 .link-arrow {
@@ -90,8 +173,34 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     transition-timing-function: ease-out;
   }
 
+  @keyframes ai-btn-sheen {
+    0%,
+    72% {
+      transform: translateX(-140%) skewX(-22deg);
+    }
+    100% {
+      transform: translateX(260%) skewX(-22deg);
+    }
+  }
+
+  .volea-ai-trigger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.38) 50%,
+      transparent 100%
+    );
+    transform: translateX(-140%) skewX(-22deg);
+    animation: ai-btn-sheen 4.5s var(--ease-fluid) infinite;
+  }
+
   .link-arrow {
-    transition: transform 400ms var(--ease-fluid);
+    transition: transform var(--motion-state-change) var(--ease-fluid);
   }
 
   .card-media-zoom {
@@ -151,17 +260,37 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .cta-pill-motion.rounded-full.bg-light-primary:not(.volea-ai-trigger):not(:disabled):hover {
+    background-image: linear-gradient(180deg, #d95218 0%, #b33b0a 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 6px 16px rgba(194, 65, 12, 0.3);
+  }
+
+  .cta-pill-motion.rounded-full.bg-light-surface-container:not(.volea-ai-trigger):not(:disabled):hover {
+    background-image: linear-gradient(180deg, #efeae1 0%, #ded7cb 100%);
+  }
+
+  .cta-pill-motion.rounded-full.bg-court-tint:not(.volea-ai-trigger):not(:disabled):hover {
+    background-image: linear-gradient(180deg, #ffede4 0%, #ffd7c2 100%);
+  }
+
   .volea-ai-trigger:hover {
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.52),
-      0 6px 20px rgba(194, 65, 12, 0.44);
-    filter: brightness(1.04);
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 6px 22px rgba(194, 65, 12, 0.52);
+    filter: brightness(1.05);
   }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cta-pill-motion:not(:disabled):hover {
     transform: translateY(-1px);
+  }
+
+  .cta-pill-motion.rounded-full:not(.volea-ai-trigger):not(:disabled):hover::before {
+    opacity: 1;
+    animation: pill-orbit-spin 1.5s linear infinite;
   }
 
   a:hover .link-arrow {
