@@ -549,6 +549,33 @@ html:has(#cafe-menu) {
   background: var(--slider-thumb-color);
 }
 
+/* Apple-style slim floating scrollbar for the booking date strip */
+.date-strip-scrollbar {
+  --scrollbar-thumb: #78716c;
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .date-strip-scrollbar {
+    scrollbar-width: auto;
+  }
+
+  .date-strip-scrollbar::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .date-strip-scrollbar::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  .date-strip-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cta-pill-motion:not(:disabled):hover {
     transform: translateY(-1px);
@@ -597,6 +624,11 @@ html:has(#cafe-menu) {
 
   a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"]) {
     text-decoration-thickness: 2px;
+  }
+
+  .date-strip-scrollbar {
+    --scrollbar-thumb: #1c1917;
+    --scrollbar-track: #ffffff;
   }
 }
 
