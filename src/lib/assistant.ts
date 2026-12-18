@@ -158,7 +158,7 @@ export function buildClubSystemPrompt(): string {
     "",
     "RESERVATION & DEPOSIT POLICY:",
     "- Complimentary guest reservations with no membership or account required.",
-    "- A 40% reservation deposit via GCash or Maya QR (with payment confirmation upload, JPG/PNG/WebP up to 5MB) secures the session; the remaining 60% balance is settled upon arrival at the reception desk.",
+    "- A 40% reservation deposit via QRPh, GCash, or Maya checkout (instant simulated gateway confirmation in this demo — no screenshot upload required) secures the session; the remaining 60% balance is settled upon arrival at the reception desk.",
     "- Cancellations or rescheduling requests are accepted at least 24 hours prior to the scheduled session.",
     "",
     "PICKLEBALL COURTS (4 Indoor Hardcourts, 1-hour minimum, up to 4 hours per booking, non-consecutive slots allowed):",

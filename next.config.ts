@@ -9,6 +9,11 @@ export default function nextConfig(phase: string): NextConfig {
       formats: ["image/avif", "image/webp"],
     },
     async headers() {
+      const securityHeaders = [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      ];
       const mediaCache = [
         {
           key: "Cache-Control",
@@ -16,6 +21,7 @@ export default function nextConfig(phase: string): NextConfig {
         },
       ];
       return [
+        { source: "/:path*", headers: securityHeaders },
         { source: "/images/:path*", headers: mediaCache },
         { source: "/videos/:path*", headers: mediaCache },
       ];

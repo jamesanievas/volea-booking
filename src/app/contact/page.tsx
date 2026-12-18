@@ -369,8 +369,8 @@ export default function ContactPage() {
             </h2>
             <p className="font-body text-[13px] leading-[1.55] text-light-on-surface-variant">
               Volea is a fictional portfolio showcase. Reservations, deposit
-              codes, and payment proofs submitted here are simulated and never
-              create real financial obligations or court bookings.
+              codes, and simulated QRPh/GCash/Maya gateway payments submitted
+              here never create real financial obligations or court bookings.
             </p>
           </div>
           <div className="flex flex-col gap-1.5">
@@ -379,9 +379,12 @@ export default function ContactPage() {
             </h2>
             <p className="font-body text-[13px] leading-[1.55] text-light-on-surface-variant">
               Demo bookings and waitlist entries are stored only in your
-              browser&apos;s <code className="font-mono text-[12px]">localStorage</code>{" "}
-              and are never persisted to a production database. Payment proof
-              images stay on your device as local object URLs.
+              browser&apos;s <code className="font-mono text-[12px]">localStorage</code>;
+              checkout fields sent to <code className="font-mono text-[12px]">/api/bookings</code>{" "}
+              are validated statelessly and never persisted server-side. Messages
+              typed into Ask Volea are forwarded to Google&apos;s Gemini API to
+              generate replies—please do not enter real personal or financial
+              information.
             </p>
           </div>
         </div>
