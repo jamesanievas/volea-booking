@@ -1,13 +1,19 @@
 import { NextResponse } from "next/server";
 import {
+  COACHES,
+  COURTS,
   generateBookingCode,
   generatePaymentRef,
   getBookingByCode,
+  getRemainingClassSpots,
   getSeededReservedCourtHours,
+  isValidDateId,
   type PaymentMethod,
   SEEDED_RECEIPTS,
   validateCheckoutForm,
   validateCourtSelection,
+  validateWellnessSpots,
+  WELLNESS_CLASSES,
 } from "@/data/sample-data";
 
 export async function GET(request: Request) {
@@ -47,14 +53,63 @@ export async function POST(request: Request) {
     );
   }
 
-  if (body.kind === "court" && Array.isArray(body.hours)) {
-    const courtId = String(body.courtId ?? "court-1");
-    const dateId = String(body.dateId ?? "");
+  const kind = String(body.kind ?? "");
+  const dateId = String(body.dateId ?? "");
+  if (kind !== "court" && kind !== "class" && kind !== "coach") {
+    return NextResponse.json({ error: "Invalid booking kind." }, { status: 400 });
+  }
+  if (!isValidDateId(dateId)) {
+    return NextResponse.json({ error: "Invalid booking date." }, { status: 400 });
+  }
+
+  if (kind === "court") {
+    const courtId = String(body.courtId ?? "");
+    if (!COURTS.some((c) => c.id === courtId) || !Array.isArray(body.hours)) {
+      return NextResponse.json(
+        { error: "Invalid court or hours selection." },
+        { status: 400 },
+      );
+    }
     const hours = body.hours.map(Number);
     const reserved = getSeededReservedCourtHours(courtId, dateId);
     const slotCheck = validateCourtSelection(hours, reserved, { dateId });
     if (!slotCheck.valid) {
-      return NextResponse.json({ error: slotCheck.error }, { status: 409 });
+      const isConflict =
+        slotCheck.error?.includes("reserved") ||
+        slotCheck.error?.includes("cutoff");
+      return NextResponse.json(
+        { error: slotCheck.error },
+        { status: isConflict ? 409 : 400 },
+      );
+    }
+  } else if (kind === "class") {
+    const classId = String(body.classId ?? "");
+    const cls = WELLNESS_CLASSES.find((c) => c.id === classId);
+    const spots = Number(body.spots);
+    if (!cls || !Number.isInteger(spots)) {
+      return NextResponse.json(
+        { error: "Invalid class or spot count." },
+        { status: 400 },
+      );
+    }
+    const remaining = getRemainingClassSpots(classId, dateId, false);
+    const spotCheck = validateWellnessSpots(spots, remaining);
+    if (!spotCheck.valid) {
+      const isConflict = spotCheck.error?.startsWith("Only ");
+      return NextResponse.json(
+        { error: spotCheck.error },
+        { status: isConflict ? 409 : 400 },
+      );
+    }
+  } else if (kind === "coach") {
+    const coachId = String(body.coachId ?? "");
+    const coachSlot = String(body.coachSlot ?? "");
+    const coach = COACHES.find((c) => c.id === coachId);
+    if (!coach || !coach.slots.includes(coachSlot)) {
+      return NextResponse.json(
+        { error: "Invalid coach or time slot." },
+        { status: 400 },
+      );
     }
   }
 
@@ -62,7 +117,7 @@ export async function POST(request: Request) {
   const paymentMethod: PaymentMethod =
     rawMethod === "GCash" || rawMethod === "Maya" ? rawMethod : "QRPh";
 
-  // shortcut: simulates instant PayMongo/Xendit QRPh webhook confirmation in Phase 1 demo; Phase 2 verifies real webhook HMAC signature & sends Resend email
+  // shortcut: Phase 1 demo POST is stateless (client persists to localStorage); upgrade to Supabase DB persistence + webhook HMAC verification in Phase 2
   const code = generateBookingCode(new Set(Object.keys(SEEDED_RECEIPTS)));
   const paymentRef = generatePaymentRef(paymentMethod);
   return NextResponse.json(

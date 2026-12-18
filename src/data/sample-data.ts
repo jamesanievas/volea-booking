@@ -757,6 +757,17 @@ export function toggleCourtSlot(
   return [...currentHours, clickedHour].sort((a, b) => a - b);
 }
 
+export function isValidDateId(dateId: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateId)) return false;
+  const [y, m, d] = dateId.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() === m - 1 &&
+    dt.getUTCDate() === d
+  );
+}
+
 export function validateCourtSelection(
   hours: number[],
   reservedHours: number[],
@@ -770,6 +781,19 @@ export function validateCourtSelection(
       valid: false,
       error: `Maximum of ${MAX_COURT_HOURS} hours per booking.`,
     };
+  }
+  if (
+    hours.some(
+      (h) => !Number.isInteger(h) || !(COURT_HOURS as readonly number[]).includes(h),
+    )
+  ) {
+    return {
+      valid: false,
+      error: "Selected range includes an invalid court hour.",
+    };
+  }
+  if (new Set(hours).size !== hours.length) {
+    return { valid: false, error: "Duplicate court hours are not allowed." };
   }
   if (hours.some((h) => reservedHours.includes(h))) {
     return { valid: false, error: "Selected range includes a reserved slot." };

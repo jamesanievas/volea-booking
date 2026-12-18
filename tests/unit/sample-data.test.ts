@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { GET as availabilityGet } from "@/app/api/availability/route";
+import { POST as bookingsPost } from "@/app/api/bookings/route";
 import {
   areHoursContiguous,
   buildBookingIcs,
@@ -338,5 +340,70 @@ describe("Seeded receipt & localStorage booking persistence", () => {
     });
 
     expect(getTotalRemainingCoachSlots(targetDate)).toBe(totalSlots - 1);
+  });
+});
+
+describe("API trust-boundary validation (M-03)", () => {
+  const validGuest = {
+    guestName: "Camille Santos",
+    guestEmail: "camille@example.com",
+    guestMobile: "+63 917 123 4567",
+  };
+
+  it("rejects out-of-range court hours, over-capacity classes, and invalid coach slots", async () => {
+    expect(validateCourtSelection([99], []).valid).toBe(false);
+    expect(validateCourtSelection([8, 8], []).valid).toBe(false);
+
+    const badHourRes = await bookingsPost(
+      new Request("http://localhost:3005/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...validGuest,
+          kind: "court",
+          courtId: "court-1",
+          dateId: "2026-12-20",
+          hours: [99],
+        }),
+      }),
+    );
+    expect(badHourRes.status).toBe(400);
+
+    const badClassRes = await bookingsPost(
+      new Request("http://localhost:3005/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...validGuest,
+          kind: "class",
+          classId: "reformer-pilates",
+          dateId: "2026-12-20",
+          spots: 99,
+        }),
+      }),
+    );
+    expect(badClassRes.status).toBe(400);
+
+    const badCoachRes = await bookingsPost(
+      new Request("http://localhost:3005/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...validGuest,
+          kind: "coach",
+          coachId: COACHES[0].id,
+          dateId: "2026-12-20",
+          coachSlot: "99:00 PM",
+        }),
+      }),
+    );
+    expect(badCoachRes.status).toBe(400);
+  });
+
+  it("rejects impossible calendar dates on GET /api/availability", async () => {
+    const res = await availabilityGet(
+      new Request("http://localhost:3005/api/availability?date=2026-99-99"),
+    );
+    expect(res.status).toBe(400);
   });
 });

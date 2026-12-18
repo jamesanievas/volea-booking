@@ -181,14 +181,16 @@ export function CheckoutDrawer({
           coachSlot: selection.coachSlot,
         }),
       });
-      if (res.ok) {
-        const data = (await res.json()) as {
-          code?: string;
-          paymentRef?: string;
-        };
-        apiCode = data.code;
-        apiPaymentRef = data.paymentRef;
+      if (!res.ok) {
+        setStep("failed");
+        return;
       }
+      const data = (await res.json()) as {
+        code?: string;
+        paymentRef?: string;
+      };
+      apiCode = data.code;
+      apiPaymentRef = data.paymentRef;
     } catch {
       // Fallback to local demo code if offline
     } finally {
