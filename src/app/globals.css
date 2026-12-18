@@ -382,26 +382,18 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     transition: transform var(--motion-media) var(--ease-fluid);
   }
 
-  /* Composite-only Apple-style glide with subtle 4px focus-in blur (released on settle) */
+  /* Composite-only LCP-safe hero settle (starts at opacity: 1 so Chromium paints LCP immediately) */
   @keyframes fluid-hero-in {
     0% {
-      opacity: 0;
-      transform: translate3d(0, 20px, 0);
-      filter: blur(4px);
-    }
-    70% {
-      opacity: 1;
-      filter: blur(0px);
+      transform: translate3d(0, 10px, 0);
     }
     100% {
-      opacity: 1;
       transform: translate3d(0, 0, 0);
-      filter: blur(0px);
     }
   }
 
   .hero-enter {
-    animation: fluid-hero-in var(--motion-reveal) var(--ease-fluid) backwards;
+    animation: fluid-hero-in 350ms var(--ease-fluid) backwards;
   }
 
   @keyframes fluid-slot-check {

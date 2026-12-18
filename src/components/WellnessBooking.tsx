@@ -196,10 +196,7 @@ export function WellnessBooking() {
           </p>
         </div>
 
-        <div
-          className="lg:col-span-6 hero-enter"
-          style={{ animationDelay: "140ms" }}
-        >
+        <div className="lg:col-span-6 hero-enter">
           <div className="relative w-full aspect-[16/10] rounded-xl overflow-clip shadow-hero-media bg-pool-tint">
             <SpaceAmbientVideo
               src="/videos/volea-wellness.mp4"

@@ -468,10 +468,7 @@ export function PickleballBooking() {
           </dl>
         </div>
 
-        <div
-          className="lg:col-span-5 hero-enter"
-          style={{ animationDelay: "160ms" }}
-        >
+        <div className="lg:col-span-5 hero-enter">
           <div className="relative w-full aspect-[16/9] rounded-xl overflow-clip shadow-hero-media bg-pool-tint">
             <SpaceAmbientVideo
               src="/videos/volea-courts.mp4"

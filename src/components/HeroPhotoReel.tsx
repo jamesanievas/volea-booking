@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
+import { scheduleAmbientLoad, shouldSkipAmbientVideo } from "@/lib/ambientVideo";
 
 const HERO_CLIPS = [
   {
@@ -23,27 +25,9 @@ const HERO_CLIPS = [
   },
 ] as const;
 
-interface NetworkInformationLike {
-  saveData?: boolean;
-  effectiveType?: string;
-}
-
-function shouldSkipAmbientVideo(): boolean {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return true;
-  }
-  const connection = (
-    navigator as Navigator & { connection?: NetworkInformationLike }
-  ).connection;
-  if (!connection) return false;
-  return (
-    Boolean(connection.saveData) ||
-    connection.effectiveType === "2g" ||
-    connection.effectiveType === "slow-2g"
-  );
-}
-
 export function HeroPhotoReel() {
+  preload(HERO_CLIPS[0].poster, { as: "image", fetchPriority: "high" });
+
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const inViewRef = useRef(false);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -55,12 +39,15 @@ export function HeroPhotoReel() {
     const video = videoRef.current;
     if (!video || shouldSkipAmbientVideo()) return;
 
+    let cancelScheduled: (() => void) | null = null;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return;
         inViewRef.current = entry.isIntersecting;
         if (entry.isIntersecting) {
-          setShouldLoad(true);
+          if (!cancelScheduled) {
+            cancelScheduled = scheduleAmbientLoad(() => setShouldLoad(true));
+          }
           if (video.readyState > 0) {
             void video.play().catch(() => {});
           }
@@ -68,11 +55,14 @@ export function HeroPhotoReel() {
           video.pause();
         }
       },
-      { rootMargin: "160px 0px", threshold: 0.05 },
+      { rootMargin: "0px", threshold: 0.15 },
     );
 
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => {
+      cancelScheduled?.();
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {

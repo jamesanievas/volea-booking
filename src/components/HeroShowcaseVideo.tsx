@@ -10,28 +10,9 @@ import {
   VolumeOffIcon,
   VolumeUpIcon,
 } from "@/components/Icons";
+import { shouldSkipAmbientVideo } from "@/lib/ambientVideo";
 
 const DEFAULT_VOLUME = 0.35;
-
-interface NetworkInformationLike {
-  saveData?: boolean;
-  effectiveType?: string;
-}
-
-function shouldSkipAutoplay(): boolean {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return true;
-  }
-  const connection = (
-    navigator as Navigator & { connection?: NetworkInformationLike }
-  ).connection;
-  if (!connection) return false;
-  return (
-    Boolean(connection.saveData) ||
-    connection.effectiveType === "2g" ||
-    connection.effectiveType === "slow-2g"
-  );
-}
 
 export function HeroShowcaseVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -53,7 +34,7 @@ export function HeroShowcaseVideo() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || shouldSkipAutoplay()) return;
+    if (!video || shouldSkipAmbientVideo()) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {

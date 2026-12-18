@@ -50,10 +50,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div
-            className="lg:col-span-7 hero-enter"
-            style={{ animationDelay: "160ms" }}
-          >
+          <div className="lg:col-span-7 hero-enter">
             <HeroPhotoReel />
           </div>
         </div>

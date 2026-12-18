@@ -153,10 +153,7 @@ export default function CafePage() {
           </dl>
         </div>
 
-        <div
-          className="lg:col-span-7 hero-enter"
-          style={{ animationDelay: "160ms" }}
-        >
+        <div className="lg:col-span-7 hero-enter">
           <div className="relative w-full h-full min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-xl overflow-clip shadow-hero-media bg-court-tint">
             <SpaceAmbientVideo
               src="/videos/volea-cafe.mp4"
