@@ -52,7 +52,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="volea-nav order-3 w-full justify-center md:order-none md:w-auto md:justify-self-center flex flex-wrap items-center gap-0.5 sm:gap-1"
+          className="volea-nav order-3 w-full justify-between sm:justify-center md:order-none md:w-auto md:justify-self-center flex flex-nowrap overflow-x-auto items-center gap-0.5 sm:gap-1"
         >
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
@@ -63,8 +63,8 @@ export function Navbar() {
                 aria-current={isActive ? "page" : undefined}
                 className={
                   isActive
-                    ? "volea-nav-link relative inline-flex items-center px-2 sm:px-2.5 py-1 font-label font-semibold text-[13.5px] sm:text-[14px] text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-full"
-                    : "volea-nav-link relative inline-flex items-center px-2 sm:px-2.5 py-1 font-label font-medium text-[13.5px] sm:text-[14px] text-light-on-surface-variant hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-full"
+                    ? "volea-nav-link relative inline-flex items-center min-h-[36px] px-1.5 sm:px-2.5 py-1 whitespace-nowrap shrink-0 font-label font-semibold text-[13px] sm:text-[14px] text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-full"
+                    : "volea-nav-link relative inline-flex items-center min-h-[36px] px-1.5 sm:px-2.5 py-1 whitespace-nowrap shrink-0 font-label font-medium text-[13px] sm:text-[14px] text-light-on-surface-variant hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-full"
                 }
               >
                 <span aria-hidden="true" className="volea-nav-pill" />

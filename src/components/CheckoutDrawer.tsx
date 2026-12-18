@@ -619,7 +619,7 @@ export function CheckoutDrawer({
                         ? "guest-mobile-prefix guest-mobile-error"
                         : "guest-mobile-prefix"
                     }
-                    className="w-full min-w-0 min-h-[42px] px-2.5 bg-transparent text-brand-navy font-body text-body-sm tabular-nums focus:outline-none"
+                    className="w-full min-w-0 min-h-[44px] px-2.5 bg-transparent text-brand-navy font-body text-body-sm tabular-nums focus:outline-none"
                   />
                 </div>
                 {errors.mobile && (

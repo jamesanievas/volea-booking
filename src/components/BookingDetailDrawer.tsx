@@ -185,7 +185,7 @@ export function BookingDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close booking details"
-            className="min-w-[40px] min-h-[40px] rounded-full bg-light-surface-container volea-btn-secondary text-brand-navy flex items-center justify-center hover:bg-light-surface-container-high"
+            className="min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container volea-btn-secondary text-brand-navy flex items-center justify-center hover:bg-light-surface-container-high"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -241,7 +241,7 @@ export function BookingDetailDrawer({
               <span className="text-light-on-surface-variant">Guest Pass</span>
               <Link
                 href={`/receipt/${currentBooking.code}`}
-                className="inline-flex items-center gap-1 font-label font-semibold text-light-primary hover:underline"
+                className="inline-flex items-center min-h-[28px] py-1 gap-1 font-label font-semibold text-light-primary hover:underline"
               >
                 <span>Open /receipt/{currentBooking.code}</span>
                 <span aria-hidden="true" className="link-arrow">→</span>

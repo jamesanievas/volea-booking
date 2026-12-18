@@ -31,8 +31,8 @@ export function Footer() {
                   href={link.href}
                   className={
                     isActive
-                      ? "font-label text-label-md text-brand-navy"
-                      : "font-label text-label-md text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change"
+                      ? "inline-flex items-center min-h-[28px] py-1 font-label text-label-md text-brand-navy"
+                      : "inline-flex items-center min-h-[28px] py-1 font-label text-label-md text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change"
                   }
                 >
                   {link.label}
@@ -43,8 +43,8 @@ export function Footer() {
               href="/admin"
               className={
                 pathname === "/admin"
-                  ? "font-label text-label-md text-brand-navy"
-                  : "font-label text-label-md text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change"
+                  ? "inline-flex items-center min-h-[28px] py-1 font-label text-label-md text-brand-navy"
+                  : "inline-flex items-center min-h-[28px] py-1 font-label text-label-md text-light-on-surface-variant hover:text-brand-navy transition-colors duration-state-change ease-state-change"
               }
             >
               Demo Admin
@@ -58,10 +58,16 @@ export function Footer() {
             portfolio demo.
           </span>
           <div className="flex items-center gap-4">
-            <Link href="/contact#faq" className="hover:text-brand-navy">
+            <Link
+              href="/contact#faq"
+              className="inline-flex items-center min-h-[28px] py-1 hover:text-brand-navy"
+            >
               FAQ &amp; Weather Policy
             </Link>
-            <Link href="/contact#policies" className="hover:text-brand-navy">
+            <Link
+              href="/contact#policies"
+              className="inline-flex items-center min-h-[28px] py-1 hover:text-brand-navy"
+            >
               Terms &amp; Privacy
             </Link>
           </div>

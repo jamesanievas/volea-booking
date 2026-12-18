@@ -161,7 +161,7 @@ export default function HomePage() {
                 </span>
                 <Link
                   href="/pickleball"
-                  className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+                  className="inline-flex items-center min-h-[28px] py-1 gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
                   <span>Reserve a Court</span>
                   <span aria-hidden="true" className="link-arrow">→</span>
@@ -191,7 +191,7 @@ export default function HomePage() {
                 </span>
                 <Link
                   href="/wellness"
-                  className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+                  className="inline-flex items-center min-h-[28px] py-1 gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
                   <span>Explore the Studio</span>
                   <span aria-hidden="true" className="link-arrow">→</span>
@@ -220,7 +220,7 @@ export default function HomePage() {
                 </span>
                 <Link
                   href="/cafe"
-                  className="inline-flex items-center gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
+                  className="inline-flex items-center min-h-[28px] py-1 gap-1.5 font-label font-semibold text-[14px] text-light-primary hover:underline w-fit"
                 >
                   <span>View Menu</span>
                   <span aria-hidden="true" className="link-arrow">→</span>

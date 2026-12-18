@@ -280,7 +280,7 @@ export function ClubAssistant() {
                       key={prompt}
                       type="button"
                       onClick={() => void sendQuestion(prompt)}
-                      className="px-3 py-1.5 rounded-full bg-light-surface volea-btn-surface hover:bg-court-tint hover:border-court-border text-brand-navy font-label text-[12px] motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change text-left"
+                      className="min-h-[44px] px-3.5 py-2 rounded-full bg-light-surface volea-btn-surface hover:bg-court-tint hover:border-court-border text-brand-navy font-label text-[12px] motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change text-left"
                     >
                       {prompt}
                     </button>
