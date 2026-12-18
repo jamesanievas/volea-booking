@@ -92,7 +92,7 @@ export function CheckoutDrawer({
     const timer = setTimeout(() => {
       setMounted(false);
       triggerRef.current?.focus();
-    }, 300);
+    }, 340);
     return () => clearTimeout(timer);
   }, [open]);
 

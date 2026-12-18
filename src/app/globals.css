@@ -4,11 +4,11 @@
 
 :root {
   --motion-press-in: 100ms;
-  --motion-state-change: 200ms;
-  --motion-surface-enter: 420ms;
-  --motion-surface-exit: 280ms;
-  --motion-reveal: 720ms;
-  --motion-media: 600ms;
+  --motion-state-change: 240ms;
+  --motion-surface-enter: 490ms;
+  --motion-surface-exit: 320ms;
+  --motion-reveal: 840ms;
+  --motion-media: 700ms;
   --ease-fluid: cubic-bezier(0.28, 0.11, 0.32, 1);
   --ease-sheet-exit: cubic-bezier(0.32, 0.72, 0, 1);
   --scrollbar-thumb: #78716c;
@@ -157,10 +157,12 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     0% {
       opacity: 0;
       transform: translate3d(0, -6px, 0);
+      filter: blur(3px);
     }
     100% {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+      filter: blur(0px);
     }
   }
 
@@ -177,7 +179,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 
   .grid-notice-alert {
-    animation: grid-notice-enter 220ms var(--ease-fluid) backwards;
+    animation: grid-notice-enter 260ms var(--ease-fluid) backwards;
   }
 
   .grid-notice-beacon::after {
@@ -191,7 +193,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 
   .selection-tray-card {
-    animation: grid-notice-enter 200ms var(--ease-fluid) backwards;
+    animation: grid-notice-enter 240ms var(--ease-fluid) backwards;
   }
 
   @keyframes demo-foil-sweep {
@@ -292,18 +294,21 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     transition: transform var(--motion-media) var(--ease-fluid);
   }
 
-  /* Composite-only Apple-style glide: even deceleration curve avoids sub-pixel tail stutter */
+  /* Composite-only Apple-style glide with subtle 4px focus-in blur (released on settle) */
   @keyframes fluid-hero-in {
     0% {
       opacity: 0;
       transform: translate3d(0, 20px, 0);
+      filter: blur(4px);
     }
     70% {
       opacity: 1;
+      filter: blur(0px);
     }
     100% {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+      filter: blur(0px);
     }
   }
 
@@ -315,21 +320,24 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     0% {
       opacity: 0;
       transform: scale3d(0.92, 0.92, 1);
+      filter: blur(2px);
     }
     100% {
       opacity: 1;
       transform: scale3d(1, 1, 1);
+      filter: blur(0px);
     }
   }
 
   .slot-check-enter {
-    animation: fluid-slot-check 260ms var(--ease-fluid) backwards;
+    animation: fluid-slot-check 300ms var(--ease-fluid) backwards;
   }
 
   .scroll-reveal[data-revealed="false"] {
     transition: none;
     opacity: 0;
     transform: translate3d(0, 20px, 0);
+    filter: blur(4px);
   }
 
   .scroll-reveal[data-direction="left"][data-revealed="false"] {
@@ -338,10 +346,12 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
 
   .scroll-reveal[data-revealed="true"] {
     transition:
-      opacity 540ms var(--ease-fluid),
-      transform var(--motion-reveal) var(--ease-fluid);
+      opacity 640ms var(--ease-fluid),
+      transform var(--motion-reveal) var(--ease-fluid),
+      filter 640ms var(--ease-fluid);
     opacity: 1;
     transform: translate3d(0, 0, 0);
+    filter: none;
   }
 
   .drawer-panel {
@@ -620,23 +630,27 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
       0 8px 24px rgba(28, 25, 23, 0.06);
     opacity: 0;
     transform: translateY(-4px);
+    filter: blur(3px);
     transition:
       display var(--motion-state-change) var(--ease-fluid),
       overlay var(--motion-state-change) var(--ease-fluid),
       opacity var(--motion-state-change) var(--ease-fluid),
-      transform var(--motion-state-change) var(--ease-fluid);
+      transform var(--motion-state-change) var(--ease-fluid),
+      filter var(--motion-state-change) var(--ease-fluid);
     transition-behavior: allow-discrete;
   }
 
   select:not([multiple]):open::picker(select) {
     opacity: 1;
     transform: translateY(0);
+    filter: none;
   }
 
   @starting-style {
     select:not([multiple]):open::picker(select) {
       opacity: 0;
       transform: translateY(-4px);
+      filter: blur(3px);
     }
   }
 
@@ -712,7 +726,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
 
 /* Navbar hover effects (brand lockup & primary links; AI button excluded) */
 .volea-brand-wordmark {
-  transition: color 220ms var(--ease-fluid);
+  transition: color 260ms var(--ease-fluid);
 }
 
 .volea-brand-aura {
@@ -727,7 +741,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   );
   opacity: 0;
   pointer-events: none;
-  transition: opacity 220ms var(--ease-fluid);
+  transition: opacity 260ms var(--ease-fluid);
 }
 
 .volea-nav-pill {
@@ -738,11 +752,11 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   box-shadow: 0 2px 10px rgba(194, 65, 12, 0.08);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 220ms var(--ease-fluid);
+  transition: opacity 260ms var(--ease-fluid);
 }
 
 .volea-nav-label {
-  transition: color 220ms var(--ease-fluid);
+  transition: color 260ms var(--ease-fluid);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -765,14 +779,14 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .volea-brand-logo {
-    transition: transform 240ms var(--ease-fluid);
+    transition: transform 280ms var(--ease-fluid);
   }
 
   .volea-brand-aura {
     transform: scale(0.85);
     transition:
-      opacity 220ms var(--ease-fluid),
-      transform 240ms var(--ease-fluid);
+      opacity 260ms var(--ease-fluid),
+      transform 280ms var(--ease-fluid);
   }
 
   .volea-brand-link:hover .volea-brand-logo {
@@ -784,14 +798,14 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
   }
 
   .volea-nav-link {
-    transition: transform 220ms var(--ease-fluid);
+    transition: transform 260ms var(--ease-fluid);
   }
 
   .volea-nav-pill {
     transform: scale(0.94);
     transition:
-      opacity 220ms var(--ease-fluid),
-      transform 220ms var(--ease-fluid);
+      opacity 260ms var(--ease-fluid),
+      transform 260ms var(--ease-fluid);
   }
 
   .volea-nav-link:hover {

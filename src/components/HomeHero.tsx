@@ -161,7 +161,7 @@ export function HomeHero() {
                 src={item.image}
                 alt={item.alt}
                 aria-hidden={!isActive}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-state-change ${
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[360ms] ease-state-change ${
                   isActive ? "opacity-100" : "opacity-0 pointer-events-none"
                 }`}
               />

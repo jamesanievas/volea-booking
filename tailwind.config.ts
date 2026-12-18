@@ -212,10 +212,10 @@ const config: Config = {
         "btn-utility": "0 1px 2px rgba(28,25,23,0.06)",
       },
       transitionDuration: {
-        DEFAULT: "200ms",
-        "state-change": "200ms",
-        "surface-enter": "420ms",
-        "surface-exit": "280ms",
+        DEFAULT: "240ms",
+        "state-change": "240ms",
+        "surface-enter": "490ms",
+        "surface-exit": "320ms",
       },
       transitionDelay: {
         "state-change": "0ms",
