@@ -198,10 +198,10 @@ export function HomeHero() {
                     onClick={() => setActive(key)}
                     aria-label={`Show ${PILLARS[key].badgeTitle}`}
                     aria-pressed={isActive}
-                    className={`h-2 rounded-full transition-[width,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                    className={`w-2.5 h-2.5 rounded-full transition-[transform,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                       isActive
-                        ? "w-5 bg-light-primary"
-                        : "w-2 bg-brand-navy/25 hover:bg-brand-navy/45"
+                        ? "bg-light-primary scale-110"
+                        : "bg-brand-navy/25 scale-90 hover:bg-brand-navy/45 hover:scale-100"
                     }`}
                   />
                 );
