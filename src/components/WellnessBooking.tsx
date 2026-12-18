@@ -88,7 +88,8 @@ export function WellnessBooking() {
   const selectedDate =
     wellnessDates.find((d) => d.id === selectedDateId) ?? wellnessDates[0];
 
-  void storageVersion;
+  // Defer localStorage reads until after mount so SSR and initial hydration HTML match
+  const isHydrated = storageVersion > 0;
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
     if (
@@ -281,8 +282,8 @@ export function WellnessBooking() {
             const isSelected = selectedDateId === date.id;
             const availabilityCount =
               mode === "classes"
-                ? getTotalRemainingWellnessSpots(date.id)
-                : getTotalRemainingCoachSlots(date.id);
+                ? getTotalRemainingWellnessSpots(date.id, isHydrated)
+                : getTotalRemainingCoachSlots(date.id, isHydrated);
 
             return (
               <button
@@ -355,9 +356,14 @@ export function WellnessBooking() {
 
           <div className="flex flex-col gap-4">
             {WELLNESS_CLASSES.map((cls, idx) => {
-              const remaining = getRemainingClassSpots(cls.id, selectedDateId);
+              const remaining = getRemainingClassSpots(
+                cls.id,
+                selectedDateId,
+                isHydrated,
+              );
               const taken = Math.max(0, cls.capacity - remaining);
-              const onWaitlist = isOnClassWaitlist(cls.id, selectedDateId);
+              const onWaitlist =
+                isHydrated && isOnClassWaitlist(cls.id, selectedDateId);
               const maxSelectable = Math.min(3, remaining);
               const currentSpots =
                 remaining === 0
@@ -562,7 +568,11 @@ export function WellnessBooking() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {COACHES.map((coach, idx) => {
-              const bookedSlots = getBookedCoachSlots(coach.id, selectedDateId);
+              const bookedSlots = getBookedCoachSlots(
+                coach.id,
+                selectedDateId,
+                isHydrated,
+              );
               const activeSlot = selectedCoachSlots[coach.id];
               const hasValidSelection = Boolean(
                 activeSlot && !bookedSlots.includes(activeSlot),

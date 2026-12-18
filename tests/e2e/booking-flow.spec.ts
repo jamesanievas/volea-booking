@@ -269,4 +269,30 @@ test.describe("Guest booking & receipt E2E", () => {
     ).toHaveCount(0);
     await expect(page.locator("main")).toContainText("slots left");
   });
+
+  test("reloads /wellness after a class booking without React hydration errors", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+
+    await page.goto("/wellness");
+    const firstSelect = page.locator('select[aria-label^="Spots for "]').first();
+    await expect(firstSelect).toBeVisible();
+    await firstSelect.selectOption("1");
+    await page.getByRole("button", { name: /Reserve ₱/i }).first().click();
+
+    const drawer = page.getByRole("dialog", { name: "Guest Booking Checkout" });
+    await drawer.getByLabel("Full Name").fill("Elena Cruz");
+    await drawer.getByLabel(/Email/i).fill("elena@example.com");
+    await drawer.getByLabel(/Mobile/i).fill("+63 917 555 1234");
+    await drawer.getByRole("button", { name: /Proceed to QRPh Payment/i }).click();
+    await drawer.getByRole("button", { name: /Simulate Successful Scan/i }).click();
+    await page.waitForURL(/\/receipt\/VL-\d{4}/);
+
+    await page.goto("/wellness");
+    await page.reload();
+    await expect(page.getByRole("heading", { name: /Classes & 1-on-1 Coaching/i })).toBeVisible();
+    expect(pageErrors).toEqual([]);
+  });
 });

@@ -1111,30 +1111,44 @@ export function getSeededClassBooked(
   return minBooked + (roll % span);
 }
 
-export function getRemainingClassSpots(classId: string, dateId: string): number {
+export function getRemainingClassSpots(
+  classId: string,
+  dateId: string,
+  includeStorage = true,
+): number {
   const cls = WELLNESS_CLASSES.find((c) => c.id === classId);
   if (!cls) return 0;
   const seeded = getSeededClassBooked(classId, dateId, cls.capacity);
-  const dynamic = readStorage()
-    .filter(
-      (b) =>
-        b.kind === "class" &&
-        b.classId === classId &&
-        b.dateId === dateId &&
-        b.status !== "Cancelled / Refunded",
-    )
-    .reduce((sum, b) => sum + (b.spots ?? 0), 0);
+  const dynamic = includeStorage
+    ? readStorage()
+        .filter(
+          (b) =>
+            b.kind === "class" &&
+            b.classId === classId &&
+            b.dateId === dateId &&
+            b.status !== "Cancelled / Refunded",
+        )
+        .reduce((sum, b) => sum + (b.spots ?? 0), 0)
+    : 0;
   return Math.max(0, cls.capacity - seeded - dynamic);
 }
 
-export function getTotalRemainingWellnessSpots(dateId: string): number {
+export function getTotalRemainingWellnessSpots(
+  dateId: string,
+  includeStorage = true,
+): number {
   return WELLNESS_CLASSES.reduce(
-    (sum, cls) => sum + getRemainingClassSpots(cls.id, dateId),
+    (sum, cls) => sum + getRemainingClassSpots(cls.id, dateId, includeStorage),
     0,
   );
 }
 
-export function getBookedCoachSlots(coachId: string, dateId: string): string[] {
+export function getBookedCoachSlots(
+  coachId: string,
+  dateId: string,
+  includeStorage = true,
+): string[] {
+  if (!includeStorage) return [];
   return readStorage()
     .filter(
       (b) =>
@@ -1147,9 +1161,12 @@ export function getBookedCoachSlots(coachId: string, dateId: string): string[] {
     .filter((slot): slot is string => Boolean(slot));
 }
 
-export function getTotalRemainingCoachSlots(dateId: string): number {
+export function getTotalRemainingCoachSlots(
+  dateId: string,
+  includeStorage = true,
+): number {
   return COACHES.reduce((sum, coach) => {
-    const booked = getBookedCoachSlots(coach.id, dateId);
+    const booked = getBookedCoachSlots(coach.id, dateId, includeStorage);
     return sum + coach.slots.filter((slot) => !booked.includes(slot)).length;
   }, 0);
 }
