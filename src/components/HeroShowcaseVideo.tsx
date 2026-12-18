@@ -13,9 +13,31 @@ import {
 
 const DEFAULT_VOLUME = 0.35;
 
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+function shouldSkipAutoplay(): boolean {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return true;
+  }
+  const connection = (
+    navigator as Navigator & { connection?: NetworkInformationLike }
+  ).connection;
+  if (!connection) return false;
+  return (
+    Boolean(connection.saveData) ||
+    connection.effectiveType === "2g" ||
+    connection.effectiveType === "slow-2g"
+  );
+}
+
 export function HeroShowcaseVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const lastVolumeRef = useRef(DEFAULT_VOLUME);
+  const activatedRef = useRef(false);
+  const userPausedRef = useRef(false);
   const [activated, setActivated] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -25,7 +47,39 @@ export function HeroShowcaseVideo() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    video.muted = true;
     video.volume = DEFAULT_VOLUME;
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || shouldSkipAutoplay()) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          if (userPausedRef.current) return;
+          if (!activatedRef.current) {
+            activatedRef.current = true;
+            pendingPlayRef.current = true;
+            setActivated(true);
+          } else if (video.paused) {
+            video
+              .play()
+              .then(() => setPlaying(true))
+              .catch(() => setPlaying(false));
+          }
+        } else if (!video.paused) {
+          video.pause();
+          setPlaying(false);
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -43,7 +97,9 @@ export function HeroShowcaseVideo() {
   function ensureActivatedAndPlay() {
     const video = videoRef.current;
     if (!video) return;
-    if (!activated) {
+    userPausedRef.current = false;
+    if (!activatedRef.current) {
+      activatedRef.current = true;
       pendingPlayRef.current = true;
       setActivated(true);
       return;
@@ -57,9 +113,10 @@ export function HeroShowcaseVideo() {
   function togglePlayback() {
     const video = videoRef.current;
     if (!video) return;
-    if (!activated || video.paused) {
+    if (!activatedRef.current || video.paused) {
       ensureActivatedAndPlay();
     } else {
+      userPausedRef.current = true;
       video.pause();
       setPlaying(false);
     }

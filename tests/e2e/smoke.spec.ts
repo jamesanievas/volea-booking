@@ -94,7 +94,7 @@ test.describe("Phase 0+1 smoke navigation", () => {
     expect(errors).toEqual([]);
   });
 
-  test("defers launch film download until interaction and adjusts audio via volume slider and mute toggle", async ({
+  test("defers launch film download until scrolled into view, autoplays muted, and adjusts audio via volume slider and mute toggle", async ({
     page,
   }) => {
     const launchVideoRequests: string[] = [];
@@ -110,11 +110,22 @@ test.describe("Phase 0+1 smoke navigation", () => {
       'video[aria-label^="Volea club showcase film"]',
     );
     const slider = page.getByRole("slider", { name: "Launch film volume" });
-    await slider.scrollIntoViewIfNeeded();
 
+    // Before scrolling to the showcase section, the video must not be fetched.
+    expect(launchVideoRequests).toEqual([]);
+    await expect(video.locator("source")).toHaveCount(0);
+
+    await video.scrollIntoViewIfNeeded();
+
+    await expect(video.locator("source")).toHaveAttribute(
+      "src",
+      "/videos/volea-launch.mp4",
+    );
+    await expect
+      .poll(() => launchVideoRequests.length)
+      .toBeGreaterThan(0);
     await expect(slider).toHaveValue("0");
     expect(await video.evaluate((el: HTMLVideoElement) => el.muted)).toBe(true);
-    expect(launchVideoRequests).toEqual([]);
 
     await page.getByRole("button", { name: "Unmute launch film" }).click();
     await expect(slider).toHaveValue("35");
