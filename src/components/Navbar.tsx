@@ -28,8 +28,8 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-full py-3 bg-transparent">
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 -z-10 bg-light-background/85 backdrop-blur-md border-b border-brand-navy/[0.08] transition-opacity duration-state-change ease-surface-enter ${
-          scrolled ? "opacity-100" : "opacity-0"
+        className={`pointer-events-none absolute inset-0 -z-10 bg-light-background/85 border-b border-brand-navy/[0.08] transition-opacity duration-state-change ease-surface-enter ${
+          scrolled ? "opacity-100 backdrop-blur-md" : "opacity-0"
         }`}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-y-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6">

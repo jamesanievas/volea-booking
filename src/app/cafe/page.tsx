@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SpaceAmbientVideo } from "@/components/SpaceAmbientVideo";
@@ -195,12 +196,12 @@ export default function CafePage() {
                       sig.bgTone === "tint" ? "bg-court-tint" : "bg-pool-tint"
                     }`}
                   >
-                    <img
+                    <Image
                       src={sig.image}
                       alt={sig.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover block card-media-zoom"
+                      fill
+                      sizes="(max-width: 768px) 92vw, 33vw"
+                      className="object-cover block card-media-zoom"
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-navy/85 backdrop-blur-sm font-label font-semibold text-[11px] tracking-[0.04em] text-light-inverse-primary tabular-nums">
                       0{idx + 1}
@@ -286,13 +287,13 @@ export default function CafePage() {
             id={espressoSection.id}
             className="scroll-mt-32 md:scroll-mt-24 bg-light-surface rounded-xl overflow-clip shadow-elevated-card grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-4 aspect-[4/3] lg:aspect-auto bg-pool-tint">
-              <img
+            <div className="relative lg:col-span-4 aspect-[4/3] lg:aspect-auto bg-pool-tint">
+              <Image
                 src={espressoSection.image}
                 alt={espressoSection.alt}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover block"
+                fill
+                sizes="(max-width: 1024px) 94vw, 33vw"
+                className="object-cover block"
               />
             </div>
 
@@ -340,13 +341,13 @@ export default function CafePage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-7 aspect-[16/9] lg:aspect-[21/9] bg-pool-tint">
-                <img
+              <div className="relative lg:col-span-7 aspect-[16/9] lg:aspect-[21/9] bg-pool-tint">
+                <Image
                   src={hydrationSection.image}
                   alt={hydrationSection.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover block"
+                  fill
+                  sizes="(max-width: 1024px) 94vw, 58vw"
+                  className="object-cover block"
                 />
               </div>
             </div>
@@ -368,13 +369,13 @@ export default function CafePage() {
             id={mealsSection.id}
             className="scroll-mt-32 md:scroll-mt-24 bg-pool-tint rounded-xl overflow-clip shadow-elevated-card grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-5 aspect-[4/3] lg:aspect-auto lg:order-last bg-court-tint">
-              <img
+            <div className="relative lg:col-span-5 aspect-[4/3] lg:aspect-auto lg:order-last bg-court-tint">
+              <Image
                 src={mealsSection.image}
                 alt={mealsSection.alt}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover block"
+                fill
+                sizes="(max-width: 1024px) 94vw, 42vw"
+                className="object-cover block"
               />
             </div>
 

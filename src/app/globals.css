@@ -370,7 +370,7 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
       transparent 100%
     );
     transform: translateX(-140%) skewX(-22deg);
-    animation: ai-btn-sheen 4.5s var(--ease-fluid) infinite;
+    animation: ai-btn-sheen 2.4s var(--ease-fluid) 1;
   }
 
   .link-arrow {
@@ -417,17 +417,14 @@ a:not(.cta-pill-motion):not([class*="rounded-full"]):not([class*="rounded-btn"])
     transition: none;
     opacity: 0;
     transform: translate3d(0, 20px, 0);
-    filter: blur(4px);
   }
 
   .scroll-reveal[data-revealed="true"] {
     transition:
-      opacity 640ms var(--ease-fluid),
-      transform var(--motion-reveal) var(--ease-fluid),
-      filter 640ms var(--ease-fluid);
+      opacity 540ms var(--ease-fluid),
+      transform 640ms var(--ease-fluid);
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: none;
   }
 
   .drawer-panel {

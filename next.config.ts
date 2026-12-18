@@ -6,7 +6,7 @@ export default function nextConfig(phase: string): NextConfig {
     // Keep dev artifacts separate so `next build` doesn't wipe a running `next dev` server.
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
     images: {
-      unoptimized: true,
+      formats: ["image/avif", "image/webp"],
     },
     async headers() {
       const mediaCache = [
