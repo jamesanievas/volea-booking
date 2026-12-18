@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { POST as assistantPost } from "@/app/api/assistant/route";
 import {
   buildClubSystemPrompt,
   buildFallbackReply,
@@ -92,5 +93,38 @@ describe("Volea Club Assistant helpers (TDD)", () => {
 
     // Original IP resets after window passes
     expect(checkRateLimit("1.2.3.4", { now: start + 61_000, limit: 2, windowMs: 60_000, store }).allowed).toBe(true);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it("passes an AbortSignal timeout to Gemini and falls back cleanly on timeout (M-02)", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(
+      async (_url, init) => {
+        expect(init?.signal).toBeInstanceOf(AbortSignal);
+        throw new DOMException("The operation was aborted", "TimeoutError");
+      },
+    );
+
+    const req = new Request("http://localhost:3005/api/assistant", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-forwarded-for": "10.0.0.99",
+      },
+      body: JSON.stringify({ message: "What are your court rates?" }),
+    });
+
+    const res = await assistantPost(req);
+    const data = (await res.json()) as { reply?: string; mode?: string };
+
+    expect(res.status).toBe(200);
+    expect(data.mode).toBe("faq-fallback");
+    expect(data.reply).toContain("₱650/hr");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

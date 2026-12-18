@@ -7,6 +7,7 @@ import {
 } from "@/lib/assistant";
 
 const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"] as const;
+const GEMINI_TIMEOUT_MS = 6_000;
 
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -78,17 +79,24 @@ export async function POST(request: Request) {
     let lastReason = "";
 
     for (const model of GEMINI_MODELS) {
-      const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey,
+      let geminiRes: Response;
+      try {
+        geminiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey,
+            },
+            body: payload,
+            signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
           },
-          body: payload,
-        },
-      );
+        );
+      } catch (err) {
+        console.error(`[assistant] Gemini ${model} timed out or failed:`, err);
+        continue;
+      }
 
       if (geminiRes.ok) {
         const data = (await geminiRes.json()) as {

@@ -97,6 +97,7 @@ export function ClubAssistant() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, history }),
+        signal: AbortSignal.timeout(15_000),
       });
 
       const data = (await res.json()) as { reply?: string; error?: string };
