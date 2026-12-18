@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type FormEvent, useEffect, useRef, useState } from "react";
-import { CloseIcon, LockIcon } from "@/components/Icons";
+import { type FormEvent, useEffect, useState } from "react";
+import { CloseIcon, LockIcon, QrPlaceholderSvg } from "@/components/Icons";
+import { useDrawerDialog } from "@/lib/useDrawerDialog";
 import {
   createBooking,
   formatPhMobileLocal,
@@ -50,11 +51,7 @@ export function CheckoutDrawer({
   selection,
 }: CheckoutDrawerProps) {
   const router = useRouter();
-  const panelRef = useRef<HTMLElement | null>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
-
-  const [mounted, setMounted] = useState(open);
-  const [visible, setVisible] = useState(false);
+  const { mounted, visible, panelRef } = useDrawerDialog({ open, onClose });
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -74,66 +71,6 @@ export function CheckoutDrawer({
     }, 1000);
     return () => clearInterval(id);
   }, [open]);
-
-  useEffect(() => {
-    if (open) {
-      triggerRef.current = document.activeElement as HTMLElement | null;
-      setMounted(true);
-      let raf2 = 0;
-      const raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => setVisible(true));
-      });
-      return () => {
-        cancelAnimationFrame(raf1);
-        cancelAnimationFrame(raf2);
-      };
-    }
-    setVisible(false);
-    const timer = setTimeout(() => {
-      setMounted(false);
-      triggerRef.current?.focus();
-    }, 340);
-    return () => clearTimeout(timer);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open || !mounted) return;
-
-    const panel = panelRef.current;
-    const focusableSelector =
-      'a[href], button:not([disabled]), input:not([disabled]):not(.sr-only), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    const focusables = panel
-      ? Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector))
-      : [];
-    focusables[0]?.focus({ preventScroll: true });
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key === "Tab" && panel) {
-        const items = Array.from(
-          panel.querySelectorAll<HTMLElement>(focusableSelector),
-        );
-        if (items.length === 0) return;
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open, mounted, onClose]);
 
   function handleProceedToGateway(e: FormEvent) {
     e.preventDefault();
@@ -191,6 +128,7 @@ export function CheckoutDrawer({
       };
       apiCode = data.code;
       apiPaymentRef = data.paymentRef;
+      // shortcut: client-triggered demo webhook with offline fallback; Phase 2 verifies real PayMongo/Xendit server webhook HMAC
     } catch {
       // Fallback to local demo code if offline
     } finally {
@@ -352,33 +290,10 @@ export function CheckoutDrawer({
               </p>
 
               <div className="w-40 h-40 rounded-lg bg-light-surface border border-light-outline-variant p-3 flex items-center justify-center shadow-compact-card">
-                <svg
-                  viewBox="0 0 64 64"
+                <QrPlaceholderSvg
                   className="w-full h-full text-brand-navy"
-                  fill="currentColor"
-                  role="img"
-                  aria-label={`Dynamic ${paymentMethod} Payment Code`}
-                >
-                  <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                  <rect x="9" y="9" width="8" height="8" />
-                  <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                  <rect x="47" y="9" width="8" height="8" />
-                  <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-                  <rect x="9" y="47" width="8" height="8" />
-                  <rect x="28" y="6" width="6" height="6" />
-                  <rect x="28" y="16" width="6" height="6" />
-                  <rect x="6" y="28" width="6" height="6" />
-                  <rect x="16" y="28" width="10" height="6" />
-                  <rect x="30" y="28" width="8" height="8" />
-                  <rect x="44" y="28" width="6" height="6" />
-                  <rect x="54" y="28" width="6" height="6" />
-                  <rect x="28" y="42" width="6" height="6" />
-                  <rect x="38" y="42" width="8" height="6" />
-                  <rect x="50" y="42" width="10" height="6" />
-                  <rect x="28" y="52" width="10" height="8" />
-                  <rect x="44" y="52" width="6" height="8" />
-                  <rect x="54" y="52" width="6" height="8" />
-                </svg>
+                  ariaLabel={`Dynamic ${paymentMethod} Payment Code`}
+                />
               </div>
 
               <span className="font-body text-[12px] text-light-on-surface-variant">

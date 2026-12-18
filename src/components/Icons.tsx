@@ -29,14 +29,6 @@ export function SparklesIcon(props: IconProps) {
   );
 }
 
-export function ChatBubbleIcon(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </BaseIcon>
-  );
-}
-
 export function CloseIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>
@@ -97,16 +89,6 @@ export function ClockIcon(props: IconProps) {
   );
 }
 
-export function UploadIcon(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="17 8 12 3 7 8" />
-      <line x1="12" y1="3" x2="12" y2="15" />
-    </BaseIcon>
-  );
-}
-
 export function VolumeOffIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>
@@ -153,5 +135,45 @@ export function SearchIcon(props: IconProps) {
       <circle cx="11" cy="11" r="7" />
       <line x1="21" y1="21" x2="16.65" y2="16.65" />
     </BaseIcon>
+  );
+}
+
+// shortcut: decorative non-scannable QR placeholder in Phase 1 demo; replace with real QRPh payload generator in Phase 2
+export function QrPlaceholderSvg({
+  className,
+  ariaLabel,
+}: {
+  className?: string;
+  ariaLabel?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className={className}
+      fill="currentColor"
+      role={ariaLabel ? "img" : undefined}
+      aria-label={ariaLabel}
+      aria-hidden={ariaLabel ? undefined : true}
+    >
+      <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+      <rect x="9" y="9" width="8" height="8" />
+      <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+      <rect x="47" y="9" width="8" height="8" />
+      <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+      <rect x="9" y="47" width="8" height="8" />
+      <rect x="28" y="6" width="6" height="6" />
+      <rect x="28" y="16" width="6" height="6" />
+      <rect x="6" y="28" width="6" height="6" />
+      <rect x="16" y="28" width="10" height="6" />
+      <rect x="30" y="28" width="8" height="8" />
+      <rect x="44" y="28" width="6" height="6" />
+      <rect x="54" y="28" width="6" height="6" />
+      <rect x="28" y="42" width="6" height="6" />
+      <rect x="38" y="42" width="8" height="6" />
+      <rect x="50" y="42" width="10" height="6" />
+      <rect x="28" y="52" width="10" height="8" />
+      <rect x="44" y="52" width="6" height="8" />
+      <rect x="54" y="52" width="6" height="8" />
+    </svg>
   );
 }

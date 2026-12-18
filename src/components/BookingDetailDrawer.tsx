@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useDrawerDialog } from "@/lib/useDrawerDialog";
 import { CloseIcon } from "@/components/Icons";
 import {
   type BookingRecord,
@@ -39,86 +40,27 @@ export function BookingDetailDrawer({
   const [showCancelBox, setShowCancelBox] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(Boolean(booking));
-  const [visible, setVisible] = useState(false);
   const [activeBooking, setActiveBooking] = useState<BookingRecord | null>(
     booking,
   );
-  const triggerRef = useRef<HTMLElement | null>(null);
-  const panelRef = useRef<HTMLElement | null>(null);
-  const wasOpenRef = useRef(false);
+  const { mounted, visible, panelRef } = useDrawerDialog({
+    open: Boolean(booking),
+    onClose,
+  });
 
   useEffect(() => {
     if (booking) {
-      if (!wasOpenRef.current) {
-        triggerRef.current = document.activeElement as HTMLElement | null;
-      }
-      wasOpenRef.current = true;
       setActiveBooking(booking);
-      setMounted(true);
-      let raf2 = 0;
-      const raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => setVisible(true));
-      });
-      return () => {
-        cancelAnimationFrame(raf1);
-        cancelAnimationFrame(raf2);
-      };
-    }
-    if (!wasOpenRef.current) return;
-    wasOpenRef.current = false;
-    setVisible(false);
-    const timer = setTimeout(() => {
-      setMounted(false);
+    } else if (!mounted) {
       setActiveBooking(null);
-      triggerRef.current?.focus();
-    }, 340);
-    return () => clearTimeout(timer);
-  }, [booking]);
+    }
+  }, [booking, mounted]);
 
   useEffect(() => {
     setShowCancelBox(false);
     setCancelReason("");
     setActionError(null);
   }, [booking?.code]);
-
-  useEffect(() => {
-    if (!booking || !mounted) return;
-    const panel = panelRef.current;
-    const focusableSelector =
-      'a[href], button:not([disabled]), input:not([disabled]):not(.sr-only), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    const initialFocusables = panel
-      ? Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector))
-      : [];
-    initialFocusables[0]?.focus({ preventScroll: true });
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key === "Tab" && panel) {
-        const items = Array.from(
-          panel.querySelectorAll<HTMLElement>(focusableSelector),
-        );
-        if (items.length === 0) return;
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (
-          !panel.contains(document.activeElement) ||
-          (!e.shiftKey && document.activeElement === last)
-        ) {
-          e.preventDefault();
-          first.focus();
-        } else if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [booking, mounted, onClose]);
 
   if (!mounted || !activeBooking) return null;
 

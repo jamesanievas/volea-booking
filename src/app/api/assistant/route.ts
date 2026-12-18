@@ -9,6 +9,7 @@ import {
 const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"] as const;
 const GEMINI_TIMEOUT_MS = 6_000;
 
+// shortcut: reads x-forwarded-for before x-real-ip (spoofable outside a trusted proxy); bind to platform-verified IP / Vercel Firewall in production
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();

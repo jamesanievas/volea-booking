@@ -18,11 +18,11 @@ import {
   calculateCoachTotal,
   COACHES,
   formatPhp,
+  getBookingDates,
   getBookedCoachSlots,
   getRemainingClassSpots,
   getTotalRemainingCoachSlots,
   getTotalRemainingWellnessSpots,
-  getWellnessDates,
   isOnClassWaitlist,
   joinClassWaitlist,
   WELLNESS_CLASSES,
@@ -60,7 +60,7 @@ function getStartTimeLabel(timeLabel: string): string {
 }
 
 export function WellnessBooking() {
-  const wellnessDates = useMemo(() => getWellnessDates(7), []);
+  const wellnessDates = useMemo(() => getBookingDates(7), []);
   const [mode, setMode] = useState<"classes" | "coaches">("classes");
   const [selectedDateId, setSelectedDateId] = useState<string>(
     wellnessDates[0].id,

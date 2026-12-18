@@ -148,18 +148,13 @@ export interface WaitlistEntry {
 export const STORAGE_KEY = "volea_demo_bookings_v1";
 export const OVERRIDE_STORAGE_KEY = "volea_demo_booking_overrides_v1";
 export const ADMIN_SESSION_KEY = "volea_demo_admin_session_v1";
+// shortcut: client-side demo passcode in sessionStorage; replace with server-verified Supabase Auth before live launch
 export const DEMO_ADMIN_PASSCODE = "VOLEA-2026";
 export const WAITLIST_STORAGE_KEY = "volea_demo_waitlist_v1";
-export const MAX_PROOF_BYTES = 5 * 1024 * 1024;
 export const MAX_COURT_HOURS = 4;
 export const MAX_PADDLE_RENTALS = 4;
 export const PADDLE_RENTAL_PHP = 150;
 export const HOLD_DURATION_SECONDS = 10 * 60;
-export const ALLOWED_PROOF_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-]);
 
 export const CLUB_CONTACT = {
   address: "18 Clubhouse Drive, Barangay Plaza Aldea, Tanay, Rizal 1980 (Concept Location)",
@@ -167,10 +162,6 @@ export const CLUB_CONTACT = {
   cafeHours: "Daily, 6:30 AM – 9:30 PM",
   phone: "Demo line · +63 (2) 0000-0000",
   email: "demo@volea-concept.example",
-  instagramLabel: "@volea.concept (demo)",
-  facebookLabel: "Volea Club Demo",
-  qrAccountName: "Volea Demo Account (Concept Only)",
-  qrAccountNumber: "0900 000 0000",
 } as const;
 
 export const CLUB_SPECS = {
@@ -310,16 +301,8 @@ export function getBookingDates(
   return result;
 }
 
-export function getWellnessDates(
-  days = 7,
-  now: Date = new Date(),
-): BookingDate[] {
-  return getBookingDates(days, now);
-}
-
-// Live snapshots for callers that only need default ranges
+// Live snapshot for callers that only need default 14-day range
 export const BOOKING_DATES: BookingDate[] = getBookingDates(14);
-export const WELLNESS_DATES: BookingDate[] = getWellnessDates(7);
 
 export function isPastManilaSlot(
   dateId: string,
@@ -731,15 +714,6 @@ export function calculateCoachTotal(hours: number, pricePerHour = 1400): Deposit
   return splitDeposit(hours * pricePerHour);
 }
 
-export function areHoursContiguous(hours: number[]): boolean {
-  if (hours.length <= 1) return true;
-  const sorted = [...hours].sort((a, b) => a - b);
-  for (let i = 1; i < sorted.length; i++) {
-    if (sorted[i] !== sorted[i - 1] + 1) return false;
-  }
-  return true;
-}
-
 export function toggleCourtSlot(
   currentHours: number[],
   clickedHour: number,
@@ -877,6 +851,7 @@ export function generatePaymentRef(method: PaymentMethod = "QRPh"): string {
   return `${prefix}-${suffix}`;
 }
 
+// shortcut: Phase 1 demo localStorage persistence (single-browser, no concurrency lock); replace with Supabase Postgres in Phase 2
 function readStorage(): BookingRecord[] {
   if (typeof globalThis.localStorage === "undefined") return [];
   try {
@@ -1042,10 +1017,7 @@ export function updateBookingStatus(
   return { ok: true, booking: updated };
 }
 
-export function getStoredBookings(): BookingRecord[] {
-  return readStorage();
-}
-
+// shortcut: Math.random 4-digit code (9,000 namespace); replace with DB sequence or crypto ID in Phase 2
 export function generateBookingCode(existingCodes: Set<string>): string {
   for (let attempt = 0; attempt < 100; attempt++) {
     const num = Math.floor(1000 + Math.random() * 9000);
@@ -1111,17 +1083,7 @@ export function getReservedCourtHours(courtId: string, dateId: string): number[]
   return Array.from(new Set([...seeded, ...dynamic])).sort((a, b) => a - b);
 }
 
-export function getAvailableCourtSlotCount(
-  courtId: string,
-  dateId: string,
-  now: Date = new Date(),
-): number {
-  const reserved = new Set(getReservedCourtHours(courtId, dateId));
-  return COURT_HOURS.filter(
-    (h) => !reserved.has(h) && !isPastManilaSlot(dateId, h, now),
-  ).length;
-}
-
+// shortcut: deterministic FNV-1a hash fabricates demo class occupancy; replace with live DB query in Phase 2
 export function getSeededClassBooked(
   classId: string,
   dateId: string,

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
-import { CalendarIcon, SearchIcon } from "@/components/Icons";
+import { CalendarIcon, QrPlaceholderSvg, SearchIcon } from "@/components/Icons";
 import {
   type BookingRecord,
   buildBookingIcs,
@@ -183,33 +183,10 @@ export function ReceiptView({ code }: { code: string }) {
           </div>
 
           <div className="w-28 h-28 rounded-btn bg-light-surface-container-low border border-light-outline-variant p-2.5 shrink-0 flex items-center justify-center">
-            <svg
-              viewBox="0 0 64 64"
+            <QrPlaceholderSvg
               className="w-full h-full text-brand-navy"
-              fill="currentColor"
-              role="img"
-              aria-label={`Check-in QR Code for ${booking.code}`}
-            >
-              <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-              <rect x="9" y="9" width="8" height="8" />
-              <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-              <rect x="47" y="9" width="8" height="8" />
-              <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
-              <rect x="9" y="47" width="8" height="8" />
-              <rect x="28" y="6" width="6" height="6" />
-              <rect x="28" y="16" width="6" height="6" />
-              <rect x="6" y="28" width="6" height="6" />
-              <rect x="16" y="28" width="10" height="6" />
-              <rect x="30" y="28" width="8" height="8" />
-              <rect x="44" y="28" width="6" height="6" />
-              <rect x="54" y="28" width="6" height="6" />
-              <rect x="28" y="42" width="6" height="6" />
-              <rect x="38" y="42" width="8" height="6" />
-              <rect x="50" y="42" width="10" height="6" />
-              <rect x="28" y="52" width="10" height="8" />
-              <rect x="44" y="52" width="6" height="8" />
-              <rect x="54" y="52" width="6" height="8" />
-            </svg>
+              ariaLabel={`Check-in QR Code for ${booking.code}`}
+            />
           </div>
         </div>
 

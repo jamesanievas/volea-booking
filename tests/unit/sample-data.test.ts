@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { GET as availabilityGet } from "@/app/api/availability/route";
 import { POST as bookingsPost } from "@/app/api/bookings/route";
 import {
-  areHoursContiguous,
   buildBookingIcs,
   calculateClassTotal,
   calculateCoachTotal,
@@ -169,8 +168,6 @@ describe("Court slot selection & edge cases", () => {
     expect(toggleCourtSlot([16], 16, [18])).toEqual([]);
     // Caps at 4 hours
     expect(toggleCourtSlot([6, 8, 10, 12], 14, [])).toEqual([6, 8, 10, 12]);
-    expect(areHoursContiguous([16, 17, 18])).toBe(true);
-    expect(areHoursContiguous([17, 19])).toBe(false);
   });
 
   it("ignores clicks on already-reserved hours", () => {
