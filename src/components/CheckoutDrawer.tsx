@@ -510,6 +510,9 @@ export function CheckoutDrawer({
                   }
                 }}
                 aria-invalid={Boolean(errors.fullName)}
+                aria-describedby={
+                  errors.fullName ? "guest-name-error" : undefined
+                }
                 className={`w-full min-h-[44px] px-3.5 rounded-btn border bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0 ${
                   errors.fullName
                     ? "border-light-error"
@@ -517,7 +520,11 @@ export function CheckoutDrawer({
                 }`}
               />
               {errors.fullName && (
-                <span className="font-body text-[12px] text-light-error">
+                <span
+                  id="guest-name-error"
+                  role="alert"
+                  className="font-body text-[12px] text-light-error"
+                >
                   {errors.fullName}
                 </span>
               )}
@@ -548,6 +555,9 @@ export function CheckoutDrawer({
                     }
                   }}
                   aria-invalid={Boolean(errors.email)}
+                  aria-describedby={
+                    errors.email ? "guest-email-error" : undefined
+                  }
                   className={`w-full min-h-[44px] px-3.5 rounded-btn border bg-light-surface text-brand-navy font-body text-body-sm focus:outline-none focus:border-light-primary focus:ring-0 ${
                     errors.email
                       ? "border-light-error"
@@ -555,7 +565,11 @@ export function CheckoutDrawer({
                   }`}
                 />
                 {errors.email && (
-                  <span className="font-body text-[12px] text-light-error">
+                  <span
+                    id="guest-email-error"
+                    role="alert"
+                    className="font-body text-[12px] text-light-error"
+                  >
                     {errors.email}
                   </span>
                 )}
@@ -611,6 +625,7 @@ export function CheckoutDrawer({
                 {errors.mobile && (
                   <span
                     id="guest-mobile-error"
+                    role="alert"
                     className="font-body text-[12px] text-light-error"
                   >
                     {errors.mobile}

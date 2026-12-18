@@ -42,6 +42,15 @@ test.describe("Volea AI Club Assistant", () => {
       "Courts are open daily 6:00 AM – 10:00 PM at ₱650/hr off-peak and ₱850/hr prime.",
     );
 
+    // Focus stays trapped inside the modal dialog across repeated Tab presses (M-08)
+    for (let i = 0; i < 6; i += 1) {
+      await page.keyboard.press("Tab");
+      const inside = await dialog.evaluate((el) =>
+        el.contains(document.activeElement),
+      );
+      expect(inside).toBe(true);
+    }
+
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });

@@ -70,10 +70,19 @@ test.describe("Guest booking & receipt E2E", () => {
     await expect(drawer).toContainText("Concept demo");
     await expect(drawer).toContainText(/Hold \d{2}:\d{2}/);
 
-    // Blank submission shows inline errors and stays in drawer
+    // Blank submission shows inline errors with role="alert" and aria-describedby (M-09)
     await drawer
       .getByRole("button", { name: /Proceed to QRPh Payment/i })
       .click();
+    await expect(drawer.getByRole("alert")).toHaveCount(3);
+    await expect(drawer.getByLabel("Full Name")).toHaveAttribute(
+      "aria-describedby",
+      "guest-name-error",
+    );
+    await expect(drawer.getByLabel(/Email/i)).toHaveAttribute(
+      "aria-describedby",
+      "guest-email-error",
+    );
     await expect(drawer).toContainText("Enter your full name.");
     await expect(drawer).toContainText("Enter a valid email address");
 

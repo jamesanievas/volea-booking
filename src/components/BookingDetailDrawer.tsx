@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CloseIcon } from "@/components/Icons";
 import {
   type BookingRecord,
@@ -44,9 +44,16 @@ export function BookingDetailDrawer({
   const [activeBooking, setActiveBooking] = useState<BookingRecord | null>(
     booking,
   );
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     if (booking) {
+      if (!wasOpenRef.current) {
+        triggerRef.current = document.activeElement as HTMLElement | null;
+      }
+      wasOpenRef.current = true;
       setActiveBooking(booking);
       setMounted(true);
       let raf2 = 0;
@@ -58,10 +65,13 @@ export function BookingDetailDrawer({
         cancelAnimationFrame(raf2);
       };
     }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
     setVisible(false);
     const timer = setTimeout(() => {
       setMounted(false);
       setActiveBooking(null);
+      triggerRef.current?.focus();
     }, 340);
     return () => clearTimeout(timer);
   }, [booking]);
@@ -73,13 +83,42 @@ export function BookingDetailDrawer({
   }, [booking?.code]);
 
   useEffect(() => {
-    if (!booking) return;
+    if (!booking || !mounted) return;
+    const panel = panelRef.current;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]):not(.sr-only), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const initialFocusables = panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector))
+      : [];
+    initialFocusables[0]?.focus({ preventScroll: true });
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && panel) {
+        const items = Array.from(
+          panel.querySelectorAll<HTMLElement>(focusableSelector),
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (
+          !panel.contains(document.activeElement) ||
+          (!e.shiftKey && document.activeElement === last)
+        ) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [booking, onClose]);
+  }, [booking, mounted, onClose]);
 
   if (!mounted || !activeBooking) return null;
 
@@ -121,6 +160,7 @@ export function BookingDetailDrawer({
         }`}
       />
       <aside
+        ref={panelRef}
         data-open={visible ? "true" : "false"}
         className="drawer-panel relative z-10 w-full max-w-[500px] h-full bg-light-surface border-l border-light-outline-variant shadow-hero-media flex flex-col overflow-hidden"
       >
