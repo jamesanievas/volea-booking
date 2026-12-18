@@ -91,7 +91,7 @@ export default function HomePage() {
         <ScrollReveal>
           <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
             <div className="flex flex-col items-center text-center gap-3 max-w-2xl mx-auto">
-              <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary">
+              <span className="font-label font-semibold text-[14px] uppercase tracking-[0.06em] text-light-primary-container">
                 Inside Volea
               </span>
               <h2 className="font-display font-bold text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] text-brand-navy text-balance">

@@ -387,7 +387,7 @@ export function AdminDashboard() {
             </div>
 
             <div className="relative min-w-[240px] flex-1 max-w-xs">
-              <SearchIcon className="w-4 h-4 text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <SearchIcon className="w-4 h-4 text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
@@ -477,7 +477,7 @@ export function AdminDashboard() {
                       <td className="py-3 pr-4">
                         <div className="flex flex-col">
                           <span className="font-medium">{b.guestName}</span>
-                          <span className="text-[11px] text-light-outline">
+                          <span className="text-[11px] text-light-on-surface-variant">
                             {b.paymentMethod} · {b.paymentRef}
                           </span>
                         </div>
@@ -490,7 +490,7 @@ export function AdminDashboard() {
                         <span className="font-semibold">
                           {formatPhp(b.depositPhp)}
                         </span>
-                        <span className="text-light-outline">
+                        <span className="text-light-on-surface-variant">
                           {" "}
                           / {formatPhp(b.venueBalancePhp)}
                         </span>

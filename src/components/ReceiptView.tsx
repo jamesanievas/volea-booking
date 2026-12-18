@@ -155,7 +155,7 @@ export function ReceiptView({ code }: { code: string }) {
               />
               {booking.status}
             </span>
-            <span className="font-label font-medium text-[13px] text-light-outline">
+            <span className="font-label font-medium text-[13px] text-light-on-surface-variant">
               Digital Guest Pass
             </span>
           </div>
@@ -282,7 +282,7 @@ export function ReceiptView({ code }: { code: string }) {
           </Link>
         </div>
 
-        <p className="font-body text-[12px] leading-[1.45] text-light-outline pt-4 border-t border-light-outline-variant">
+        <p className="font-body text-[12px] leading-[1.45] text-light-on-surface-variant pt-4 border-t border-light-outline-variant">
           Free rescheduling or deposit credit up to 24 hours before your
           session. Present this pass at reception upon arrival.
         </p>

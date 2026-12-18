@@ -269,7 +269,7 @@ export function WellnessBooking() {
             </button>
           </div>
 
-          <span className="font-label text-[13px] text-light-outline tabular-nums">
+          <span className="font-label text-[13px] text-light-on-surface-variant tabular-nums">
             {mode === "classes"
               ? "40% QRPh deposit · Balance at studio desk"
               : "1-hour private session · Studio or court bay included"}
@@ -313,7 +313,7 @@ export function WellnessBooking() {
                   </span>
                   <span
                     className={`font-label text-[11px] ${
-                      isSelected ? "text-white/70" : "text-light-outline"
+                      isSelected ? "text-white/70" : "text-light-on-surface-variant"
                     }`}
                   >
                     {date.monthShort}
@@ -328,7 +328,7 @@ export function WellnessBooking() {
                 </span>
                 <span
                   className={`font-label text-[11px] ${
-                    isSelected ? "text-white/80" : "text-light-outline"
+                    isSelected ? "text-white/80" : "text-light-on-surface-variant"
                   }`}
                 >
                   {availabilityCount}{" "}
@@ -381,7 +381,7 @@ export function WellnessBooking() {
                           <div className="font-display font-bold text-[22px] leading-tight tracking-[-0.02em] text-brand-navy">
                             {getStartTimeLabel(cls.timeLabel)}
                           </div>
-                          <div className="font-label text-[12px] text-light-outline mt-0.5">
+                          <div className="font-label text-[12px] text-light-on-surface-variant mt-0.5">
                             {cls.timeLabel}
                           </div>
                         </div>
@@ -391,7 +391,7 @@ export function WellnessBooking() {
                             <h3 className="font-display font-semibold text-[20px] sm:text-[22px] leading-[1.2] tracking-[-0.02em] text-brand-navy">
                               {cls.name}
                             </h3>
-                            <span className="font-label text-[12px] text-light-outline">
+                            <span className="font-label text-[12px] text-light-on-surface-variant">
                               {cls.meta}
                             </span>
                           </div>
@@ -434,7 +434,7 @@ export function WellnessBooking() {
                           <span className="font-title font-semibold text-[18px] text-brand-navy">
                             {formatPhp(cls.pricePhp)}
                           </span>
-                          <span className="font-label text-[12px] text-light-outline">
+                          <span className="font-label text-[12px] text-light-on-surface-variant">
                             / class
                           </span>
                         </div>
@@ -497,7 +497,7 @@ export function WellnessBooking() {
                         )}
 
                         {currentSpots > 0 && remaining > 0 && (
-                          <p className="font-body text-[12px] text-light-outline tabular-nums">
+                          <p className="font-body text-[12px] text-light-on-surface-variant tabular-nums">
                             {formatPhp(Math.round(totalForButton * 0.4))} due
                             now ·{" "}
                             {formatPhp(
@@ -608,12 +608,12 @@ export function WellnessBooking() {
                         <div className="flex flex-col items-end shrink-0 tabular-nums">
                           <span className="font-title font-semibold text-[16px] text-brand-navy">
                             {formatPhp(coach.pricePhp)}
-                            <span className="font-label font-normal text-[12px] text-light-outline">
+                            <span className="font-label font-normal text-[12px] text-light-on-surface-variant">
                               {" "}
                               / hr
                             </span>
                           </span>
-                          <span className="font-label text-[12px] text-light-outline">
+                          <span className="font-label text-[12px] text-light-on-surface-variant">
                             {openCount === 0
                               ? "Fully booked"
                               : `${openCount} ${openCount === 1 ? "slot" : "slots"} open`}
@@ -633,7 +633,7 @@ export function WellnessBooking() {
 
                     <div className="flex flex-col gap-4 pt-4 border-t border-light-outline-variant/60">
                       <div className="flex flex-col gap-2.5">
-                        <span className="font-label font-medium text-[12px] text-light-outline">
+                        <span className="font-label font-medium text-[12px] text-light-on-surface-variant">
                           Available 1-Hour Windows ({selectedDate.label})
                         </span>
                         <div className="grid grid-cols-3 gap-2.5">
@@ -655,7 +655,7 @@ export function WellnessBooking() {
                                 aria-pressed={isSelected}
                                 className={
                                   isBooked
-                                    ? "min-h-[44px] px-3 rounded-md bg-light-surface-container text-light-outline line-through font-label font-medium text-[13px] tabular-nums cursor-not-allowed"
+                                    ? "min-h-[44px] px-3 rounded-md bg-light-surface-container text-light-on-surface-variant line-through font-label font-medium text-[13px] tabular-nums cursor-not-allowed"
                                     : isSelected
                                       ? "min-h-[44px] px-3 rounded-md bg-brand-navy text-light-on-primary shadow-selected-charcoal font-label font-semibold text-[13px] tabular-nums motion-safe:active:scale-[0.98] transition-[transform,background-color,color] duration-state-change ease-state-change"
                                       : "min-h-[44px] px-3 rounded-md bg-light-background border border-light-outline-variant hover:border-light-primary font-label font-medium text-[13px] text-brand-navy tabular-nums motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color,color] duration-state-change ease-state-change"

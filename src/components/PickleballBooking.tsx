@@ -442,7 +442,7 @@ export function PickleballBooking() {
           {/* Grounded Rate & Hall Spec Strip */}
           <dl className="grid grid-cols-3 gap-4 pt-4 border-t border-light-outline-variant max-w-[560px]">
             <div className="min-w-0">
-              <dt className="font-label text-[12px] text-light-outline">
+              <dt className="font-label text-[12px] text-light-on-surface-variant">
                 Off-Peak (6 AM – 4 PM)
               </dt>
               <dd className="font-title font-semibold text-[15px] text-brand-navy tabular-nums mt-0.5">
@@ -450,7 +450,7 @@ export function PickleballBooking() {
               </dd>
             </div>
             <div className="min-w-0">
-              <dt className="font-label text-[12px] text-light-outline">
+              <dt className="font-label text-[12px] text-light-on-surface-variant">
                 Prime (4 PM – 10 PM)
               </dt>
               <dd className="font-title font-semibold text-[15px] text-light-primary tabular-nums mt-0.5">
@@ -458,7 +458,7 @@ export function PickleballBooking() {
               </dd>
             </div>
             <div className="min-w-0">
-              <dt className="font-label text-[12px] text-light-outline">
+              <dt className="font-label text-[12px] text-light-on-surface-variant">
                 Every Court
               </dt>
               <dd className="font-title font-semibold text-[15px] text-brand-navy mt-0.5">
@@ -499,7 +499,7 @@ export function PickleballBooking() {
                 <h2 className="font-title font-semibold text-[16px] text-brand-navy">
                   1. Choose a Date
                 </h2>
-                <span className="font-body text-[12px] text-light-outline">
+                <span className="font-body text-[12px] text-light-on-surface-variant">
                   Next 14 days · Asia/Manila time
                 </span>
               </div>
@@ -528,7 +528,7 @@ export function PickleballBooking() {
                         className={`font-label font-semibold text-[11px] ${
                           isSelected
                             ? "text-light-inverse-primary"
-                            : "text-light-outline"
+                            : "text-light-on-surface-variant"
                         }`}
                       >
                         {date.isToday ? "TODAY" : date.dayShort}
@@ -603,7 +603,7 @@ export function PickleballBooking() {
                           isActive
                             ? "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-brand-navy text-light-inverse-on-surface shadow-selected-charcoal font-label font-semibold text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                             : isPeriodEmpty
-                              ? "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-light-outline hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                              ? "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                               : "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-light-on-surface-variant hover:text-brand-navy font-label font-medium text-[13px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                         }
                       >
@@ -744,7 +744,7 @@ export function PickleballBooking() {
                                   type="button"
                                   onClick={() => handleRemoveHour(h)}
                                   aria-label={`Remove ${formatHour12(h)} to ${formatHour12(h + 1)}`}
-                                  className="w-5 h-5 rounded-sm text-light-outline hover:text-brand-navy hover:bg-light-surface-container flex items-center justify-center text-[13px] leading-none transition-colors"
+                                  className="w-5 h-5 rounded-sm text-light-on-surface-variant hover:text-brand-navy hover:bg-light-surface-container flex items-center justify-center text-[13px] leading-none transition-colors"
                                 >
                                   ×
                                 </button>
@@ -813,7 +813,7 @@ export function PickleballBooking() {
                     >
                       <span
                         role="columnheader"
-                        className="font-label font-semibold text-[12px] text-light-outline uppercase tracking-[0.04em]"
+                        className="font-label font-semibold text-[12px] text-light-on-surface-variant uppercase tracking-[0.04em]"
                       >
                         {activePeriod.label}
                       </span>
@@ -834,7 +834,7 @@ export function PickleballBooking() {
                               className={`font-body text-[11px] ${
                                 isPrime
                                   ? "text-light-primary font-semibold"
-                                  : "text-light-outline"
+                                  : "text-light-on-surface-variant"
                               }`}
                             >
                               {isPrime ? "Prime · ₱850" : formatPhp(getHourRate(hour))}
@@ -863,7 +863,7 @@ export function PickleballBooking() {
                             <span className="inline-flex items-center font-title font-semibold text-[14px] text-brand-navy">
                               {row.court.name}
                             </span>
-                            <span className="font-body text-[11px] text-light-outline tabular-nums">
+                            <span className="font-body text-[11px] text-light-on-surface-variant tabular-nums">
                               {periodOpenCount > 0
                                 ? `${periodOpenCount} open`
                                 : activePeriodStatus.allPast
@@ -910,7 +910,7 @@ export function PickleballBooking() {
                                 }
                                 className={
                                   isUnavailable
-                                    ? "min-h-[48px] px-2 rounded bg-light-surface-container/80 text-light-outline text-[12px] font-label cursor-not-allowed flex items-center justify-center"
+                                    ? "min-h-[48px] px-2 rounded bg-light-surface-container/80 text-light-on-surface-variant text-[12px] font-label cursor-not-allowed flex items-center justify-center"
                                     : isSelected
                                       ? "min-h-[48px] px-2 rounded bg-light-primary border border-light-primary-container text-light-on-primary shadow-btn-primary-sm text-[12px] font-label font-semibold flex items-center justify-center gap-1 motion-safe:active:scale-[0.98] transition-[transform,background-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1"
                                       : "min-h-[48px] px-2 rounded bg-light-surface border border-light-outline-variant hover:border-light-primary hover:bg-court-tint text-brand-navy text-[12px] font-label font-medium flex items-center justify-center motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1"
@@ -1140,7 +1140,7 @@ export function PickleballBooking() {
                         : "Select at least 1 hour"}
                     </span>
                   </button>
-                  <p className="text-center font-body text-[12px] text-light-outline leading-[1.45]">
+                  <p className="text-center font-body text-[12px] text-light-on-surface-variant leading-[1.45]">
                     Concept demo · 10-min slot hold · Booking 2+ courts?{" "}
                     <Link
                       href="/contact"

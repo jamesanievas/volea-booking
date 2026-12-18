@@ -178,7 +178,7 @@ export function HomeHero() {
                 {current.badgeTitle}
               </span>
               <span
-                className="text-light-outline text-[12px] hidden sm:inline"
+                className="text-light-on-surface-variant text-[12px] hidden sm:inline"
                 aria-hidden="true"
               >
                 ·

@@ -331,7 +331,7 @@ export default function CafePage() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-center gap-2.5">
-                <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary tabular-nums">
+                <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary-container tabular-nums">
                   {SECTION_META[hydrationSection.id]?.index} ·{" "}
                   {SECTION_META[hydrationSection.id]?.eyebrow}
                 </span>
@@ -383,7 +383,7 @@ export default function CafePage() {
 
             <div className="lg:col-span-7 p-7 sm:p-9 flex flex-col gap-6">
               <div className="flex flex-col gap-1.5 pb-5 border-b border-brand-navy/[0.1]">
-                <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary tabular-nums">
+                <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary-container tabular-nums">
                   {SECTION_META[mealsSection.id]?.index} ·{" "}
                   {SECTION_META[mealsSection.id]?.eyebrow}
                 </span>

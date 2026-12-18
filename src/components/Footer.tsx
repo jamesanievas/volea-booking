@@ -52,7 +52,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="pt-3 border-t border-brand-navy/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-body text-light-outline">
+        <div className="pt-3 border-t border-brand-navy/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-body text-light-on-surface-variant">
           <span>
             Concept project — no real bookings or payments. Built as a
             portfolio demo.

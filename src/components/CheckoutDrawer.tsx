@@ -381,7 +381,7 @@ export function CheckoutDrawer({
                 </svg>
               </div>
 
-              <span className="font-body text-[12px] text-light-outline">
+              <span className="font-body text-[12px] text-light-on-surface-variant">
                 Pass will be emailed to <strong>{email.trim()}</strong> once
                 verified
               </span>
@@ -700,7 +700,7 @@ export function CheckoutDrawer({
             </span>
           </button>
 
-          <p className="font-body text-[11px] leading-[1.4] text-light-outline text-center">
+          <p className="font-body text-[11px] leading-[1.4] text-light-on-surface-variant text-center">
             Remaining 60% balance is settled at reception upon arrival.
           </p>
         </div>
