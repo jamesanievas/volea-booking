@@ -276,9 +276,9 @@ export function ReceiptView({ code }: { code: string }) {
 
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-court-tint border border-court-border text-brand-navy font-label font-semibold text-[14px] shadow-btn-utility cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
-            <span>Contact &amp; Policies →</span>
+            <span>Contact &amp; Policies</span>
           </Link>
         </div>
 

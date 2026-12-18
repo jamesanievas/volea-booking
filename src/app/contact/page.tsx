@@ -194,7 +194,7 @@ export default function ContactPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-court-tint border border-court-border rounded-lg p-5 flex flex-col gap-1.5">
+            <div className="bg-light-surface-container rounded-lg p-5 flex flex-col gap-1.5">
               <span className="font-title font-semibold text-[15px] text-brand-navy">
                 Covered Guest Parking
               </span>

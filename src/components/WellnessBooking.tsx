@@ -711,7 +711,7 @@ export function WellnessBooking() {
                 </Link>
                 <Link
                   href="/pickleball"
-                  className="cta-pill-motion inline-flex items-center justify-center h-[44px] px-5 rounded-full bg-court-tint border border-court-border text-brand-navy font-label font-semibold text-[13px] hover:bg-court-tint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+                  className="cta-pill-motion inline-flex items-center justify-center h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   Pair with a Court Session
                 </Link>

@@ -408,15 +408,15 @@ export default function CafePage() {
       {/* Courtside Lounge Footer Callout */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
         <ScrollReveal>
-        <div className="rounded-xl bg-court-tint border border-court-border p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="rounded-xl bg-brand-navy p-8 sm:p-10 shadow-hero-media flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-col gap-1.5 max-w-[52ch]">
-            <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-primary">
+            <span className="font-label font-semibold text-[12px] uppercase tracking-[0.06em] text-light-inverse-primary">
               Drop In Anytime
             </span>
-            <h2 className="font-display font-semibold text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.02em] text-brand-navy">
+            <h2 className="font-display font-semibold text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.02em] text-light-inverse-on-surface">
               Pair your court session with a fresh pour
             </h2>
-            <p className="font-body text-[14px] leading-[1.55] text-light-on-surface-variant">
+            <p className="font-body text-[14px] leading-[1.55] text-white/75">
               No court booking needed to visit the cafe. Stop by our lounge at
               Clubhouse Drive daily from 6:30 AM to 9:30 PM.
             </p>
@@ -425,13 +425,13 @@ export default function CafePage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[15px] shadow-btn-utility hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[15px] hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
             >
               Club Hours &amp; Map
             </Link>
             <Link
               href="/pickleball"
-              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
             >
               Book a Court
             </Link>
