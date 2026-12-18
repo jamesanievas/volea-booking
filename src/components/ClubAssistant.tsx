@@ -209,7 +209,7 @@ export function ClubAssistant() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="w-11 h-11 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
+                className="w-11 h-11 rounded-btn bg-light-background volea-btn-secondary hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
               >
                 <CloseIcon className="w-[18px] h-[18px]" />
               </button>
@@ -253,7 +253,7 @@ export function ClubAssistant() {
                       key={prompt}
                       type="button"
                       onClick={() => void sendQuestion(prompt)}
-                      className="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant hover:bg-court-tint hover:border-court-border text-brand-navy font-label text-[12px] motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change text-left"
+                      className="px-3 py-1.5 rounded-full bg-light-surface volea-btn-surface hover:bg-court-tint hover:border-court-border text-brand-navy font-label text-[12px] motion-safe:active:scale-[0.98] transition-[transform,background-color,border-color] duration-state-change ease-state-change text-left"
                     >
                       {prompt}
                     </button>
@@ -284,7 +284,7 @@ export function ClubAssistant() {
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
-                className="min-h-[44px] px-4 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-drawer-submit hover:bg-light-primary-container cta-pill-motion disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
+                className="min-h-[44px] px-4 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[14px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
               >
                 Send
               </button>

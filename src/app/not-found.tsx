@@ -17,13 +17,13 @@ export default function NotFound() {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href="/"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion"
           >
             Back to Home
           </Link>
           <Link
             href="/pickleball"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-surface-container border border-light-outline-variant text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] volea-btn-secondary hover:bg-light-surface-container-high cta-pill-motion"
           >
             Reserve a Court
           </Link>

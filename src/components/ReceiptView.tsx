@@ -91,7 +91,7 @@ export function ReceiptView({ code }: { code: string }) {
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-surface-container border border-light-outline-variant text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] volea-btn-secondary hover:bg-light-surface-container-high"
             >
               <SearchIcon className="w-4 h-4" />
               <span>Look Up</span>
@@ -100,13 +100,13 @@ export function ReceiptView({ code }: { code: string }) {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/pickleball"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               Book a Court
             </Link>
             <Link
               href="/receipt/VL-8492"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-surface-container border border-light-outline-variant text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] volea-btn-secondary hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
             >
               View Sample Receipt (VL-8492)
             </Link>
@@ -268,7 +268,7 @@ export function ReceiptView({ code }: { code: string }) {
           <button
             type="button"
             onClick={handleDownloadIcs}
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
             <CalendarIcon className="w-4 h-4" />
             <span>Add to Calendar (.ics)</span>
@@ -276,7 +276,7 @@ export function ReceiptView({ code }: { code: string }) {
 
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px] px-5 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[14px] volea-btn-secondary hover:bg-light-surface-container-high cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
           >
             <span>Contact &amp; Policies</span>
           </Link>

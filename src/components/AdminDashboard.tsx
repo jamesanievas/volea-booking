@@ -209,7 +209,7 @@ export function AdminDashboard() {
             )}
             <button
               type="submit"
-              className="min-h-[44px] px-5 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[14px] hover:opacity-90 transition-opacity"
+              className="min-h-[44px] px-5 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[14px] volea-btn-charcoal hover:opacity-90 transition-opacity"
             >
               Sign In to Front Desk
             </button>
@@ -226,7 +226,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={grantDemoSession}
-              className="min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container transition-colors"
+              className="min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] volea-btn-primary hover:bg-light-primary-container transition-colors"
             >
               Enter Demo Front Desk →
             </button>
@@ -258,20 +258,20 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={handleReset}
-              className="min-h-[44px] px-4 rounded-full bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[13px] hover:bg-light-surface-container-high"
+              className="min-h-[44px] px-4 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[13px] volea-btn-surface hover:bg-light-surface-container-high"
             >
               Reset Demo Data
             </button>
             <button
               type="button"
               onClick={handleSignOut}
-              className="min-h-[44px] px-4 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] hover:bg-light-surface-container-high cta-pill-motion"
+              className="min-h-[44px] px-4 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] volea-btn-secondary hover:bg-light-surface-container-high cta-pill-motion"
             >
               Sign Out
             </button>
             <Link
               href="/pickleball"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion"
             >
               + New Booking
             </Link>
@@ -426,8 +426,8 @@ export function AdminDashboard() {
                   onClick={() => setStatusFilter(tab.id)}
                   className={`min-h-[36px] px-3.5 rounded-full font-label font-semibold text-[12px] transition-colors ${
                     active
-                      ? "bg-brand-navy text-light-on-primary"
-                      : "bg-light-surface-container text-brand-navy hover:bg-light-surface-container-high"
+                      ? "bg-brand-navy text-light-on-primary volea-btn-charcoal"
+                      : "bg-light-surface-container text-brand-navy volea-btn-secondary hover:bg-light-surface-container-high"
                   }`}
                 >
                   {tab.label}
@@ -506,7 +506,7 @@ export function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => handleOpenBooking(b.code)}
-                          className="min-h-[34px] px-3.5 rounded-full bg-light-surface-container hover:bg-light-surface-container-high text-brand-navy font-label font-semibold text-[12px]"
+                          className="min-h-[34px] px-3.5 rounded-full bg-light-surface-container volea-btn-secondary hover:bg-light-surface-container-high text-brand-navy font-label font-semibold text-[12px]"
                         >
                           Review
                         </button>

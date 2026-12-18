@@ -111,13 +111,13 @@ export default function CafePage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#cafe-menu"
-                className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] volea-btn-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
                 Explore the Menu
               </a>
               <Link
                 href="/pickleball"
-                className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[15px] volea-btn-secondary hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
                 Book a Court
               </Link>
@@ -256,7 +256,7 @@ export default function CafePage() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-light-surface border border-light-outline-variant shadow-compact-card font-title font-semibold text-[14px] text-brand-navy hover:bg-brand-navy hover:text-light-inverse-on-surface hover:border-brand-navy transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-light-surface volea-btn-surface font-title font-semibold text-[14px] text-brand-navy hover:bg-brand-navy hover:text-light-inverse-on-surface hover:border-brand-navy transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
                 {meta && (
                   <span
@@ -425,13 +425,13 @@ export default function CafePage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[15px] hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-white/10 text-light-on-primary font-label font-semibold text-[15px] volea-btn-dark-ghost hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
             >
               Club Hours &amp; Map
             </Link>
             <Link
               href="/pickleball"
-              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+              className="cta-pill-motion inline-flex items-center justify-center h-[46px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] volea-btn-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
             >
               Book a Court
             </Link>

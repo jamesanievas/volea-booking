@@ -2,6 +2,99 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* Static button material system: fired terracotta clay, machined stone, alabaster, smoked espresso, charcoal */
+  .volea-btn-primary:not(:disabled) {
+    border: 1px solid #9a3412;
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.02) 48%,
+      rgba(28, 25, 23, 0.15) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(253, 186, 116, 0.44),
+      inset 0 -1.5px 0 rgba(28, 25, 23, 0.24),
+      0 1px 2px rgba(28, 25, 23, 0.18),
+      0 4px 10px -2px rgba(154, 52, 18, 0.26);
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 0 rgba(28, 25, 23, 0.22);
+  }
+
+  .volea-btn-secondary:not(:disabled) {
+    border: 1px solid #ddd6cc;
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0) 56%,
+      rgba(28, 25, 23, 0.035) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.88),
+      inset 0 -1px 0 rgba(28, 25, 23, 0.07),
+      0 1px 2px rgba(28, 25, 23, 0.07);
+    letter-spacing: -0.01em;
+  }
+
+  .volea-btn-surface:not(:disabled) {
+    border: 1px solid #ddd6cc;
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(247, 245, 240, 0.65) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 0 rgba(28, 25, 23, 0.06),
+      0 1px 2px rgba(28, 25, 23, 0.06),
+      0 2px 6px rgba(28, 25, 23, 0.03);
+    letter-spacing: -0.01em;
+  }
+
+  .volea-btn-dark-ghost:not(:disabled) {
+    border: 1px solid rgba(253, 186, 116, 0.24);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(28, 25, 23, 0.45),
+      0 2px 6px rgba(28, 25, 23, 0.28);
+    letter-spacing: -0.01em;
+  }
+
+  .volea-btn-tint:not(:disabled) {
+    border: 1px solid #fed7aa;
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(255, 241, 235, 0) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 rgba(194, 65, 12, 0.14),
+      0 1px 3px rgba(28, 25, 23, 0.08);
+    letter-spacing: -0.01em;
+  }
+
+  .volea-btn-charcoal:not(:disabled) {
+    border: 1px solid #1c1917;
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0) 52%,
+      rgba(28, 25, 23, 0.24) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1.5px 0 rgba(28, 25, 23, 0.45),
+      0 2px 6px rgba(28, 25, 23, 0.2);
+    letter-spacing: -0.01em;
+  }
+}
+
 :root {
   --motion-press-in: 90ms;
   --motion-state-change: 150ms;

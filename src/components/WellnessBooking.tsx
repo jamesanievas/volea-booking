@@ -446,7 +446,7 @@ export function WellnessBooking() {
                                   waitlistOpenId === cls.id ? null : cls.id,
                                 )
                               }
-                              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-light-surface-container border border-light-outline-variant text-brand-navy font-label font-semibold text-[13px] hover:bg-light-surface-container-high cta-pill-motion"
+                              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] volea-btn-secondary hover:bg-light-surface-container-high cta-pill-motion"
                             >
                               Join Waitlist
                             </button>
@@ -479,7 +479,7 @@ export function WellnessBooking() {
                               type="button"
                               disabled={currentSpots < 1}
                               onClick={() => openClassCheckout(cls.id)}
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed whitespace-nowrap tabular-nums"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed whitespace-nowrap tabular-nums"
                             >
                               <span>
                                 {currentSpots > 0
@@ -534,7 +534,7 @@ export function WellnessBooking() {
                           />
                           <button
                             type="submit"
-                            className="min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion"
+                            className="min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion"
                           >
                             Notify Me
                           </button>
@@ -669,7 +669,7 @@ export function WellnessBooking() {
                           type="button"
                           disabled={!hasOpenSlot || !hasValidSelection}
                           onClick={() => openCoachCheckout(coach.id)}
-                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap tabular-nums"
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap tabular-nums"
                         >
                           <span>
                             {!hasOpenSlot
@@ -705,13 +705,13 @@ export function WellnessBooking() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/cafe"
-                  className="cta-pill-motion inline-flex items-center justify-center h-[44px] px-5 rounded-full bg-white/10 border border-white/15 text-light-on-primary font-label font-semibold text-[13px] hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+                  className="cta-pill-motion inline-flex items-center justify-center h-[44px] px-5 rounded-full bg-white/10 text-light-on-primary font-label font-semibold text-[13px] volea-btn-dark-ghost hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   Post-Class Matcha &amp; Bowls
                 </Link>
                 <Link
                   href="/pickleball"
-                  className="cta-pill-motion inline-flex items-center justify-center h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+                  className="cta-pill-motion inline-flex items-center justify-center h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[13px] volea-btn-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   Pair with a Court Session
                 </Link>

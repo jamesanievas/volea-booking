@@ -267,7 +267,7 @@ export function CheckoutDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="w-11 h-11 rounded-btn bg-light-background hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
+            className="w-11 h-11 rounded-btn bg-light-background volea-btn-secondary hover:bg-light-surface-container flex items-center justify-center text-brand-navy cta-pill-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -308,14 +308,14 @@ export function CheckoutDrawer({
                 type="button"
                 disabled={holdSeconds === 0}
                 onClick={() => setStep("gateway")}
-                className="w-full min-h-[46px] px-5 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container disabled:opacity-50 transition-colors"
+                className="w-full min-h-[46px] px-5 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[14px] volea-btn-primary hover:bg-light-primary-container disabled:opacity-50 transition-colors"
               >
                 Try {paymentMethod} Payment Again
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full min-h-[44px] px-5 rounded-btn bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] hover:bg-light-surface-container-high transition-colors"
+                className="w-full min-h-[44px] px-5 rounded-btn bg-light-surface-container text-brand-navy font-label font-semibold text-[13px] volea-btn-secondary hover:bg-light-surface-container-high transition-colors"
               >
                 Close Checkout
               </button>
@@ -399,7 +399,7 @@ export function CheckoutDrawer({
                   type="button"
                   disabled={submitting || holdSeconds === 0}
                   onClick={handleSimulateWebhookPaid}
-                  className="w-full min-h-[44px] px-4 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[13px] shadow-btn-primary-cta hover:bg-light-primary-container disabled:opacity-50 transition-colors"
+                  className="w-full min-h-[44px] px-4 rounded-btn bg-light-primary text-light-on-primary font-label font-semibold text-[13px] volea-btn-primary hover:bg-light-primary-container disabled:opacity-50 transition-colors"
                 >
                   {submitting
                     ? "Confirming Webhook..."
@@ -409,7 +409,7 @@ export function CheckoutDrawer({
                   type="button"
                   disabled={submitting}
                   onClick={handleSimulateWebhookFailed}
-                  className="w-full min-h-[40px] px-4 rounded-btn bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[12px] hover:bg-light-surface-container transition-colors"
+                  className="w-full min-h-[40px] px-4 rounded-btn bg-light-surface text-brand-navy font-label font-semibold text-[12px] volea-btn-surface hover:bg-light-surface-container transition-colors"
                 >
                   Simulate Failed / Cancelled Payment
                 </button>
@@ -670,7 +670,7 @@ export function CheckoutDrawer({
             type="submit"
             form="checkout-form"
             disabled={submitting || holdSeconds === 0}
-            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[48px] px-btn-x py-btn-y rounded-btn bg-light-primary border border-light-primary-container text-light-on-primary font-label text-label-lg shadow-btn-drawer-submit hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:border-transparent disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+            className="w-full inline-flex items-center justify-center gap-2.5 min-h-[48px] px-btn-x py-btn-y rounded-btn bg-light-primary text-light-on-primary font-label text-label-lg volea-btn-primary hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:border-transparent disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
           >
             <LockIcon className="w-4 h-4" />
             <span>

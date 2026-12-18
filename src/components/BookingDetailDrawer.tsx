@@ -145,7 +145,7 @@ export function BookingDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close booking details"
-            className="min-w-[40px] min-h-[40px] rounded-full bg-light-surface-container text-brand-navy flex items-center justify-center hover:bg-light-surface-container-high"
+            className="min-w-[40px] min-h-[40px] rounded-full bg-light-surface-container volea-btn-secondary text-brand-navy flex items-center justify-center hover:bg-light-surface-container-high"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -257,7 +257,7 @@ export function BookingDetailDrawer({
                 <button
                   type="button"
                   onClick={() => handleTransition("Completed (100% Paid)")}
-                  className="min-h-[44px] px-4 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[13px] hover:opacity-90 transition-opacity"
+                  className="min-h-[44px] px-4 rounded-full bg-brand-navy text-light-on-primary font-label font-semibold text-[13px] volea-btn-charcoal hover:opacity-90 transition-opacity"
                 >
                   Mark 60% Balance Paid
                 </button>
@@ -315,7 +315,7 @@ export function BookingDetailDrawer({
                       setShowCancelBox(false);
                       setActionError(null);
                     }}
-                    className="min-h-[38px] px-3 rounded-btn bg-light-surface-container text-brand-navy font-label text-[12px]"
+                    className="min-h-[38px] px-3 rounded-btn bg-light-surface-container text-brand-navy font-label text-[12px] volea-btn-secondary"
                   >
                     Back
                   </button>

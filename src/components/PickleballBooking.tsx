@@ -641,11 +641,11 @@ export function PickleballBooking() {
                   className="rounded-md bg-light-error-container text-light-on-error-container p-4 flex flex-wrap items-center justify-between gap-3"
                 >
                   <span className="font-body text-[14px]">{fetchError}</span>
-                  <button
-                    type="button"
-                    onClick={() => void loadAvailability(selectedDateId, { force: true })}
-                    className="min-h-[44px] px-4 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[13px] border border-light-outline-variant"
-                  >
+                    <button
+                      type="button"
+                      onClick={() => void loadAvailability(selectedDateId, { force: true })}
+                      className="min-h-[44px] px-4 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[13px] volea-btn-surface"
+                    >
                     Retry
                   </button>
                 </div>
@@ -662,7 +662,7 @@ export function PickleballBooking() {
                     <button
                       type="button"
                       onClick={() => handleSelectDate(bookingDates[1].id)}
-                      className="mt-1 min-h-[44px] px-5 rounded-full bg-brand-navy text-light-inverse-on-surface font-label font-semibold text-[13px]"
+                      className="mt-1 min-h-[44px] px-5 rounded-full bg-brand-navy text-light-inverse-on-surface font-label font-semibold text-[13px] volea-btn-charcoal"
                     >
                       View {bookingDates[1].label} →
                     </button>
@@ -693,7 +693,7 @@ export function PickleballBooking() {
                         <button
                           type="button"
                           onClick={() => setSelectedPeriod(nextOpenPeriod.id)}
-                          className="min-h-[36px] px-3.5 rounded-full bg-light-surface border border-court-border text-light-primary hover:bg-court-tint-hover font-label font-semibold text-[12px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0"
+                          className="min-h-[36px] px-3.5 rounded-full bg-light-surface text-light-primary volea-btn-tint hover:bg-court-tint-hover font-label font-semibold text-[12px] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0"
                         >
                           View {nextOpenPeriod.label} (
                           {periodStatus[nextOpenPeriod.id].openCount} open) →
@@ -1031,7 +1031,7 @@ export function PickleballBooking() {
                         onClick={() =>
                           setPaddleCount((c) => Math.max(0, c - 1))
                         }
-                        className="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[15px] hover:border-brand-navy disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
+                        className="w-9 h-9 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[15px] volea-btn-surface hover:border-brand-navy disabled:border disabled:border-light-outline-variant disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
                       >
                         −
                       </button>
@@ -1050,7 +1050,7 @@ export function PickleballBooking() {
                             Math.min(MAX_PADDLE_RENTALS, c + 1),
                           )
                         }
-                        className="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-brand-navy font-label font-semibold text-[15px] hover:border-brand-navy disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
+                        className="w-9 h-9 rounded-full bg-light-surface text-brand-navy font-label font-semibold text-[15px] volea-btn-surface hover:border-brand-navy disabled:border disabled:border-light-outline-variant disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
                       >
                         +
                       </button>
@@ -1132,7 +1132,7 @@ export function PickleballBooking() {
                       setDrawerLoaded(true);
                       setDrawerOpen(true);
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] shadow-btn-primary-cta hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+                    className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[15px] volea-btn-primary hover:bg-light-primary-container cta-pill-motion disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
                   >
                     <span>
                       {selectionCheck.valid
@@ -1178,7 +1178,7 @@ export function PickleballBooking() {
               setDrawerLoaded(true);
               setDrawerOpen(true);
             }}
-            className="min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] shadow-btn-primary-cta hover:bg-light-primary-container disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed shrink-0 whitespace-nowrap"
+            className="min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label font-semibold text-[14px] volea-btn-primary hover:bg-light-primary-container disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed shrink-0 whitespace-nowrap"
           >
             Reserve →
           </button>
